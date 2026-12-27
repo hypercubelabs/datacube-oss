@@ -1,0 +1,118 @@
+{
+  "producer": "pyiceberg==0.10.0",
+  "formatVersion": 2,
+  "codec": "null",
+  "dataset": {
+    "tenantId": "tenant-a",
+    "workspaceId": "ws-1",
+    "kind": "dataset",
+    "id": "dat148-physical-dataset",
+    "version": "v1"
+  },
+  "tableKey": "warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset",
+  "phases": [
+    {
+      "name": "base",
+      "id": "p148-base",
+      "runId": "run-p148-base",
+      "attemptId": "attempt-p148-base",
+      "snapshotId": "1665610728376156",
+      "sequence": 1,
+      "paths": {
+        "data": "warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/data/runs/run_2dp148_2dbase/attempt_2dp148_2dbase/",
+        "metadata": "warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dbase/attempt_2dp148_2dbase/",
+        "descriptor": "warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dbase/attempt_2dp148_2dbase/stage.json"
+      },
+      "manifestUri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dbase/attempt_2dp148_2dbase/manifest.avro",
+      "listUri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dbase/attempt_2dp148_2dbase/snapshot.avro",
+      "liveFiles": [
+        "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/data/runs/run_2dp148_2dbase/attempt_2dp148_2dbase/part.parquet"
+      ]
+    },
+    {
+      "name": "append",
+      "id": "p148-append",
+      "runId": "run-p148-append",
+      "attemptId": "attempt-p148-append",
+      "snapshotId": "948437101895185",
+      "sequence": 2,
+      "paths": {
+        "data": "warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/data/runs/run_2dp148_2dappend/attempt_2dp148_2dappend/",
+        "metadata": "warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dappend/attempt_2dp148_2dappend/",
+        "descriptor": "warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dappend/attempt_2dp148_2dappend/stage.json"
+      },
+      "manifestUri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dappend/attempt_2dp148_2dappend/manifest.avro",
+      "listUri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dappend/attempt_2dp148_2dappend/snapshot.avro",
+      "liveFiles": [
+        "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/data/runs/run_2dp148_2dbase/attempt_2dp148_2dbase/part.parquet",
+        "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/data/runs/run_2dp148_2dappend/attempt_2dp148_2dappend/part.parquet"
+      ]
+    },
+    {
+      "name": "empty",
+      "id": "p148-empty",
+      "runId": "run-p148-empty",
+      "attemptId": "attempt-p148-empty",
+      "snapshotId": "2558314354440595",
+      "sequence": 3,
+      "paths": {
+        "data": "warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/data/runs/run_2dp148_2dempty/attempt_2dp148_2dempty/",
+        "metadata": "warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dempty/attempt_2dp148_2dempty/",
+        "descriptor": "warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dempty/attempt_2dp148_2dempty/stage.json"
+      },
+      "manifestUri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dempty/attempt_2dp148_2dempty/manifest.avro",
+      "listUri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dempty/attempt_2dp148_2dempty/snapshot.avro",
+      "liveFiles": []
+    }
+  ],
+  "files": [
+    {
+      "uri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dbase/attempt_2dp148_2dbase/manifest.avro",
+      "name": "base-manifest.avro",
+      "size": 4668,
+      "sha256": "61f75208e721c4c6a795f2637435fc777db0995fa8ede7306a8604e9e477c58b"
+    },
+    {
+      "uri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/data/runs/run_2dp148_2dbase/attempt_2dp148_2dbase/part.parquet",
+      "name": "base.parquet",
+      "size": 2777,
+      "sha256": "3a447a8b74f21689240f82ee09de959e924f1896a220b4b77ff51094e88967a1"
+    },
+    {
+      "uri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dbase/attempt_2dp148_2dbase/snapshot.avro",
+      "name": "base-list.avro",
+      "size": 1820,
+      "sha256": "a2ff34199b72b3a8ae24fb3e824f5cc31a128e21d9e99fbc9775755e145437a6"
+    },
+    {
+      "uri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dappend/attempt_2dp148_2dappend/manifest.avro",
+      "name": "append-manifest.avro",
+      "size": 4672,
+      "sha256": "369f2779a83b349e2c59de4c79132fb21cd05cd16d6af2cf586741562ab116a4"
+    },
+    {
+      "uri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/data/runs/run_2dp148_2dappend/attempt_2dp148_2dappend/part.parquet",
+      "name": "append.parquet",
+      "size": 2650,
+      "sha256": "fd15e99646501e6eabe8d6229aea3a679c83e0486f327ec45144d16b1623569b"
+    },
+    {
+      "uri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dappend/attempt_2dp148_2dappend/snapshot.avro",
+      "name": "append-list.avro",
+      "size": 2001,
+      "sha256": "5ddf8a5ee579b041b3c72fe36a80ff337c96eacc1236aaa85c5db8da02e7b944"
+    },
+    {
+      "uri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dempty/attempt_2dp148_2dempty/manifest.avro",
+      "name": "empty-manifest.avro",
+      "size": 4867,
+      "sha256": "b2fce1b8fd2352d9f9ce947e9c8db5d0e918ae01ba88524dcc8dbdf7a462112f"
+    },
+    {
+      "uri": "s3://bucket/warehouse/t-tenant_2da-w-ws_2d1/d-dat148_2dphysical_2ddataset/metadata/runs/run_2dp148_2dempty/attempt_2dp148_2dempty/snapshot.avro",
+      "name": "empty-list.avro",
+      "size": 1833,
+      "sha256": "d68d98a39d264d27fe7f2d438f577949145a2857506181cc384005444376c2c3"
+    }
+  ]
+}

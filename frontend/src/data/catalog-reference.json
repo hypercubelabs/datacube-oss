@@ -1,0 +1,35 @@
+{
+  "sampleSchemas": [
+    "bakehouse"
+  ],
+  "observedCatalogs": [
+    "workspace",
+    "system"
+  ],
+  "observedSchemas": {
+    "workspace": [
+      "default",
+      "information_schema"
+    ],
+    "system": [
+      "information_schema"
+    ]
+  },
+  "tableOverview": {
+    "samples.bakehouse.sales_suppliers": {
+      "state": "Active",
+      "owner": "Datacube",
+      "description": "Fictional bakery suppliers for local examples."
+    }
+  },
+  "objectOverview": {
+    "samples": {
+      "description": "Synthetic examples for exploring the catalog."
+    },
+    "samples.bakehouse": {
+      "description": "Fictional bakery data."
+    }
+  },
+  "tableDetails": {},
+  "sampleChildren": {}
+}

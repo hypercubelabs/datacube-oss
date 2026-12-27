@@ -1,0 +1,33 @@
+# Git exit porter (git and Apps folders by Git, DAT-248): separate instance of Tess gateways and notifications, with own list (DATACUBE_GIT_HOSTS
+# = host names, port only 443, TLS end-to-end). No published port: API reaches it by git_egress (internal). Empty list denies everything.
+services:
+  egress-git:
+    build:
+      context: ../../../platform
+      dockerfile: egress-git.Dockerfile
+    image: datacube-egress-git:local
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      NODE_OPTIONS: --max-old-space-size=32
+      DATACUBE_GIT_HOSTS: ${DATACUBE_GIT_HOSTS-github.com}
+    networks: [git_egress, outbound]
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.25
+    pids_limit: 32
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, bash, /app/egress-health.sh, "8080", --proxy-only]
+      interval: 15s
+      timeout: 3s
+      retries: 6
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: '3'}
+networks:
+  git_egress:
+    internal: true
+  outbound: {}

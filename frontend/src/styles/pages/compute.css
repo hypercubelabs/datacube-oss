@@ -1,0 +1,36 @@
+/* Pending Compute Serverless view: aliases map only rendered Compute controls. */
+.compute-page{display:flex;min-width:0;min-height:0;flex:1;flex-direction:column;color:var(--db-text-base,var(--text));}.compute-header{padding:16px 16px 0;}.compute-header h1{margin:0;font-size:22px;line-height:28px;font-weight:600;}.compute-header p{margin:4px 0 16px;color:var(--db-text-subtle,var(--text-2));font-size:13px;line-height:20px;}.compute-tabs{display:flex;min-width:0;overflow-x:auto;border-bottom:1px solid var(--db-tabs-border,var(--divider));padding:0 16px;}.compute-tabs [role="tab"]{height:32px;flex:none;border:0;border-bottom:2px solid transparent;padding:0 12px;background:transparent;color:var(--db-tabs-text,var(--text-2));font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;}.compute-tabs [role="tab"][aria-selected="true"]{border-bottom-color:var(--db-tabs-indicator,var(--accent));color:var(--db-tabs-text-active,var(--text));font-weight:600;}.compute-tabs [role="tab"]:focus-visible,.compute-page-size:focus-visible{outline:2px solid var(--db-focus-ring-color,var(--accent));outline-offset:-2px;}.compute-panel{display:flex;min-height:0;flex:1;flex-direction:column;padding:16px;}.compute-table-scroll{min-height:0;overflow:auto;}.compute-table{min-width:560px;}.compute-table-header,.compute-table-row{display:flex;}.compute-table-header>*,.compute-table-row>[role="cell"]{position:relative;display:flex;min-width:0;flex:1 1 0%;align-items:center;box-sizing:border-box;padding:var(--db-table-row-padding-vertical,8px) var(--db-table-cell-padding-horizontal,12px);overflow:hidden;word-break:break-word;}.compute-table-header>*{min-height:37px;background:var(--db-table-header-surface,var(--surface-2));border-bottom:var(--db-table-separator-width,1px) solid var(--db-table-separator,var(--divider));color:var(--db-table-header-text,var(--text));font-weight:var(--db-table-header-font-weight,600);}.compute-table-row>[role="cell"]{border-bottom:var(--db-table-separator-width,1px) solid var(--db-table-separator,var(--divider));}.compute-table-row:hover{background:var(--db-table-row-surface-hover,var(--surface-2));}.compute-actions-column{flex:0 0 32px!important;justify-content:center;padding-inline:4px!important;}.compute-pagination{display:flex;align-items:center;gap:8px;padding-top:16px;}.compute-page-size{display:inline-flex;min-height:32px;align-items:center;gap:4px;border:1px solid var(--db-input-border,var(--border));border-radius:var(--db-input-border-radius,4px);padding:0 8px;background:transparent;color:var(--db-input-text,var(--text));font:inherit;font-size:13px;}.compute-message{margin:auto;max-width:600px;padding:24px;color:var(--db-text-subtle,var(--text-2));text-align:center;}@media(max-width:700px){.compute-header,.compute-tabs,.compute-panel{padding-inline:12px;}.compute-panel{padding-block:12px;}.compute-tabs [role="tab"]{padding-inline:10px;}.compute-pagination{flex-wrap:wrap;}}
+main:has(>.compute-page){padding:0;}
+/* Lot 8 (rule): measures of the Royal Computing (head, tabs, table, page) */
+.compute-header{padding:0;margin:16px 16px 16px}
+.compute-header h1{padding:2px 0;line-height:28px}
+.compute-header p{margin:0;font-size:12px;line-height:16px;color:var(--text-2)}
+.compute-header p .icon{width:12px;height:12px;margin-left:4px;display:inline-block;vertical-align:-1px}
+.compute-tabs{margin:0 16px 16px;padding:0;height:32px;box-sizing:border-box;align-items:flex-start;overflow:hidden}
+.compute-tabs [role="tab"]{height:31px;padding:4px 0 7px;margin:0 16px 0 0;border:0;font-weight:600;line-height:20px;box-shadow:inset 0 -3px 0 transparent}
+.compute-tabs [role="tab"][aria-selected="true"]{box-shadow:inset 0 -3px 0 var(--db-tabs-indicator,var(--accent));color:var(--text)}
+.compute-tabs [role="tab"][data-value="lakebase"]::after{content:"";display:inline-block;width:5px;height:5px;margin-left:4px;border-radius:50%;background:var(--ink-6e7075);align-self:center;margin-top:3px}
+.compute-panel{padding:0 16px}
+.compute-table{min-width:0}
+.compute-table-header>*{background:var(--bg,var(--ink-ffffff));padding:8px;min-height:37px;align-items:flex-end}
+.compute-table-row>[role="cell"]{padding:6px 8px;min-height:37px;box-sizing:border-box;line-height:24px}
+.compute-actions-column{flex:0 0 32px!important;padding:6px 0!important;align-items:flex-start}
+.compute-table-row .compute-actions-column .icon-btn{opacity:0;width:24px;height:24px;padding:0}
+.compute-table-row:hover .compute-actions-column .icon-btn,.compute-table-row .compute-actions-column .icon-btn:focus-visible,.compute-table-row .compute-actions-column .icon-btn[aria-expanded=true]{opacity:1}
+.compute-pagination{justify-content:flex-end;padding:8px 0;gap:8px;min-height:48px;box-sizing:border-box}
+.compute-pagination .btn{border-color:transparent;background:transparent;color:var(--text-3,var(--ink-aeafac));min-height:32px;padding:4px 12px}
+.compute-pagination .btn .icon{width:16px;height:16px;margin:0 4px 0 0}
+.compute-pagination .btn:last-of-type .icon{margin:0 0 0 8px}
+.compute-page-size{width:120px;box-sizing:border-box;min-height:32px;padding:0 12px;justify-content:space-between;gap:0}
+.compute-page-size .icon{width:16px;height:16px;margin:0;color:var(--text-2)}
+@media(max-width:700px){.compute-header,.compute-tabs,.compute-panel{padding-inline:0}.compute-header{margin-inline:16px}.compute-tabs{margin-inline:16px}.compute-panel{padding:0 16px}.compute-pagination{flex-wrap:nowrap}}
+/* DAT-101: parity with reference. Content ends at 21px of the right border (J1). */
+.compute-header{margin-right:21px}.compute-tabs{margin-right:21px}.compute-panel{padding-right:21px}.compute-warehouses{padding-right:21px}
+@media(max-width:700px){.compute-header{margin-right:16px}.compute-tabs{margin-right:16px}.compute-panel{padding-right:16px}.compute-warehouses{padding-right:16px}}
+/* Aba Datacube Database with Preview seal instead of the ball (K7); page selector with 82px. */
+.compute-tabs [role="tab"][data-value="lakebase"]::after{content:none}
+.compute-page-size{width:82px}
+
+/* DAT-101 round 2: Datacube Database tab seal is a 5px ball (aba with 63px); 94/77/107 x 32 pagination. */
+.compute-pagination .btn{min-height:32px;height:32px;padding:0 12px}
+.compute-pagination .compute-page-size{width:107px;height:32px;min-height:32px;margin-left:12px;box-sizing:border-box}

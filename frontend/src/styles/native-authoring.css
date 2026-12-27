@@ -1,0 +1,33 @@
+/* Commands shared by the notebook and SQL editor. */
+:root {
+  --notebook-cell-text-color: var(--text-2);
+  --notebook-cell-action-visibility: visible;
+  --notebook-cell-row-action-opacity: 1;
+}
+:is(.authoring-toolbar, .authoring-parameters, .notebook-authoring, .insert-cell)
+  :is(.btn, [data-menu], [data-cell-drag], button[data-a^="editor"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  min-height: 24px;
+  min-width: 24px;
+  font: inherit;
+  color: var(--text);
+}
+:is(.authoring-toolbar, .notebook-authoring) :is(.primary, [data-a="editorRun"], [data-menu="queryRun"]) {
+  background: var(--brand-signal);
+  color: var(--on-signal);
+  border-color: transparent;
+}
+:is(.authoring-toolbar, .notebook-authoring) button:not(:disabled):is(:hover, [data-state="open"]) {
+  color: var(--text);
+  background: var(--hover-bg);
+}
+:is(.authoring-toolbar, .notebook-authoring) button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.notebook-authoring [data-cell-drag] { cursor: grab; }
+.notebook-authoring [data-cell-drag]:active { cursor: grabbing; }
+.notebook-authoring [data-a="editorDeleteCell"]:enabled:hover { color: var(--red); }

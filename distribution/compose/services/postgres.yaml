@@ -1,0 +1,81 @@
+# PostgreSQL 18.4 + pgvector 0.8.2 (same larger version 18; digest of the multi-arquitetura index, with linux/amd64 and linux/arm64). A server for all groups (separated databases in
+# the next tasks). Data in named volume (never bind mount: on Windows the NTFS does not guard dono/permiss PostgreSQL's zon).
+services:
+  postgres:
+    image: pgvector/pgvector@sha256:b7337db8fe39d12fe8ecb0003c72680f24479813a744b43154eee6f2eab5a5f3
+    restart: unless-stopped
+    # Adjustments for limit of 768 MiB: shared_buffers 128 MB + connections + maintenance fit with clearance.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - effective_cache_size=384MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - max_connections=50
+      # JIT compiles for seconds queries running in milliseconds (DAT-364: 2.2 s for connections to an object read in 4 ms).
+      - -c
+      - jit=off
+      - -c
+      - log_min_messages=warning
+      # The failed command does NOT go to log: a ALTER ROLE ... PASSWORD '<password>' error would appear whole.
+      - -c
+      - log_min_error_statement=panic
+      - -c
+      - log_statement=none
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: datacube
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_superuser_password
+    secrets:
+      - pg_superuser_password
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks:
+      - internal
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpus: 1.0
+    pids_limit: 200
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+      - /var/run/postgresql:size=8m
+    cap_drop:
+      - ALL
+    # The entrypoint starts as root to adjust the data owner and switch to the postgres user.
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d datacube -h 127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+secrets:
+  pg_superuser_password:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/pg_superuser_password
+
+volumes:
+  pgdata: {}
+
+networks:
+  internal:
+    internal: true

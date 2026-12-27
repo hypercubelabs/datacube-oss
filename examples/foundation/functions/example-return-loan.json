@@ -1,0 +1,17 @@
+{
+  "create": {
+    "apiName": "exampleReturnLoan",
+    "displayName": "Return loan (example)",
+    "description": "Fictional example. Returns the list of changes that marks a loan as returned.",
+    "language": "typescript"
+  },
+  "version": {
+    "version": "1.0.0",
+    "runtime": "node-22@1",
+    "entrypoint": "returnLoan",
+    "sourceFile": "example-return-loan.ts",
+    "parameters": [{ "name": "loan", "type": "object", "objectType": "example-loan" }],
+    "output": { "type": "ontologyEdits" },
+    "configuration": { "timeoutSeconds": 10, "memoryMiB": 128 }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "specVersion": 1,
+  "id": "databricks-netsuite",
+  "version": "1.0.0",
+  "connector": "managed:databricks-netsuite",
+  "title": "NetSuite",
+  "vendor": "Oracle",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "key_pair",
+    "fields": [
+      {
+        "name": "account_id",
+        "label": "Account ID",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "consumer_key",
+        "label": "Consumer key",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "consumer_secret",
+        "label": "Consumer secret",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "token_id",
+        "label": "Token ID",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "token_secret",
+        "label": "Token secret",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.suitetalk.api.netsuite.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/chapter_1540391670.html",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "SuiteTalk and SuiteQL need OAuth 1.0 request signing and SOAP, which the REST runtime does not do."
+}

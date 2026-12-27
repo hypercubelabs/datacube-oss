@@ -1,0 +1,8 @@
+# Same checkout main code; no second API or copy of node_modules.
+services:
+  lakebase-connect:
+    environment:
+      DATACUBE_DEV_LAKEBASE_CODE: ${DATACUBE_DEV_LAKEBASE_CODE:?execute pelo CLI datacube}
+    volumes:
+      - ${DATACUBE_SOURCE_ROOT:?execute pelo CLI datacube}/platform:/app:ro
+      - dev_api_modules:/app/node_modules:ro

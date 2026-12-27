@@ -1,0 +1,64 @@
+{
+  "content": {
+    "attemptId": "a1",
+    "dataset": {
+      "id": "sales",
+      "tenantId": "tenant-a",
+      "workspaceId": "ws"
+    },
+    "expectedSnapshotId": null,
+    "files": [
+      {
+        "path": "file:///tmp/tmpn8pv7za2/t-tenant_2da-w-ws/d-sales/data/runs/run_2d1/a1/00000-0-2c132d38-e475-466c-b1bc-ea43418a5923.parquet",
+        "sha256": "e5daf26077696555546faeb7e366f1750e4ca25190cb7306027c7d35038f138c",
+        "size": 1693
+      },
+      {
+        "path": "file:///tmp/tmpn8pv7za2/t-tenant_2da-w-ws/d-sales/metadata/runs/run_2d1/a1/2c132d38-e475-466c-b1bc-ea43418a5923-m0.avro",
+        "sha256": "30bd44a12109708d08ee393af642ed0f4f43c114b6ecce0af7033a44f69571af",
+        "size": 4449
+      },
+      {
+        "path": "file:///tmp/tmpn8pv7za2/t-tenant_2da-w-ws/d-sales/metadata/runs/run_2d1/a1/snap-4406740431834581-0-2c132d38-e475-466c-b1bc-ea43418a5923.avro",
+        "sha256": "250ba00293eecc0cac8030b01e49e8d2bc71125993712772350747a528d9be68",
+        "size": 1799
+      }
+    ],
+    "runId": "run-1",
+    "schemaUpdate": null,
+    "snapshot": {
+      "id": "4406740431834581",
+      "manifestList": "file:///tmp/tmpn8pv7za2/t-tenant_2da-w-ws/d-sales/metadata/runs/run_2d1/a1/snap-4406740431834581-0-2c132d38-e475-466c-b1bc-ea43418a5923.avro",
+      "parentId": null,
+      "schemaId": 0,
+      "sequenceNumber": 1,
+      "summary": {
+        "added-data-files": "1",
+        "added-files-size": "1693",
+        "added-records": "2",
+        "datacube.attempt-id": "a1",
+        "datacube.run-id": "run-1",
+        "datacube.snapshot-id": "sales-1",
+        "operation": "append",
+        "total-data-files": "1",
+        "total-delete-files": "0",
+        "total-equality-deletes": "0",
+        "total-files-size": "1693",
+        "total-position-deletes": "0",
+        "total-records": "2"
+      },
+      "timestampMs": 1792656093429
+    },
+    "snapshotId": "sales-1",
+    "table": {
+      "location": "file:///tmp/tmpn8pv7za2/t-tenant_2da-w-ws/d-sales",
+      "name": "d-sales",
+      "namespace": [
+        "t-tenant_2da-w-ws"
+      ],
+      "uuid": "0724e5a2-5aa6-4789-8ea4-a4aedd97b891"
+    },
+    "version": 1
+  },
+  "digest": "sha256:ea5b00c2040447b0fd12b7fba0d99a79e4473ebd277fbc1b2085552d958ca54c"
+}

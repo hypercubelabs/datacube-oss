@@ -1,0 +1,4 @@
+loan_id,reference,item_id,unit_id,borrower,due_date,status,is_example,sample_label
+EX-L001,Example loan 001,EX-I001,EX-U01,Example History Centre,2026-10-20,Overdue,true,Fictional foundation sample
+EX-L002,Example loan 002,EX-I002,EX-U02,Example Science Centre,2026-12-15,Active,true,Fictional foundation sample
+EX-L003,Example loan 003,EX-I006,EX-U01,Example Local Archive,2026-10-10,Returned,true,Fictional foundation sample

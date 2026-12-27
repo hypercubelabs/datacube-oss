@@ -1,0 +1,108 @@
+{
+  "legacy-dataset": {
+    "foreign-write:frontend/src/actions/dx-ontology.js:dx.model:9778656ae30b94c0c8f44123dc5f6b8b98a461b6f21e1fef9a8b4409b89fef8e": 1,
+    "foreign-write:frontend/src/actions/dx-ontology.js:dx.model:c0b18de9687de28656acc9a52d001877dd5ee2c5aae3d023e2c164564a259bfd": 1,
+    "foreign-write:frontend/src/actions/dx.js:dx.model:1af2e1b9c375fd3679f3885b1ee80a36b10903fac6de5a687b433a714be6ac45": 1,
+    "foreign-write:frontend/src/actions/dx.js:dx.model:16962b6165b6ac031bbcd56519c78929e3292c92e8be34f234a34983b427e993": 1,
+    "foreign-write:frontend/src/services/dx-actions.js:dx.objects:351f53cd9a7216a756423b11a367795f2e2e35789389302061017ea2e23153eb": 1,
+    "foreign-write:frontend/src/services/dx-actions.js:dx.objects:f1893f9a160bad1d9a5b576c96fc8d8bc4e53f542c9469ea7679c9c83a476b5b": 1,
+    "dynamic-storage:frontend/src/services/dx-data.js:dx.*:51a6c7943014e0ce10d4415bf5b30713ceb206c5fc15bb5a969003d43e0e0e0d": 1,
+    "dynamic-storage:frontend/src/services/dx-data.js:dx.*:91257d157d40e8ad9c5946d40b82a7333226a88da6cfb51d418e43129d920ff5": 1,
+    "dynamic-storage:frontend/src/services/dx-data.js:dx.*:99deb441fef8646383c4e092702d9f2dbfc2431a782d905e915600a1654c4236": 1
+  },
+  "legacy-dashboard": {},
+  "legacy-application": {
+    "foreign-write:frontend/src/services/dx-data.js:dx.layouts:f9967cf82b2d7d8278f868aaaf7c70cdd2b4f8e67ea3278289fc275f5fb65e95": 1,
+    "foreign-write:frontend/src/services/dx-data.js:dx.layouts:0eec2ba469076a8a24f6ad5b1be710535500554ba0a660dd8685090049a04cf1": 1,
+    "foreign-write:frontend/src/services/dx-map.js:dx.map:940ff80f17a7464da03f44eba66aa6c6a32d0023a8e22cf4913efd7ac7f0688e": 1,
+    "foreign-write:frontend/src/services/dx-map.js:dx.map:c28a81f2496a926873be266d8570acac0c44267d7693623333509c34239c7419": 1,
+    "foreign-write:frontend/src/services/dx-map.js:dx.map:9601d4a8b8a51f5e6c38e50057a0acab06e0378628c6c5527f6ac0dc6426d0b5": 1,
+    "foreign-write:frontend/src/services/dx-ws.js:dx.ws:1900e5c9ccc928e5e777028fa4b5a88b39433ba85db8936c2034c013e0632ea2": 1
+  },
+  "legacy-pipeline": {},
+  "legacy-schedule": {},
+  "legacy-execution": {
+    "foreign-write:frontend/src/actions/dx.js:dx.runs:1f19ad072f5502981c45e861a1a8e45f53d692229fbd627d105f8c6bffe6852c": 1,
+    "foreign-write:frontend/src/actions/dx.js:dx.runs:496806706036a676ded47de365553a552239a91e45a076074390139d5094455b": 1,
+    "foreign-write:frontend/src/services/alerts.js:activity:0766077aa056cc92ebe446681145401c3b4ee24313538407478c5fc029caf43d": 1,
+    "foreign-write:frontend/src/services/authoring.js:runs:f32767d7e1680712f452d29b9d15805dd78457b6f821665d159e92d8834737d8": 1,
+    "foreign-write:frontend/src/services/dashboards.js:activity:5b42615fdcdfab5f2c9372fe9afb7b3580093fb3312fe971eb976560e96fadca": 1,
+    "foreign-write:frontend/src/services/dx-actions.js:dx.history:c4e9f5e1a070f345e926ecb56866b978aa77d5b37ff716f9c599c071876e47f4": 1,
+    "foreign-write:frontend/src/services/dx-actions.js:dx.history:610d8623f73a21bbef182682498d1c7191abf8ca91efaaacae7e53a80e48fa99": 1,
+    "foreign-write:frontend/src/services/dx-actions.js:dx.runs:46a707342220785abae245d97f4ae980289e1e7980d0a9bde1933530c7a13527": 1,
+    "foreign-write:frontend/src/services/dx-actions.js:dx.history:c5858263c57517fff6dd56dab4467e814a6d88a6d9c596b30a675ab0d26cc999": 1,
+    "foreign-write:frontend/src/services/pipelines.js:runs:27dbd38d2f591bd532449d06e16df2eb12d1f15facdd1fa9bfe20b90d3bde8a1": 1,
+    "foreign-write:frontend/src/services/resources.js:activity:c20c5aebd3179cf46347df2ae194237c8b1e6e648c5cbe2b96c702585dd9732e": 1,
+    "foreign-write:frontend/src/services/resources.js:activity:34717a2f88b1760a6985f5fdb793c8c0ffc4c991a428a56ca11c050e69a63613": 1,
+    "foreign-write:frontend/src/services/sql.js:queryHistory:01cb38ebd514681d15b7368e831b732200efeff9e659a69855dc6d68bf11746a": 2
+  },
+  "legacy-automation": {},
+  "legacy-sql-query": {},
+  "legacy-execution-engine": {},
+  "legacy-conversation": {
+    "foreign-write:frontend/src/services/dx-agent.js:dx.sessions:2c15041c2b776316d721b5693118767ffe88f0872195543ed9dfb695db7a1c5d": 1,
+    "foreign-write:frontend/src/services/dx-agent.js:dx.sessions:4fda91ce69a19190acb041f05f4160b298802ad57d5de3e19677f3615e0be14b": 1,
+    "foreign-write:frontend/src/services/dx-agent.js:dx.sessions:598115d0aec367e1d494705761489cc643891ac7b0efc482685d8ca748c5de28": 1,
+    "foreign-write:frontend/src/services/dx-agent.js:dx.sessions:aa38b09ad545954fcf6c10d86b90441642c73cb2e68c905fdc63cc84190a1b41": 1
+  },
+  "legacy-agent": {},
+  "legacy-tool": {},
+  "legacy-model-catalog": {},
+  "legacy-model-endpoint": {
+    "foreign-write:frontend/src/actions/dx-logic.js:dx.endpoints:0982cf787db052d2a2035bbac0bdcd644e5959fda784a7d884bb1a17a52fd390": 1
+  },
+  "legacy-evaluation": {},
+  "legacy-lineage": {},
+  "legacy-permission": {
+    "foreign-write:frontend/src/services/alerts.js:resources:5a1fc81a7dea1543b844b352ff566d3276ce165871f077961831545b94793e29": 1,
+    "foreign-write:frontend/src/services/dashboards.js:resources:1e46ca007e2cc4cf04dd997ec023a825f6a07ce84474a93efc3b24baa8699e38": 1,
+    "foreign-write:frontend/src/services/experiments.js:resources:efe3393fd7b7867ba0c9cbfd7637e90c0141584fd4f45840ba2f9a9c24013224": 1,
+    "foreign-write:frontend/src/services/genie-agents.js:resources:e51b25401f5a0babdef21e8a3758a0514218ab4e3a03367ae99f507f3c1311ba": 1,
+    "foreign-write:frontend/src/services/migration-projects.js:resources:e07e4c18985fd2d8a20bdbee0101e11649dd13fcb0eabfd23209bc2a9d8e3c09": 1,
+    "foreign-write:frontend/src/services/pipelines.js:resources:74ad4c7f0bdb61b81b97af5b957f7a86e8777751107fd1338a6e215dba59e876": 1,
+    "foreign-write:frontend/src/services/visual-data-prep.js:resources:f3274a79bf78a95d632729f013fcde2a1cb05b44ac3922da20f8ddd044a21285": 1
+  },
+  "legacy-identity": {},
+  "legacy-search": {},
+  "legacy-favorites-recents": {
+    "foreign-write:frontend/src/services/alerts.js:recents:65b4ec3e1832d8276bfeef410c95910a9963abaaa74aba3dec8ee1d201a95939": 1,
+    "foreign-write:frontend/src/services/alerts.js:favorites:248f7398b6312b5e0554333062db82227166abab67e50f47c8e07de34888e808": 1,
+    "foreign-write:frontend/src/services/catalog.js:favorites:25a6401780555f4fac81994f7aaca2e4789401412bc32f687571632130be5809": 1,
+    "foreign-write:frontend/src/services/dashboards.js:recents:4086a3c50f09c7449d5247e0068757465c948de40e757a8bc2f2efac0853f58d": 1,
+    "foreign-write:frontend/src/services/dashboards.js:favorites:25a6401780555f4fac81994f7aaca2e4789401412bc32f687571632130be5809": 1,
+    "foreign-write:frontend/src/services/experiments.js:recents:6b6f85f8ca2de9b1f1304e235d980c68cc5245755029a08c74c686adfbc84625": 1,
+    "foreign-write:frontend/src/services/experiments.js:favorites:25a6401780555f4fac81994f7aaca2e4789401412bc32f687571632130be5809": 1,
+    "foreign-write:frontend/src/services/genie-agents.js:recents:81456f2931a4339a4994c549619035b31dd863d86e34e2f66616019522c9212c": 1,
+    "foreign-write:frontend/src/services/genie-agents.js:favorites:527595476b321708b989ba3e32de2673c0f278384f20607ff63e25935615d94b": 1,
+    "foreign-write:frontend/src/services/migration-projects.js:recents:5e25836f4a38dae38109b02d6f49a17ec2ba31d8a4f5981b4b5d6fc4aa4a0ba0": 1,
+    "foreign-write:frontend/src/services/pipelines.js:recents:68df7daa37578e068399fb48ab99f453c28db3efedf8d43c35bbf4b614900998": 1,
+    "foreign-write:frontend/src/services/visual-data-prep.js:recents:5e25836f4a38dae38109b02d6f49a17ec2ba31d8a4f5981b4b5d6fc4aa4a0ba0": 1,
+    "foreign-write:frontend/src/services/visual-data-prep.js:favorites:4c2383a2d3946ef489374fe4234c4fb094da960ad3cb29b2128066b1df92816f": 1,
+    "foreign-write:frontend/src/services/workspace-view.js:favorites:25a6401780555f4fac81994f7aaca2e4789401412bc32f687571632130be5809": 1
+  },
+  "legacy-lakebase": {},
+  "legacy-version": {
+    "foreign-write:frontend/src/core/store.js:localStorage:databricks.local.v1:c3e30d1ff95d91daeb33b3345901a6e60a6aa9e1ce20277c51cf606cebca5a7d": 1,
+    "foreign-write:frontend/src/services/dx-data.js:dx.branches:40b86da214184f54e0f0c94bec66a98cb0eecc6525717e41e00fb8866c18027c": 1,
+    "foreign-write:frontend/src/services/dx-data.js:dx.branch:ca3a14f4c0f3d4ec309a7a60964884cc8ca5afd7ed2df26d8d31c38c13666e9b": 1,
+    "foreign-write:frontend/src/services/dx-data.js:dx.branch:089b62ab6a159310022a3f9bb6fe354a65a671b2558fdde0ba81d0b56f6f8de7": 1,
+    "foreign-write:frontend/src/services/dx-data.js:dx.branch:af7740613316f9d00403bdf604eae772ac9be3d34d2db8a0fd4adf4e20afe893": 1,
+    "foreign-write:frontend/src/services/dx-data.js:dx.branches:9d24cd6072b861fcf16d58ae16fafa2be508420ec517d383783d62b42fcc8c4a": 2,
+    "foreign-write:frontend/src/services/dx-data.js:dx.branch:d3239182fbab261d688db5d78b91fc474247708ea4893aba2adf7c7d5e4d0d5c": 1,
+    "foreign-write:frontend/src/services/resources.js:authoringDrafts:0c1e673eecc65b9c758b6276e48b14d591b718ebd9c5efe20eb52ff94d8245c8": 1
+  },
+  "legacy-preferences": {
+    "foreign-write:frontend/src/actions/actions.js:preferences:ce81e35a1e3c02fb1a123803bf5b00901f1262626cafedd9a768e6d352a2ba2c": 1,
+    "foreign-write:frontend/src/actions/apps.js:homePreferences:790cefa6bec8892b305583b9edb6b3ac941be671514e4a8b8efa1841efbe0a56": 1,
+    "foreign-write:frontend/src/actions/apps.js:homePreferences:0797782f4db8b3c4e7901f7cca799c18aec41728705978f6606cb795a37e8981": 1,
+    "foreign-write:frontend/src/actions/editor.js:preferences:4aee3229f2eba70fb5ed042e6fcc2c260ea9d988dea437ac7f6a758b0741fd9e": 1,
+    "foreign-write:frontend/src/actions/editor.js:preferences:762fb7d26d36d6f9ee608b287c1682b27c3711e09f7336edcdeb231e3f8c5478": 1,
+    "foreign-write:frontend/src/services/editor-preferences.js:preferences:061312c2fd43d4a9f4a7ba07890b277a0f5ee3e15152a1e15992712fa04fa749": 1,
+    "foreign-write:frontend/src/services/editor-preferences.js:preferences:ba1c524100251648f1226ce1278272b15270ab930ce766821f12f5a70ea18b21": 1,
+    "foreign-write:frontend/src/services/genie-agents.js:preferences:cf2ee227ccdac1093f9487269751bf60b03a72dfdbf9abbb535b3ae13752cd3d": 1,
+    "foreign-write:frontend/src/services/home.js:homePreferences:e68bbfa9e7f1090a3785ecfc22d88f1b7e9ad82a1fc9fe933ab17be3bf99cc03": 1,
+    "foreign-write:frontend/src/services/home.js:homePreferences:ecab0572a460dc290e8e8fb33f42d7a8a72941f1b910c19e77c2d1e05b103d96": 1,
+    "foreign-write:frontend/src/services/profile-local.js:localStorage:databricks.profile.local.v1:f4d8cdbc1ebdc99f86eb7e9f4389e1dd464e2ca49065c0388969073db4949bfd": 1,
+    "foreign-write:frontend/src/services/visual-data-prep.js:preferences:6fe6ccdcd73991b71a9097acec5506bbdf3ba0cbf3ba00687efccd80a45078da": 1
+  }
+}

@@ -1,0 +1,115 @@
+[
+  {
+    "name": "GET com Range (S3, sem corpo)",
+    "service": "s3",
+    "method": "GET",
+    "url": "http://seaweedfs:8333/datacube/warehouse/t/d/data/a.parquet",
+    "headers": {
+      "Range": "bytes=0-9"
+    },
+    "now": "2026-10-22T12:34:56.000Z",
+    "accessKeyId": "AKIDEXAMPLE0000000001",
+    "secretAccessKey": "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
+    "expectedAuthorization": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE0000000001/20261022/us-east-1/s3/aws4_request, SignedHeaders=host;range;x-amz-content-sha256;x-amz-date, Signature=449eb512c14fa8243412ae759b654af4d5dbcf3c40f3a0ae44beb5659e5abf85",
+    "expectedContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "PUT com corpo, Content-MD5 e metadados (S3)",
+    "service": "s3",
+    "method": "PUT",
+    "url": "http://seaweedfs:8333/datacube/staging/t/w/run/att/part-0.bin",
+    "headers": {
+      "Content-Type": "application/octet-stream",
+      "Content-MD5": "XrY7u+Ae7tCTyyK7j1rNww==",
+      "x-amz-meta-dc-sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "body": "hello world",
+    "now": "2026-10-22T12:34:56.000Z",
+    "accessKeyId": "AKIDEXAMPLE0000000001",
+    "secretAccessKey": "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
+    "expectedAuthorization": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE0000000001/20261022/us-east-1/s3/aws4_request, SignedHeaders=content-md5;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-dc-sha256, Signature=8ace2064a331cb930203df6a2686639763d45e81c7706a1f3fc9b1e7b8d85e2e",
+    "expectedContentSha256": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9"
+  },
+  {
+    "name": "chave com espaço, acento e sinais reservados",
+    "service": "s3",
+    "method": "GET",
+    "url": "http://seaweedfs:8333/datacube/results/a%20b/%C3%A7%21%2A%27%28%29%3D%2B.ndjson",
+    "now": "2026-10-22T12:34:56.000Z",
+    "accessKeyId": "AKIDEXAMPLE0000000001",
+    "secretAccessKey": "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
+    "expectedAuthorization": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE0000000001/20261022/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=4d11562169b47847b9a38c2159747e5e1d88e82adfd932f9551ed739c4c7084b",
+    "expectedContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "listagem com consulta (ListObjectsV2)",
+    "service": "s3",
+    "method": "GET",
+    "url": "http://seaweedfs:8333/datacube?list-type=2&prefix=warehouse%2Ft-a%2F&continuation-token=1%2Bab%2Fc%3D",
+    "now": "2026-10-22T12:34:56.000Z",
+    "accessKeyId": "AKIDEXAMPLE0000000001",
+    "secretAccessKey": "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
+    "expectedAuthorization": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE0000000001/20261022/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=8c2fb8e629167f155a92c38704b69af121fb5ea16810c4993d4815e601210e16",
+    "expectedContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "credencial temporária com x-amz-security-token",
+    "service": "s3",
+    "method": "HEAD",
+    "url": "http://seaweedfs:8333/datacube/warehouse/t/d/metadata/x.json",
+    "sessionToken": true,
+    "now": "2026-10-22T12:34:56.000Z",
+    "accessKeyId": "AKIDEXAMPLE0000000001",
+    "secretAccessKey": "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
+    "expectedAuthorization": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE0000000001/20261022/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-security-token, Signature=3bf59a0eb6abee6de577afb7f3e49123b4afdfe948c30f629c872044873755e5",
+    "expectedContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "DELETE de objeto (S3, sem corpo)",
+    "service": "s3",
+    "method": "DELETE",
+    "url": "http://seaweedfs:8333/datacube/staging/t/w/run/att/out.bin",
+    "now": "2026-10-22T12:34:56.000Z",
+    "accessKeyId": "AKIDEXAMPLE0000000001",
+    "secretAccessKey": "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
+    "expectedAuthorization": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE0000000001/20261022/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=8bd031237e0ff4e2e5277fd84eb3c856e44d8f08da3211fa700adbdb2ec449c1",
+    "expectedContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "consulta com parâmetro vazio, sem valor e repetido (ordenação por nome e valor)",
+    "service": "s3",
+    "method": "GET",
+    "url": "http://seaweedfs:8333/datacube?list-type=2&prefix=&marker&tag=b&tag=a&tag=",
+    "now": "2026-10-22T12:34:56.000Z",
+    "accessKeyId": "AKIDEXAMPLE0000000001",
+    "secretAccessKey": "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
+    "expectedAuthorization": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE0000000001/20261022/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=ceb7ef192a0fa6ea7f5c5cce2c2c6a7f52a62d789d7582bca7c61b4a4a688f98",
+    "expectedContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "chave e consulta com espaço, + e ~ (codificação RFC 3986)",
+    "service": "s3",
+    "method": "GET",
+    "url": "http://seaweedfs:8333/datacube/a%20b%2Bc~d/file%2Bname.txt?prefix=a%20b%2Bc~d&delimiter=%2F&q=a%2Bb",
+    "now": "2026-10-22T12:34:56.000Z",
+    "accessKeyId": "AKIDEXAMPLE0000000001",
+    "secretAccessKey": "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
+    "expectedAuthorization": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE0000000001/20261022/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=e98489b685a2065e5c2a8a57cf06af013a0d54e38a9af92931433b2f28c34507",
+    "expectedContentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "STS AssumeRole (POST de formulário)",
+    "service": "sts",
+    "method": "POST",
+    "url": "http://seaweedfs:8333/",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded; charset=utf-8"
+    },
+    "body": "Action=AssumeRole&Version=2011-06-15&RoleArn=arn%3Aaws%3Aiam%3A%3A000000000000%3Arole%2FDatacubeReader&RoleSessionName=dc-0123456789abcdef&DurationSeconds=900&Policy=%7B%22Version%22%3A%222012-10-17%22%7D",
+    "now": "2026-10-22T12:34:56.000Z",
+    "accessKeyId": "AKIDEXAMPLE0000000001",
+    "secretAccessKey": "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
+    "expectedAuthorization": "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE0000000001/20261022/us-east-1/sts/aws4_request, SignedHeaders=content-type;host;x-amz-date, Signature=bd622339ae0808c71f68f13f9fdecead4ee72e45e4607f939381e6529b06b6a4",
+    "expectedContentSha256": null
+  }
+]

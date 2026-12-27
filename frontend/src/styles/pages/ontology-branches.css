@@ -1,0 +1,26 @@
+/* DAT-131: ontology branches, proposals and review. Tokens only; works in light and dark. */
+.br-banner{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.br-banner-n{margin-left:auto;font-weight:600}
+.br-meta{margin:6px 0 12px}
+.br-res{margin:0 0 12px;max-width:1040px}
+.br-res>header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.br-res h3{margin:6px 0 0}
+.br-res.conflict{border-color:var(--warn,currentColor)}
+.br-resolve{margin:8px 0;padding:12px;border-radius:6px;background:var(--surface-2)}
+.br-ok{color:var(--ok,inherit);margin:6px 0}
+.br-bad{color:var(--bad,inherit);margin:6px 0}
+.br-old{text-decoration:line-through;opacity:.8;word-break:break-word}
+.br-new{font-weight:600;word-break:break-word}
+.br-none{opacity:.6}
+.br-preview{margin-top:12px;border-top:1px solid var(--border,currentColor);padding-top:8px}
+.br-scroll{overflow:auto;max-height:280px;margin:8px 0}
+.br-table{border-collapse:collapse;font-size:13px;min-width:100%}
+.br-table th,.br-table td{text-align:left;padding:4px 10px;border-bottom:1px solid var(--border,currentColor);white-space:nowrap}
+.br-issues{margin:8px 0;padding:0;list-style:none}
+.br-talk{max-width:1040px;margin-top:16px}
+.br-activity{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.br-activity q{display:block;margin:2px 0 0;opacity:.9}
+.br-activity small{display:block}
+.br-talk textarea,.br-res textarea{width:100%;max-width:560px}
+.dx-branch{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (max-width:640px){.br-res-a{width:100%}}

@@ -1,0 +1,22 @@
+/* DAT-133: Agent Studio additions. Uses the approved dx-* tokens; only layout details live here. */
+.ast-form{overflow:auto}
+.ast-field{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.ast-field>span{font-weight:600;font-size:12px}
+.ast-text{min-height:120px;resize:vertical;font-family:inherit}
+.ast-add{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.ast-add select{flex:1 1 130px;min-width:0}
+.ast-var{display:flex;gap:6px;margin:0 0 6px}
+.ast-var input{flex:1 1 0;min-width:0}
+.ast-note{margin:8px 12px;padding:8px 10px;border-radius:6px;font-size:13px;background:var(--dx-surface-2,rgba(127,127,127,.12))}
+.ast-note.ok{border-left:3px solid var(--dx-ok,#2a9d5c)}
+.ast-note.bad{border-left:3px solid var(--dx-bad,#d64545)}
+.ast-steps{margin:6px 0;font-size:12px}
+.ast-steps ol{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.ast-steps li{display:flex;flex-direction:column;gap:2px}
+.ast-steps li small{word-break:break-word}
+.ast-steps li.failed strong{color:var(--dx-bad,#d64545)}
+.ast-mode{padding:4px 12px 0}
+.ast-sel{max-width:260px}
+.ast-turn{margin:8px 0;display:flex;flex-direction:column;gap:4px}
+.ast-bad{color:var(--dx-bad,#d64545)}
+.ast-log strong,.ast-log small{display:block}

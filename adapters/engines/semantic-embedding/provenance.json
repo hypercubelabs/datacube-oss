@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "installation-runtime-reference",
+  "image": "python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+  "modelDigest": "sha256:a52437252fba15673d92085276554d23b4c95638fbb8b97dca83236ac03123a1",
+  "pipeline": {
+    "version": "semantic-embedding-v1",
+    "repository": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "2c4055b12046f11709e9df2c122e59ffbdc2f900",
+    "modelSha256": "66fc00f5f29afcaff34092e1bdd20008ca3918265a82fb9695a551e510cc4ebc",
+    "tokenizerSha256": "b60b6b43406a48bf3638526314f3d232d97058bc93472ff2de930d43686fa441",
+    "onnxruntime": "1.22.1",
+    "tokenizers": "0.21.2",
+    "dimensions": 384,
+    "maxTokens": 128,
+    "pooling": "attention-mean",
+    "normalization": "l2",
+    "execution": "sequential-tokenizer-then-onnx"
+  },
+  "libsTreeDigest": "sha256:417b5151d1cbae03cde6d641db40e3f8034ee44bbe5f9fd88ea9f1227f737e56",
+  "modelLicense": {
+    "id": "Apache-2.0",
+    "path": "LICENSE-model.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "source": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  },
+  "workerFiles": {
+    "semantic_worker.py": "851bce90b9406d47f9b385b5d56e9eab68bc49026e85922102705aa994b3310c",
+    "semantic_tokenizer.py": "791acf02140a1635508bfe2a406e774b2184cf6305e4dc85a2af7d4bd492a8b9",
+    "semantic_onnx.py": "ff90da2d1c379e2efc5b4d9298241483b69a244d640581fb491f90e9bde4317b"
+  },
+  "scope": "Own physical CPU proof with synthetic texts; not an upstream attestation. Wheel metadata/licenses are retained; base-image transitive licensing is not inventoried."
+}

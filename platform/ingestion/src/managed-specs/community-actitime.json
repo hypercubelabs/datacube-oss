@@ -1,0 +1,53 @@
+{
+  "specVersion": 1,
+  "id": "community-actitime",
+  "version": "1.0.0",
+  "connector": "managed:community-actitime",
+  "title": "actiTIME",
+  "vendor": "actiTIME",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "basic",
+    "fields": [
+      {
+        "name": "username",
+        "label": "Username",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.actitime.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://www.actitime.com/api-documentation",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "The public API response format was not confirmed against a test account, so no object is mapped yet."
+}

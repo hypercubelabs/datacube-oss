@@ -1,0 +1,11 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { randomBytes, randomUUID } from 'node:crypto';
+import { browserIdpConfiguration, generateIdentityTls } from '../../src/idp-configuration.ts';
+const path = process.env.DATACUBE_AUTH_HARNESS_DIR;
+if (!path) throw Error('private harness directory required');
+mkdirSync(`${path}/keys`, { recursive: false });
+const write = (name: string, value: unknown) => writeFileSync(`${path}/${name}`, typeof value === 'string' ? value : JSON.stringify(value), { flag: 'wx', mode: 0o600 });
+for (const [name, value] of Object.entries(await generateIdentityTls())) write(`keys/${name}`, value);
+write('keys/dex_config', browserIdpConfiguration(18470));
+write('operator.json', { email: 'authentication-harness@example.invalid', userId: randomUUID(), password: randomBytes(32).toString('base64url'), newPassword: randomBytes(32).toString('base64url') });
+console.log('Private authentication harness prepared.');

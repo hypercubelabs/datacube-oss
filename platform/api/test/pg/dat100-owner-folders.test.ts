@@ -1,0 +1,22 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { dat100World } from './dat100-world.ts';
+import type { Dat100World } from './dat100-world.ts';
+let w: Dat100World;
+before(async () => { w = await dat100World(); });
+after(async () => w?.close());
+test('agent is born in the folder, moves and respects trash and refuses reading', async () => {
+  const folder = await w.call('POST','/v1/folders',{name:'Agentes',parent:(await w.call('GET','/v1/workspace')).json().home.ref});
+  assert.equal(folder.statusCode,201,folder.body); const target=folder.json();
+  const agent = await w.call('POST','/v1/tess-agents',{name:'Agente em pasta',description:'Descrição',datasets:[],instructions:'Responda SQL.',sqlExamples:[],modelPolicy:'default',parentId:target.ref.id});
+  assert.equal(agent.statusCode,201,agent.body);const id=agent.json().ref.id;
+  const items=(await w.call('GET',`/v1/folders/${target.ref.id}/items`)).json().items;
+  const entry=items.find((x:any)=>x.ref.id===id);assert.equal(entry.kind,'tess_agent');
+  const moved=await w.call('PATCH',`/v1/assets/${id}`,{parent:(await w.call('GET','/v1/workspace')).json().home.ref},'ana',{'if-match':`"${entry.revision}"`});
+  assert.equal(moved.statusCode,200,moved.body);
+  assert.equal((await w.call('GET',`/v1/tess-agents/${id}`,undefined,'bob')).statusCode,404);
+  assert.equal((await w.call('POST',`/v1/assets/${id}/trash`)).statusCode,200);
+  assert.equal((await w.call('GET',`/v1/tess-agents/${id}`)).statusCode,404);
+  assert.equal((await w.call('POST',`/v1/trash/${id}/restore`)).statusCode,200);
+  assert.equal((await w.call('GET',`/v1/tess-agents/${id}`)).statusCode,200);
+});

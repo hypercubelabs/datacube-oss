@@ -1,0 +1,13 @@
+{
+  "name": "@datacube/f1",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "description": "Portão F1 (DAT-37): suíte de aceite de ponta a ponta contra a instalação real. Sem dependências próprias: importa o código de ../../platform e de ../../workers por caminho relativo e usa os pacotes instalados em platform/node_modules.",
+  "scripts": {
+    "typecheck": "node ../../platform/node_modules/typescript/bin/tsc -p tsconfig.json",
+    "test:unit": "node --test \"unit/*.test.ts\"",
+    "test": "node --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./reporter.mjs --test-reporter-destination=${F1_RELATORIO_SUITE:-/tmp/f1-suite.json} \"sec-*.test.ts\""
+  }
+}

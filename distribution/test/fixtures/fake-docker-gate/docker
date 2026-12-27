@@ -1,0 +1,73 @@
+#!/bin/sh
+# Docker test double for F1 gate tests. Record calls in $FAKE_DOCKER_LOG.
+# FAKE_GATE_FAIL matches test commands that exit with code 1 on start.
+# FAKE_COMPOSE_FAIL matches failing Compose calls with grep -E.
+# FAKE_GATE_IDP_LEFT=1 simulates a test issuer left by a previous gate.
+# FAKE_GATE_RESTORED_LEFT=1 simulates a restored project left by an interrupted gate.
+# FAKE_GATE_RUNTIME_PRESENT=1 marks the Python runtime image as cached.
+# FAKE_PULL_FAIL=1 simulates a failed image pull.
+# FAKE_GATE_SERVICES_UP=1 makes compose ps -q return running containers.
+# FAKE_GATE_SIGNAL uses SIGNAL|pattern to send TERM, INT or HUP to the gate on matching commands.
+# FAKE_GATE_SIGNAL2 configures a second signal, for example during cleanup.
+# $FAKE_DOCKER_LOG.create.<name> records container creation arguments.
+echo "$*" >> "${FAKE_DOCKER_LOG:?}"
+case "$1" in
+  info)
+    case "$*" in
+      *MemTotal*) echo 8000000000 ;;
+      *Architecture*) echo x86_64 ;;
+    esac
+    exit 0 ;;
+  compose)
+    if [ "$2" = version ]; then echo 2.38.2; exit 0; fi
+    if [ -n "${FAKE_COMPOSE_FAIL:-}" ] && echo "$*" | grep -Eq "$FAKE_COMPOSE_FAIL"; then exit 1; fi
+    if [ "${FAKE_GATE_SERVICES_UP:-0}" = 1 ]; then case "$*" in *" ps "*"-q"*) echo id-servico ;; esac; fi
+    exit 0 ;;
+  image)
+    case "$*" in
+      *python@sha256*) if [ "${FAKE_GATE_RUNTIME_PRESENT:-0}" = 1 ]; then echo sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; exit 0; fi; exit 1 ;;
+    esac
+    echo sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; exit 0 ;;
+  pull)
+    if [ -n "${FAKE_PULL_FAIL:-}" ]; then echo "pull falhou (simulado)" >&2; exit 1; fi
+    exit 0 ;;
+  network)
+    if [ "$2" = ls ] && [ "${FAKE_GATE_RESTORED_LEFT:-0}" = 1 ]; then echo id-rede-restaurada; fi
+    exit 0 ;;
+  volume)
+    case "$2" in
+      create) echo "$3"; exit 0 ;;
+      inspect) exit 1 ;;
+      ls) if [ "${FAKE_GATE_RESTORED_LEFT:-0}" = 1 ]; then echo datacube-gate_pgdata; fi; exit 0 ;;
+    esac
+    exit 0 ;;
+  create)
+    name=''
+    prev=''
+    for arg in "$@"; do
+      if [ "$prev" = --name ]; then name=$arg; fi
+      prev=$arg
+    done
+    echo "$*" > "$FAKE_DOCKER_LOG.create.$name"
+    exit 0 ;;
+  start)
+    for arg in "$@"; do name=$arg; done
+    created=$(cat "$FAKE_DOCKER_LOG.create.$name" 2>/dev/null || true)
+    command=${created#*datacube-portao-teste }
+    if [ -n "${FAKE_GATE_FAIL:-}" ] && echo "$command" | grep -Eq "$FAKE_GATE_FAIL"; then
+      echo "  FALHOU  (simulado) $command"
+      exit 1
+    fi
+    for spec in "${FAKE_GATE_SIGNAL:-}" "${FAKE_GATE_SIGNAL2:-}"; do
+      if [ -n "$spec" ] && echo "$command" | grep -Eq "${spec#*|}"; then kill -s "${spec%%|*}" "$PPID"; fi
+    done
+    echo "  ok      (simulado) $command"
+    exit 0 ;;
+  ps)
+    case "$*" in
+      *service=idp-teste*) if [ "${FAKE_GATE_IDP_LEFT:-0}" = 1 ]; then echo id-idp-teste; fi ;;
+      *project=datacube-gate*) if [ "${FAKE_GATE_RESTORED_LEFT:-0}" = 1 ]; then echo id-restaurada; fi ;;
+    esac
+    exit 0 ;;
+esac
+exit 0

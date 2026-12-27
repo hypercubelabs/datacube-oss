@@ -1,0 +1,200 @@
+{
+  "specVersion": 1,
+  "id": "community-surveymonkey",
+  "version": "1.0.0",
+  "connector": "managed:community-surveymonkey",
+  "title": "SurveyMonkey",
+  "vendor": "SurveyMonkey",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "oauth-rest",
+  "preset": null,
+  "auth": {
+    "kind": "oauth_u2m",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token (granted by the OAuth consent)",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null,
+    "oauth": {
+      "authorizeUrl": "https://api.surveymonkey.com/oauth/authorize",
+      "tokenUrl": "https://api.surveymonkey.com/oauth/token",
+      "revokeUrl": null,
+      "scopes": [
+        "surveys_read",
+        "contacts_read"
+      ],
+      "scopeSeparator": "space",
+      "authorizeParams": [],
+      "tokenBody": "form",
+      "revoke": "none"
+    }
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.surveymonkey.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "surveys",
+      "path": "/v3/surveys",
+      "method": "GET",
+      "pagination": {
+        "kind": "page",
+        "param": "page",
+        "limitParam": "per_page",
+        "nextPath": null,
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "data",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "nickname",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "date_created",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "date_modified",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "contacts",
+      "path": "/v3/contacts",
+      "method": "GET",
+      "pagination": {
+        "kind": "page",
+        "param": "page",
+        "limitParam": "per_page",
+        "nextPath": null,
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "data",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "first_name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "last_name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "contact_lists",
+      "path": "/v3/contact_lists",
+      "method": "GET",
+      "pagination": {
+        "kind": "page",
+        "param": "page",
+        "limitParam": "per_page",
+        "nextPath": null,
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "data",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developer.surveymonkey.com/api/v3/",
+  "baseUrl": "https://api.surveymonkey.com",
+  "headers": []
+}

@@ -1,0 +1,49 @@
+{
+  "specVersion": 1,
+  "id": "community-google-sheets-and-docs",
+  "version": "1.0.0",
+  "connector": "managed:community-google-sheets-and-docs",
+  "title": "Google Sheets and Docs",
+  "vendor": "Google",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "sheets.googleapis.com",
+      "docs.googleapis.com",
+      "oauth2.googleapis.com",
+      "accounts.google.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developers.google.com/sheets/api",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Rows come back as arrays of arrays, not objects, and the sheet id is part of the path."
+}

@@ -1,0 +1,47 @@
+{
+  "specVersion": 1,
+  "id": "community-azure-data-manager-for-energy-adme-osdu",
+  "version": "1.0.0",
+  "connector": "managed:community-azure-data-manager-for-energy-adme-osdu",
+  "title": "Azure Data Manager for Energy (ADME OSDU)",
+  "vendor": "Microsoft",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.energy.azure.com",
+      "login.microsoftonline.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://learn.microsoft.com/azure/energy-data-services/",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "OSDU search is a POST with a query body and tokens come from Microsoft Entra on another host."
+}

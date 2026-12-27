@@ -1,0 +1,51 @@
+{
+  "name": "datacube-frontend",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 8781 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 8781 --strictPort",
+    "check": "node scripts/check.mjs && node scripts/check-names.mjs && node scripts/check-concepts.mjs && node scripts/check-i18n.mjs && node --test scripts/dispatch-maps.test.mjs && node ../platform/contracts-ts/scripts/generate.mjs --check",
+    "test:dc": "node --test scripts/data-classification-bodies.test.mjs && node --import ./scripts/loader/register.mjs scripts/data-classification-probe.mjs",
+    "test:guard": "node --test scripts/check-concepts.test.mjs",
+    "test:panels": "node --experimental-vm-modules --test scripts/editor-panels.test.mjs scripts/catalog-panels.test.mjs scripts/action-queue-lifecycle.test.mjs",
+    "test:query-context": "node --experimental-vm-modules --test scripts/query-context-integrity.test.mjs",
+    "test:screens": "node --test scripts/screens-render.test.mjs scripts/lineage-render.test.mjs",
+    "test:bodies": "node --import ./scripts/loader/register.mjs --test scripts/authoring-cleanup.test.mjs scripts/remote-file-save-integrity.test.mjs scripts/object-storage-bodies.test.mjs scripts/ingestion-upload-bodies.test.mjs scripts/dashboard-bodies.test.mjs scripts/query-bodies.test.mjs scripts/ontology-bodies.test.mjs scripts/actions-bodies.test.mjs scripts/alert-bodies.test.mjs scripts/job-bodies.test.mjs scripts/visual-prep-bodies.test.mjs scripts/permissions-bodies.test.mjs scripts/ontology-security-bodies.test.mjs scripts/workspace-bodies.test.mjs scripts/catalog-bodies.test.mjs scripts/catalog-cat-bodies.test.mjs scripts/discover-bodies.test.mjs scripts/compute-bodies.test.mjs scripts/compute-ai-search-bodies.test.mjs scripts/users-bodies.test.mjs scripts/tess-bodies.test.mjs scripts/volumes-bodies.test.mjs scripts/notebooks-bodies.test.mjs scripts/pipeline-bodies.test.mjs scripts/database-bodies.test.mjs scripts/serving-bodies.test.mjs scripts/dat248-defeitos-1211.test.mjs scripts/tess-model-bodies.test.mjs scripts/tess-hosted-data-bodies.test.mjs scripts/tess-mcp-bodies.test.mjs scripts/tess-connectors-bodies.test.mjs scripts/tess-screens-load.test.mjs scripts/object-page-load.test.mjs scripts/object-lookup.test.mjs scripts/catalog-insights-empty.test.mjs scripts/settings-bodies.test.mjs scripts/settings-r2b-bodies.test.mjs scripts/settings-update.test.mjs scripts/git-folders-bodies.test.mjs scripts/lakebase-bodies.test.mjs scripts/lakebase-export.test.mjs scripts/lakebase-branches.test.mjs scripts/lakebase-restore.test.mjs scripts/apps-runtime-screens.test.mjs scripts/mfa-bodies.test.mjs scripts/search-bodies.test.mjs scripts/tess-agents-bodies.test.mjs scripts/console-bodies.test.mjs scripts/apps-bodies.test.mjs scripts/tess-chat-bodies.test.mjs scripts/tess-routing.test.mjs scripts/tess-events.test.mjs scripts/markdown-safe.test.mjs scripts/tess-steps.test.mjs scripts/genie-one-engine.test.mjs scripts/genie-one-visual.test.mjs scripts/workshop-widgets-bodies.test.mjs scripts/automate-bodies.test.mjs scripts/approvals-bodies.test.mjs scripts/ontology-branches-bodies.test.mjs scripts/studio-bodies.test.mjs scripts/onboarding.test.mjs scripts/ontology-links.test.mjs scripts/explorer-map-bodies.test.mjs scripts/explorer-saved-bodies.test.mjs scripts/explorer-found.test.mjs scripts/platform-config.test.mjs scripts/agent-health-bodies.test.mjs scripts/parity-defaults-bodies.test.mjs scripts/object-view-bodies.test.mjs scripts/navigation-links.test.mjs scripts/sql-editor-bodies.test.mjs scripts/dashboard-cross-filters.test.mjs scripts/discover-rich-text.test.mjs scripts/r3a-bodies.test.mjs scripts/notebook-collab-bodies.test.mjs scripts/ml-bodies.test.mjs scripts/notification-pickers-bodies.test.mjs scripts/session-identity-bodies.test.mjs scripts/account-console-bodies.test.mjs scripts/ideas-bodies.test.mjs scripts/metric-view-bodies.test.mjs scripts/synced-table-screen.test.mjs scripts/lakebase-cdf-screen.test.mjs scripts/partner-connect-bodies.test.mjs scripts/models-register.test.mjs",
+    "brand:tokens": "node scripts/brand-tokens.mjs",
+    "api:operations": "node scripts/gen-api-operations.mjs",
+    "test:i18n": "node --test scripts/i18n.test.mjs scripts/phrases.test.mjs",
+    "test:workspace-switch": "node --import ./scripts/loader/register.mjs --test scripts/workspace-switch.test.mjs",
+    "test:titles": "node --test scripts/page-title-limit.test.mjs",
+    "test:ai-index": "node --import ./scripts/loader/register.mjs --test scripts/ai-search-index-bodies.test.mjs scripts/ai-search-index-screen.test.mjs",
+    "test:gateway": "node --test scripts/gateway-provider-form.test.mjs",
+    "test:managed": "node --import ./scripts/loader/register.mjs --test scripts/managed-oauth-bodies.test.mjs",
+    "test:clean-rooms": "node --import ./scripts/loader/register.mjs --test scripts/clean-rooms-screen.test.mjs",
+    "test:catalog-workspaces": "node --experimental-vm-modules --test scripts/catalog-workspaces-tab.test.mjs",
+    "test:account": "node --experimental-vm-modules --import ./scripts/loader/register.mjs --test scripts/account-demo-boundary.test.mjs scripts/account-groups.test.mjs scripts/account-dialog-focus.test.mjs scripts/account-workspace-details.test.mjs scripts/account-metastore-sharing.test.mjs scripts/account-cloud-workspaces.test.mjs scripts/account-not-applicable.test.mjs scripts/account-features.test.mjs scripts/account-workspaces.test.mjs scripts/usage-dashboard.test.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "pixelmatch": "7.1.0",
+    "pngjs": "7.0.0",
+    "vite": "6.4.4"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/language": "6.13.1",
+    "@dagrejs/dagre": "3.1.1",
+    "@lezer/highlight": "1.2.5",
+    "codemirror": "6.0.2",
+    "maplibre-gl": "5.7.3",
+    "plotly.js-dist-min": "3.7.0",
+    "pmtiles": "4.3.0",
+    "yaml": "2.9.1"
+  }
+}

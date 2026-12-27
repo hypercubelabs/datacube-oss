@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { publishPolicy } from '@datacube/policy';
+import { grantMembership } from '@datacube/identity';
+import { adminContext } from '@datacube/runs/testing';
+import { dat100World,A,B,WS } from './dat100-world.ts';
+
+test('S4 HTTP: heritage, exclusive redirect, MANAGE, CAS, replay, authorized destination and metastore standard',async()=>{
+ const w=await dat100World();
+ const headers=(revision:number,key:string)=>({'if-match':`"${revision}"`,'idempotency-key':key});
+ try{
+  assert.equal((await w.call('POST','/v1/catalogs',{name:'requests'})).statusCode,201);
+  assert.equal((await w.call('POST','/v1/catalogs/requests/schemas',{name:'child'})).statusCode,201);
+  const cat='/v1/access-request-destinations/catalog/requests',child='/v1/access-request-destinations/schema/requests.child';
+  assert.equal((await w.call('GET',cat,undefined,'bob')).statusCode,404);
+  const empty=await w.call('GET',child);assert.equal(empty.statusCode,200,empty.body);assert.equal(empty.headers.etag,'"1"');assert.equal(empty.json().canRequest,false);
+  const body={destinations:[{type:'redirect_url',value:'https://example.invalid/access'}]};
+  const saved=await w.call('PUT',cat,body,'ana',headers(1,'save'));assert.equal(saved.statusCode,200,saved.body);assert.equal(saved.headers.etag,'"2"');
+  assert.deepEqual((await w.call('PUT',cat,body,'ana',headers(1,'save'))).json(),saved.json());
+  const inherited=await w.call('GET',child);assert.equal(inherited.json().source,'inherited');assert.deepEqual(inherited.json().effective,body.destinations);assert.deepEqual(inherited.json().inheritedFrom,{kind:'catalog',id:'requests'});
+  const asset=await w.call('POST','/v1/assets',{kind:'dataset',parent:null,name:'Pedidos',classification:'internal'});assert.equal(asset.statusCode,201,asset.body);
+  await w.app.withTenant(A,s=>w.catalog.registerTable(s,WS,{catalog:'requests',schema:'child',table:'orders',datasetId:asset.json().ref.id,createdBy:'ana',now:new Date()}));
+  const dataset='/v1/access-request-destinations/dataset/'+asset.json().ref.id;
+  assert.deepEqual((await w.call('GET',dataset)).json().effective,body.destinations);
+  await w.app.withTenant(A,s=>s.query("INSERT INTO fundacao.local_accounts(tenant_id,email,user_id,subject_id) VALUES($1,'ana@example.invalid','test-account','ana')",[A]));
+  const ownResponse=await w.call('GET',child);assert.equal(ownResponse.statusCode,200,ownResponse.body);const owner=ownResponse.json();assert.equal(owner.source,'owner');assert.deepEqual(owner.effective,[{type:'email',value:'ana@example.invalid'}]);
+  assert.equal((await w.call('PUT','/v1/catalogs/requests/schemas/child',{owner:{kind:'group',id:'admin'}},'ana',headers(1,'group-owner'))).statusCode,200);
+  assert.equal((await w.call('GET',child)).json().source,'inherited');
+  assert.equal((await w.call('PUT','/v1/catalogs/requests/schemas/child',{owner:'ana'},'admin',headers(2,'owner-back'))).statusCode,200);
+  assert.equal((await w.call('PUT',cat,body,'ana',headers(1,'stale'))).statusCode,409);
+  for(const destinations of [[...body.destinations,{type:'email',value:'data@example.invalid'}],[{type:'redirect_url',value:'javascript:alert(1)'}],[{type:'redirect_url',value:'https://user:password@example.invalid/access'}],[{type:'email',value:'invalid'}]])assert.equal((await w.call('PUT',cat,{destinations},'ana',headers(2,'bad-'+JSON.stringify(destinations).length))).statusCode,400);
+  await w.app.withTenant(A,s=>publishPolicy(s,adminContext(A,WS),{workspaceId:WS,policyId:'bob-modify',subject:{kind:'human',id:'bob'},resource:{kind:'catalog',id:'requests'},operations:['read','write']}));
+  assert.equal((await w.call('GET',cat,undefined,'bob')).statusCode,200);
+  assert.equal((await w.call('PUT',cat,{destinations:[]},'bob',headers(2,'modify-only'))).statusCode,403);
+  assert.ok((await w.app.withTenant(A,s=>s.query("SELECT 1 FROM fundacao.audit WHERE operation='access-destinations.refused' AND decision='denied' AND subject_id='bob'"))).rowCount!>0);
+  const mail={destinations:[{type:'email',value:'schema@example.invalid'}]};assert.equal((await w.call('PUT',child,mail,'ana',headers(1,'child'))).statusCode,200);
+  assert.equal((await w.call('GET',child)).json().source,'explicit');
+  assert.equal((await w.call('PUT',child,{destinations:[]},'ana',headers(2,'clear-child'))).statusCode,200);
+  assert.equal((await w.call('GET',child)).json().source,'owner');
+  assert.equal((await w.call('PUT',child,{destinations:[],sendToOwners:false},'ana',headers(3,'wrong-level'))).statusCode,400);
+  const notification={destinations:[{type:'notification_destination',value:'destination-1'}]};
+  assert.equal((await w.call('PUT',child,notification,'ana',headers(3,'missing-destination'))).statusCode,404);
+  // The service of notifications is the owner of existence; the grant of use is separated from authorship.
+  await w.app.withTenant(A,s=>s.query(`INSERT INTO acoes.notification_destinations(tenant_id,workspace_id,destination_id,name,type,secret_ref,owner_subject_id) VALUES($1,$2,'destination-1','Operação','webhook',$3,'ana')`,[A,WS,JSON.stringify({provider:'test',id:'secret',revision:'1'})]));
+  assert.equal((await w.call('PUT',child,notification,'ana',headers(3,'no-use'))).statusCode,404);
+  await w.app.withTenant(A,s=>publishPolicy(s,adminContext(A,WS),{workspaceId:WS,policyId:'use-destination',subject:{kind:'human',id:'ana'},resource:{kind:'notification_destination',id:'destination-1'},operations:['read','execute']}));
+  assert.equal((await w.call('PUT',child,notification,'ana',headers(3,'use'))).statusCode,200);
+  assert.equal((await w.call('GET',child,undefined,'ana',{},B)).statusCode,404);
+  const bindings=await w.call('GET','/v1/catalogs/requests/workspaces');
+  assert.equal((await w.call('PUT','/v1/catalogs/requests/workspaces',{mode:'isolated',workspaces:[{id:WS,access:'read_write'}]},'ana',{'if-match':String(bindings.headers.etag),'idempotency-key':'s4-isolated'})).statusCode,200);
+  assert.equal((await w.call('GET',child,undefined,'ana',{},A,'ws-2')).statusCode,404);
+  assert.equal((await w.app.withTenant(B,s=>s.query('SELECT 1 FROM fundacao.object_metadata'))).rowCount,0);
+  const meta='/v1/access-request-destinations/metastore/'+A;
+  assert.equal((await w.call('GET',meta,undefined,'admin')).statusCode,404);
+  await w.app.withTenant(A,s=>grantMembership(s,adminContext(A,'default'),{workspaceId:'default',subjectId:'admin',subjectKind:'human',groups:['admin']}));
+  const config=await w.call('PUT',meta,{destinations:[{type:'email',value:'metastore@example.invalid'}],sendToOwners:false},'admin',headers(1,'metastore'));assert.equal(config.statusCode,200,config.body);
+  const globalDestination={destinations:[{type:'notification_destination',value:'global-1'}],sendToOwners:false};
+  await w.app.withTenant(A,s=>s.query(`INSERT INTO acoes.notification_destinations(tenant_id,workspace_id,destination_id,name,type,secret_ref,owner_subject_id) VALUES($1,'default','global-1','Global','webhook',$2,'admin')`,[A,JSON.stringify({provider:'test',id:'global',revision:'1'})]));
+  assert.equal((await w.call('PUT',meta,globalDestination,'admin',headers(2,'global-denied'))).statusCode,404);
+  await w.app.withTenant(A,s=>publishPolicy(s,adminContext(A,'default'),{workspaceId:'default',policyId:'global-use',subject:{kind:'human',id:'admin'},resource:{kind:'notification_destination',id:'global-1'},operations:['read','execute']}));
+  const global=await w.call('PUT',meta,globalDestination,'admin',headers(2,'global-use'));assert.equal(global.statusCode,200,global.body);
+  await w.app.withTenant(A,s=>publishPolicy(s,adminContext(A,'default'),{workspaceId:'default',policyId:'global-use',subject:{kind:'human',id:'admin'},resource:{kind:'notification_destination',id:'global-1'},operations:['read','execute'],expiresAt:new Date(0)}));
+  assert.equal((await w.call('PUT',meta,globalDestination,'admin',headers(2,'global-use'))).statusCode,404);
+  assert.equal((await w.call('PUT',meta,{destinations:[{type:'email',value:'metastore@example.invalid'}],sendToOwners:false},'admin',headers(3,'global-email'))).statusCode,200);
+  await w.call('PUT',cat,{destinations:[]},'ana',headers(2,'clear-cat'));await w.call('PUT',child,{destinations:[]},'ana',headers(4,'clear-notification'));
+  const fallback=(await w.call('GET',child)).json();assert.equal(fallback.source,'default');assert.deepEqual(fallback.effective,[{type:'email',value:'metastore@example.invalid'}]);
+ }finally{await w.close();}
+});

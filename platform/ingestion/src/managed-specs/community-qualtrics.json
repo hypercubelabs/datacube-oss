@@ -1,0 +1,200 @@
+{
+  "specVersion": 1,
+  "id": "community-qualtrics",
+  "version": "1.0.0",
+  "connector": "managed:community-qualtrics",
+  "title": "Qualtrics",
+  "vendor": "Qualtrics",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "api_key",
+    "fields": [
+      {
+        "name": "base_url",
+        "label": "Data center URL (https://<datacenter>.qualtrics.com)",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "api_key",
+        "label": "API token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": "header",
+    "apiKeyName": "X-API-TOKEN",
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.qualtrics.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "surveys",
+      "path": "/API/v3/surveys",
+      "method": "GET",
+      "pagination": {
+        "kind": "link",
+        "param": null,
+        "limitParam": null,
+        "nextPath": "result.nextPage",
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "result.elements",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "ownerId",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "creationDate",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "lastModified",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "mailing_lists",
+      "path": "/API/v3/mailinglists",
+      "method": "GET",
+      "pagination": {
+        "kind": "link",
+        "param": null,
+        "limitParam": null,
+        "nextPath": "result.nextPage",
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "mailingListId"
+      ],
+      "itemsPath": "result.elements",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "mailingListId",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "ownerId",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "creationDate",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "lastModifiedDate",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "directories",
+      "path": "/API/v3/directories",
+      "method": "GET",
+      "pagination": {
+        "kind": "link",
+        "param": null,
+        "limitParam": null,
+        "nextPath": "result.nextPage",
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "directoryId"
+      ],
+      "itemsPath": "result.elements",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "directoryId",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://api.qualtrics.com/",
+  "baseUrl": null,
+  "headers": []
+}

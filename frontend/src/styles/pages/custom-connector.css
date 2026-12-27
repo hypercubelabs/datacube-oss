@@ -1,0 +1,15 @@
+.custom-connector-page{max-width:720px;gap:14px}
+.custom-connector-form{display:grid;gap:12px;max-width:620px}
+.custom-connector-form label{min-width:0}
+.custom-connector-form textarea{resize:vertical;min-width:0}
+.custom-connector-form button,.custom-connector-page>button{justify-self:start}
+.custom-connector-page .dbc-steps{display:flex;gap:16px;flex-wrap:wrap;padding:0;list-style:none;color:var(--text-2)}
+.custom-connector-page .dbc-steps [aria-current="step"]{color:var(--text);font-weight:600}
+.custom-connector-page h2{margin:0}
+.custom-oauth{display:grid;gap:10px;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.custom-oauth h3{margin:0;font-size:14px}
+.custom-oauth-missing{margin:0;padding-left:18px;color:var(--text-2)}
+.custom-oauth code{font-size:12px;word-break:break-all}
+.custom-oauth-actions{display:flex;gap:8px;flex-wrap:wrap}
+.custom-oauth-notice{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)}
+.custom-oauth-warning{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0;color:var(--text)}

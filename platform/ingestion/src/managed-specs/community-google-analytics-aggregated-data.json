@@ -1,0 +1,48 @@
+{
+  "specVersion": 1,
+  "id": "community-google-analytics-aggregated-data",
+  "version": "1.0.0",
+  "connector": "managed:community-google-analytics-aggregated-data",
+  "title": "Google Analytics Aggregated Data",
+  "vendor": "Google",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "analyticsdata.googleapis.com",
+      "oauth2.googleapis.com",
+      "accounts.google.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developers.google.com/analytics/devguides/reporting/data/v1",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Reports are POST runReport calls with a request body, which the REST runtime does not send."
+}

@@ -1,0 +1,33 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { dat100World, A, B, WS } from './dat100-world.ts';
+import type { Dat100World } from './dat100-world.ts';
+let w: Dat100World;
+before(async () => { w = await dat100World(); });
+after(async () => w?.close());
+test('feedback persists with session subject; only admin reads in the same tenant/workspace and RLS closes direct access', async () => {
+  const sent = await w.call('POST', '/v1/feedback', { page: '/workspace', text: 'Melhorar navegação', rating: 4 });
+  assert.equal(sent.statusCode, 201, sent.body);
+  assert.equal(sent.json().subjectId, 'ana');
+  const input = { page: '/workspace', text: 'Envio repetido' }, headers = { 'idempotency-key': 'repeat-feedback' };
+  const once = await w.call('POST', '/v1/feedback', input, 'ana', headers);
+  assert.deepEqual((await w.call('POST', '/v1/feedback', input, 'ana', headers)).json(), once.json());
+  assert.equal((await w.call('POST', '/v1/feedback', { ...input, text: 'Outro envio' }, 'ana', headers)).statusCode, 409);
+  const stored = await w.db.admin.query('SELECT * FROM fundacao.feedback WHERE feedback_id=$1', [sent.json().id]);
+  assert.equal(stored.rows[0].text, 'Melhorar navegação'); assert.equal(stored.rows[0].tenant_id, A);
+  assert.equal((await w.call('GET', '/v1/feedback')).statusCode, 403);
+  const admin = await w.call('GET', '/v1/feedback', undefined, 'admin');
+  assert.equal(admin.statusCode, 200, admin.body); assert.deepEqual(admin.json().items, [once.json(), sent.json()]);
+  assert.deepEqual((await w.call('GET', '/v1/feedback', undefined, 'admin', {}, A, 'ws-2')).json().items, []);
+  assert.deepEqual((await w.call('GET', '/v1/feedback', undefined, 'admin', {}, B)).json().items, []);
+  const visible = await w.app.withTenant(A, s => s.query('SELECT * FROM fundacao.feedback'));
+  assert.deepEqual(visible.rows, []);
+  await assert.rejects(w.app.withTenant(A, async s => {
+    await s.query("SELECT set_config('app.subject','bob',true),set_config('app.feedback_workspace',$1,true)", [WS]);
+    await s.query("INSERT INTO fundacao.feedback (tenant_id,workspace_id,subject_id,feedback_id,page,text) VALUES ($1,$2,'ana','forged','/','forged')", [A, WS]);
+  }), /row-level security/);
+  const rls = await w.db.admin.query("SELECT relforcerowsecurity FROM pg_class WHERE oid='fundacao.feedback'::regclass");
+  assert.equal(rls.rows[0].relforcerowsecurity, true);
+  for (const body of [{ page: '/', text: ' ' }, { page: '/', text: 'x', rating: 6 }, { page: '/?token=x', text: 'x' }, { page: '/', text: 'x', subjectId: 'admin' }]) assert.equal((await w.call('POST', '/v1/feedback', body)).statusCode, 400);
+  assert.equal((await w.call('GET', '/v1/feedback', undefined, null)).statusCode, 401);
+});

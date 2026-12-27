@@ -1,0 +1,10 @@
+{
+  "name": "@datacube/apps",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json", "test:db": "node --test --test-concurrency=1 test/pg/*.test.ts" },
+  "dependencies": { "@datacube/actions": "0.0.0", "@datacube/audit": "0.0.0", "@datacube/catalog": "0.0.0", "@datacube/contracts-ts": "0.0.0", "@datacube/db": "0.0.0", "@datacube/identity": "0.0.0", "@datacube/ontology": "0.0.0", "@datacube/policy": "0.0.0", "@datacube/queries": "0.0.0", "@datacube/runs":"0.0.0", "@datacube/search": "0.0.0" }
+}

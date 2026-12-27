@@ -1,0 +1,38 @@
+# Unique external network of the compact. 8080 only on the API private network; 8081 relays local input to the internal nginx.
+services:
+  egress:
+    build:
+      context: ../../../platform
+      dockerfile: egress.Dockerfile
+    image: datacube-egress:local
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      # Measured on PC (Docker Desktop, DAT-101/DAT-53): with 32 MiB of heap the gateway reached 97 out of 128 MiB and responded in up to 27 s.
+      NODE_OPTIONS: --max-old-space-size=96
+      DATACUBE_MODEL_CLOUD_HOSTS: ${DATACUBE_MODEL_CLOUD_HOSTS:-}
+    ports:
+      # 127.0.0.1 only by default. DATACUBE_BIND (endereco.env) opens the door to the network chosen by the operator (home, Tailscale).
+      - "${DATACUBE_BIND:-127.0.0.1}:${DATACUBE_PORT:-8470}:8081"
+    networks: [model_egress, frontend_ingress, outbound]
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.5
+    pids_limit: 32
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, bash, /app/egress-health.sh]
+      interval: 15s
+      timeout: 3s
+      retries: 6
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: '3'}
+networks:
+  model_egress:
+    internal: true
+  frontend_ingress:
+    internal: true
+  outbound: {}

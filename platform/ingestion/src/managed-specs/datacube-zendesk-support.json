@@ -1,0 +1,231 @@
+{
+  "specVersion": 1,
+  "id": "databricks-zendesk-support",
+  "version": "1.0.0",
+  "connector": "managed:databricks-zendesk-support",
+  "title": "Zendesk Support",
+  "vendor": "Zendesk",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "basic",
+    "fields": [
+      {
+        "name": "base_url",
+        "label": "Zendesk URL (https://<subdomain>.zendesk.com)",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "username",
+        "label": "Email with /token suffix (agent@example.com/token)",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "password",
+        "label": "API token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.zendesk.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "tickets",
+      "path": "/api/v2/tickets",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "page[after]",
+        "limitParam": "page[size]",
+        "nextPath": "meta.after_cursor",
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "tickets",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "priority",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "requester_id",
+          "type": "integer",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "path": "/api/v2/users",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "page[after]",
+        "limitParam": "page[size]",
+        "nextPath": "meta.after_cursor",
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "users",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "organizations",
+      "path": "/api/v2/organizations",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "page[after]",
+        "limitParam": "page[size]",
+        "nextPath": "meta.after_cursor",
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "organizations",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developer.zendesk.com/api-reference/ticketing/introduction/",
+  "baseUrl": null,
+  "headers": []
+}

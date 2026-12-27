@@ -1,0 +1,1443 @@
+{
+ "_doc": "DAT-248/ADR-28. mode: workspace-local | metastore | tenant-wide. rls (so workspace-local): true = politica por workspace existe; \"pendente\" = a 3b cria. reason aponta para o prefixo em reasons.",
+ "reasons": {
+  "acoes.": "acoes, alertas, automacoes e notificacoes sao objetos de workspace (como jobs e alerts da referência)",
+  "aplicacoes.": "apps, dashboards, mapas e vistas de objeto sao objetos de workspace",
+  "aplicacoes_dashboards.": "dashboards sao objetos de workspace",
+  "dados.": "padrao de dados: ingestao, conexoes de arquivo, descoberta, migracao e secrets sao operacao do workspace",
+  "dados.catalog_": "catalogos, aliases e segredos de catalogo sao do metastore (Datacube Catalog)",
+  "dados.catalogs": "catalogos sao do metastore",
+  "dados.checkpoint_": "checkpoints governam acesso a objetos do metastore",
+  "dados.clean_room": "clean rooms sao do metastore",
+  "dados.data_classification": "classificacao de dados e governanca do catalogo",
+  "dados.data_policies": "politicas de dados sao sobre objetos do metastore",
+  "dados.database_connections": "conexoes (foreign connections) sao objetos do metastore",
+  "dados.datasets": "datasets (tabelas) sao do metastore",
+  "dados.dropped_tables": "tabelas removidas (undrop) sao do metastore",
+  "dados.external_": "locais, linhagem, metadados e operacoes externas sao do metastore",
+  "dados.foreign_": "foreign catalogs e suas tabelas estrangeiras sao objetos do metastore (Warehouse Federation)",
+  "dados.function_names": "funcoes sao do metastore",
+  "dados.governed_tags": "tags governadas sao do metastore",
+  "dados.group_nesting": "grupos do workspace",
+  "dados.lakebase_cdf_": "feeds CDF do Datacube Database viram tabelas do catalogo",
+  "dados.lakebase_synced_tables": "tabelas sincronizadas do Datacube Database viram tabelas do catalogo",
+  "dados.lineage": "linhagem de dados e do metastore",
+  "dados.mark": "marcacoes (markings) e seus membros governam objetos do metastore",
+  "dados.marketplace_": "marketplace compartilha objetos do metastore",
+  "dados.object_storage_connections": "conexoes de storage sao objetos do metastore",
+  "dados.odata_connections": "conexoes OData sao objetos do metastore",
+  "dados.open_share": "Delta Sharing e do metastore",
+  "dados.quality_": "monitores e incidentes de qualidade sao de tabelas do metastore",
+  "dados.resource_mark": "marcacoes aplicadas a recursos do metastore",
+  "dados.row_filters": "filtros de linha/mascaras sao permissoes sobre objetos do metastore",
+  "dados.schemas": "schemas sao do metastore",
+  "dados.skill": "skills (pasta SKILL.md) sao objetos de um schema do metastore, como volumes",
+  "dados.storage_credentials": "credenciais de storage sao do metastore",
+  "dados.table_": "nomes e metadados de colunas de tabela sao do metastore",
+  "dados.tag_automation": "automacao de tags governadas e do metastore",
+  "dados.volume": "volumes e seus arquivos/uploads sao do metastore",
+  "fundacao.": "fundacao: arvore, arquivos, execucoes, membros, convites, tokens, segredos, preferencias e settings do workspace",
+  "fundacao.object_metadata": "tags, classificacao e destinos de acesso sobre objetos do metastore",
+  "fundacao.policies": "politicas de permissao cobrem objetos do metastore; local quebraria grants compartilhados",
+  "fundacao.policy_epochs": "versao das politicas de permissao (junto com fundacao.policies)",
+  "fundacao.workspaces": "registro dos workspaces da conta, a chave workspace_id e a propria linha",
+  "jobs.": "jobs, runs e tentativas sao do workspace",
+  "ontologia.": "a ontologia e modelo de dados compartilhado da conta (objetos, tipos, relacoes, funcoes)",
+  "ontologia.object_exploration": "explorações salvas sao do usuario no workspace",
+  "ontologia.ontology_branch_activity": "atividade de branch e trabalho do workspace",
+  "ontologia.ontology_suggestions": "sugestoes e atividade de branch sao trabalho do workspace",
+  "operacao.": "orcamentos pertencem a conta",
+  "operacao.installation_": "a instalacao e uma so para a conta; workspace_id registra de onde partiu o pedido",
+  "tess.": "IA (agentes, conversas, endpoints de serving, experimentos, avaliacoes, MCP) e do workspace",
+  "tess.feature_definitions": "feature tables vivem no Datacube Catalog",
+  "tess.models": "modelos registrados vivem no Datacube Catalog",
+  "tess.registered_model": "modelos registrados vivem no Datacube Catalog",
+  "transformacao.": "notebooks, queries, pipelines, comentarios e execucoes sao objetos de workspace",
+  "transformacao.metric_view": "metric views sao objetos do Datacube Catalog",
+  "fundacao.audit": "auditoria da conta, como as system tables da referência: a coluna workspace_id existe e o leitor filtra. Gravacoes sem workspace de identidade (api-auth, restore, sistema) e leituras da conta nao cabem na RLS por workspace",
+  "fundacao.deletion_ledger": "ledger de exclusao do workspace; todo gravador de produto usa o workspace da identidade (as linhas ws-1 da 8470 sao residuo de ensaio); restore e backup nao tem identidade e veem o tenant inteiro"
+ },
+ "tables": {
+  "acoes.action_effects": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.action_lifecycle": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.actions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.alert_history": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.alert_versions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.approvals": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.automate_automations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.automate_members": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.automate_runs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.automations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.interface_proposals": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.invocations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.notification_attempts": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.notification_deliveries": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.notification_destinations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "acoes.proposals": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "acoes."
+  },
+  "aplicacoes.application_versions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.applications": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.credentials": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.hosted_app_deployments": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.hosted_app_logs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.hosted_app_resource_runs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.hosted_app_resources": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.hosted_app_user_consents": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.hosted_app_user_tokens": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.hosted_app_volume_uploads": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.hosted_apps": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.map_drawings": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.map_regions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.object_view_layout_versions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.object_view_layouts": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes.widget_runs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes."
+  },
+  "aplicacoes_dashboards.dashboard_layout_versions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes_dashboards."
+  },
+  "aplicacoes_dashboards.dashboard_layouts": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes_dashboards."
+  },
+  "aplicacoes_dashboards.dashboard_schedules": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "aplicacoes_dashboards."
+  },
+  "dados.ai_usage_connections": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.catalog_aliases": {
+   "mode": "metastore",
+   "reason": "dados.catalog_"
+  },
+  "dados.catalog_secrets": {
+   "mode": "metastore",
+   "reason": "dados.catalog_"
+  },
+  "dados.catalogs": {
+   "mode": "metastore",
+   "reason": "dados.catalogs"
+  },
+  "dados.checkpoint_justifications": {
+   "mode": "metastore",
+   "reason": "dados.checkpoint_"
+  },
+  "dados.checkpoint_rules": {
+   "mode": "metastore",
+   "reason": "dados.checkpoint_"
+  },
+  "dados.clean_room_assets": {
+   "mode": "metastore",
+   "reason": "dados.clean_room"
+  },
+  "dados.clean_room_auto_approvals": {
+   "mode": "metastore",
+   "reason": "dados.clean_room"
+  },
+  "dados.clean_room_notebook_reviews": {
+   "mode": "metastore",
+   "reason": "dados.clean_room"
+  },
+  "dados.clean_room_collaborators": {
+   "mode": "metastore",
+   "reason": "dados.clean_room"
+  },
+  "dados.clean_room_asset_sources": {
+   "mode": "metastore",
+   "reason": "dados.clean_room"
+  },
+  "dados.clean_room_directory": {
+   "mode": "metastore",
+   "reason": "dados.clean_room"
+  },
+  "dados.clean_room_events": {
+   "mode": "metastore",
+   "reason": "dados.clean_room"
+  },
+  "dados.clean_room_run_assets": {
+   "mode": "metastore",
+   "reason": "dados.clean_room"
+  },
+  "dados.clean_room_run_outputs": {
+   "mode": "metastore",
+   "reason": "dados.clean_room"
+  },
+  "dados.connectors": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.custom_connections": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.custom_connector_definitions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.custom_operations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.custom_schedules": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.data_classification_auto_tagging": {
+   "mode": "metastore",
+   "reason": "dados.data_classification"
+  },
+  "dados.data_classification_configs": {
+   "mode": "metastore",
+   "reason": "dados.data_classification"
+  },
+  "dados.data_classification_detections": {
+   "mode": "metastore",
+   "reason": "dados.data_classification"
+  },
+  "dados.data_classification_scans": {
+   "mode": "metastore",
+   "reason": "dados.data_classification"
+  },
+  "dados.data_classification_settings": {
+   "mode": "metastore",
+   "reason": "dados.data_classification"
+  },
+  "dados.data_classifiers": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.data_policies": {
+   "mode": "metastore",
+   "reason": "dados.data_policies"
+  },
+  "dados.database_connections": {
+   "mode": "metastore",
+   "reason": "dados.database_connections"
+  },
+  "dados.database_operations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.database_schedules": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.datasets": {
+   "mode": "metastore",
+   "reason": "dados.datasets"
+  },
+  "dados.discover_domains": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.discover_pages": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.discover_settings": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.dropped_tables": {
+   "mode": "metastore",
+   "reason": "dados.dropped_tables"
+  },
+  "dados.external_lineage": {
+   "mode": "metastore",
+   "reason": "dados.external_"
+  },
+  "dados.external_locations": {
+   "mode": "metastore",
+   "reason": "dados.external_"
+  },
+  "dados.external_metadata": {
+   "mode": "metastore",
+   "reason": "dados.external_"
+  },
+  "dados.external_volume_operations": {
+   "mode": "metastore",
+   "reason": "dados.external_"
+  },
+  "dados.foreign_catalogs": {
+   "mode": "metastore",
+   "reason": "dados.foreign_"
+  },
+  "dados.foreign_tables": {
+   "mode": "metastore",
+   "reason": "dados.foreign_"
+  },
+  "dados.function_names": {
+   "mode": "metastore",
+   "reason": "dados.function_names"
+  },
+  "dados.governed_tags": {
+   "mode": "metastore",
+   "reason": "dados.governed_tags"
+  },
+  "dados.group_nesting": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados.group_nesting"
+  },
+  "dados.imports": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.ingestion_uploads": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.lakebase_activity_samples": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.lakebase_branches": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.lakebase_cdf_feeds": {
+   "mode": "metastore",
+   "reason": "dados.lakebase_cdf_"
+  },
+  "dados.lakebase_cdf_tables": {
+   "mode": "metastore",
+   "reason": "dados.lakebase_cdf_"
+  },
+  "dados.lakebase_projects": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.lakebase_synced_tables": {
+   "mode": "metastore",
+   "reason": "dados.lakebase_synced_tables"
+  },
+  "dados.lineage": {
+   "mode": "metastore",
+   "reason": "dados.lineage"
+  },
+  "dados.managed_oauth_connections": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.managed_oauth_flows": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.marketplace_access": {
+   "mode": "metastore",
+   "reason": "dados.marketplace_"
+  },
+  "dados.marketplace_grants": {
+   "mode": "metastore",
+   "reason": "dados.marketplace_"
+  },
+  "dados.marketplace_listings": {
+   "mode": "metastore",
+   "reason": "dados.marketplace_"
+  },
+  "dados.marketplace_providers": {
+   "mode": "metastore",
+   "reason": "dados.marketplace_"
+  },
+  "dados.marking_categories": {
+   "mode": "metastore",
+   "reason": "dados.mark"
+  },
+  "dados.marking_members": {
+   "mode": "metastore",
+   "reason": "dados.mark"
+  },
+  "dados.markings": {
+   "mode": "metastore",
+   "reason": "dados.mark"
+  },
+  "dados.migration_analyses": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.migration_sources": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.migrations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.object_storage_connections": {
+   "mode": "metastore",
+   "reason": "dados.object_storage_connections"
+  },
+  "dados.object_storage_ingestions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.object_storage_operations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.object_storage_schedules": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.odata_connections": {
+   "mode": "metastore",
+   "reason": "dados.odata_connections"
+  },
+  "dados.odata_operations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.odata_schedules": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.open_share_assets": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_share_assignments": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_share_catalog_bindings": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_share_grants": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_share_models": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_share_notebooks": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_share_volumes": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_share_recipient_activations": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_sharing_catalogs": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_sharing_providers": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_sharing_tables": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_share_recipient_oidc": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_share_recipients": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.open_shares": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "dados.partner_connections": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.quality_incidents": {
+   "mode": "metastore",
+   "reason": "dados.quality_"
+  },
+  "dados.quality_profile_monitors": {
+   "mode": "metastore",
+   "reason": "dados.quality_"
+  },
+  "dados.quality_profile_refreshes": {
+   "mode": "metastore",
+   "reason": "dados.quality_"
+  },
+  "dados.quality_schema_monitors": {
+   "mode": "metastore",
+   "reason": "dados.quality_"
+  },
+  "dados.quality_table_scans": {
+   "mode": "metastore",
+   "reason": "dados.quality_"
+  },
+  "dados.resource_marking_removals": {
+   "mode": "metastore",
+   "reason": "dados.resource_mark"
+  },
+  "dados.resource_markings": {
+   "mode": "metastore",
+   "reason": "dados.resource_mark"
+  },
+  "dados.results": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.row_filters": {
+   "mode": "metastore",
+   "reason": "dados.row_filters"
+  },
+  "dados.schemas": {
+   "mode": "metastore",
+   "reason": "dados.schemas"
+  },
+  "dados.secret_scope_keys": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.secret_scopes": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "dados.skill_files": {
+   "mode": "metastore",
+   "reason": "dados.skill"
+  },
+  "dados.skills": {
+   "mode": "metastore",
+   "reason": "dados.skill"
+  },
+  "dados.storage_credentials": {
+   "mode": "metastore",
+   "reason": "dados.storage_credentials"
+  },
+  "dados.table_column_metadata": {
+   "mode": "metastore",
+   "reason": "dados.table_"
+  },
+  "dados.table_names": {
+   "mode": "metastore",
+   "reason": "dados.table_"
+  },
+  "dados.tag_automation_runs": {
+   "mode": "metastore",
+   "reason": "dados.tag_automation"
+  },
+  "dados.tag_automations": {
+   "mode": "metastore",
+   "reason": "dados.tag_automation"
+  },
+  "dados.volume_cleanup": {
+   "mode": "metastore",
+   "reason": "dados.volume"
+  },
+  "dados.volume_entries": {
+   "mode": "metastore",
+   "reason": "dados.volume"
+  },
+  "dados.volume_upload_parts": {
+   "mode": "metastore",
+   "reason": "dados.volume"
+  },
+  "dados.volume_uploads": {
+   "mode": "metastore",
+   "reason": "dados.volume"
+  },
+  "dados.volumes": {
+   "mode": "metastore",
+   "reason": "dados.volume"
+  },
+  "dados.zerobus_batches": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "dados."
+  },
+  "fundacao.ai_search_endpoints": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.artifacts": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.assets": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.audit": {
+   "mode": "tenant-wide",
+   "reason": "fundacao.audit"
+  },
+  "fundacao.bootstrap_tokens": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.bundle_deployments": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.compute_pools": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.compute_processes": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.deletion_ledger": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao.deletion_ledger"
+  },
+  "fundacao.engines": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.feedback": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.file_versions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.git_credentials": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.git_folders": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.idea_votes": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.ideas": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.memberships": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.object_metadata": {
+   "mode": "metastore",
+   "reason": "fundacao.object_metadata"
+  },
+  "fundacao.outbox": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.policies": {
+   "mode": "metastore",
+   "reason": "fundacao.policies"
+  },
+  "fundacao.policy_epochs": {
+   "mode": "metastore",
+   "reason": "fundacao.policy_epochs"
+  },
+  "fundacao.preferences": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.run_attempts": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.run_profiles": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.runs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.runtime_bindings": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.runtime_versions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.search_index": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.secrets": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.user_activity": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.versions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.workspace_groups": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.workspace_invitations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.workspace_settings": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.workspace_support_access": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "fundacao."
+  },
+  "fundacao.workspaces": {
+   "mode": "tenant-wide",
+   "reason": "fundacao.workspaces"
+  },
+  "jobs.job_runs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "jobs."
+  },
+  "jobs.jobs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "jobs."
+  },
+  "jobs.run_repairs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "jobs."
+  },
+  "jobs.task_attempts": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "jobs."
+  },
+  "ontologia.function_consumers": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.function_executions": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.function_versions": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.functions": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.object_exploration_folders": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "ontologia.object_exploration"
+  },
+  "ontologia.object_explorations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "ontologia.object_exploration"
+  },
+  "ontologia.object_interface_lifecycle": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.object_interface_versions": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.object_type_groups": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.object_type_versions": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.objects": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.ontology_branch_activity": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "ontologia.ontology_branch_activity"
+  },
+  "ontologia.ontology_branch_changes": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.ontology_branches": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.ontology_suggestions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "ontologia.ontology_suggestions"
+  },
+  "ontologia.projection_failures": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.projection_runs": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.relations": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.rich_property_versions": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.time_series_points": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.time_series_state": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.writeback_attempts": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.writeback_entries": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "ontologia.writeback_targets": {
+   "mode": "metastore",
+   "reason": "ontologia."
+  },
+  "operacao.budgets": {
+   "mode": "tenant-wide",
+   "reason": "operacao."
+  },
+  "operacao.installation_update_requests": {
+   "mode": "tenant-wide",
+   "reason": "operacao.installation_"
+  },
+  "tess.agent_benchmark_cases": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.agent_benchmark_runs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.agent_invocations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.agents": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.assistant_responses": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.capability_activations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.capability_proposals": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.conversation_messages": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.conversation_summaries": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.conversations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.document_agent_versions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.document_agents": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.document_parse_jobs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.document_agent_traces": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.gateway_rate_windows": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.inference_payload": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.endpoints": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.evaluation_case_runs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.evaluation_runs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.evaluations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.experiment_artifacts": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.experiment_metrics": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.experiment_model_links": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.experiment_runs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.experiments": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.feature_definitions": {
+   "mode": "metastore",
+   "reason": "tess.feature_definitions"
+  },
+  "tess.forecast_runs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.genie_agents": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.genie_conversations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.hosted_data_policies": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.invocation_events": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.invocations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.knowledge_chunks": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.logic_functions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.logic_runs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.logic_versions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.mcp_calls": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.mcp_person_connections": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.mcp_servers": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.mcp_tools": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.media_extraction_segments": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.media_extractions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.memories": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.memory_approvals": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.message_feedback": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.model_traces": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.models": {
+   "mode": "metastore",
+   "reason": "tess.models"
+  },
+  "tess.providers": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.registered_model_aliases": {
+   "mode": "metastore",
+   "reason": "tess.registered_model"
+  },
+  "tess.registered_model_events": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.registered_model_versions": {
+   "mode": "metastore",
+   "reason": "tess.registered_model"
+  },
+  "tess.registered_models": {
+   "mode": "metastore",
+   "reason": "tess.registered_model"
+  },
+  "tess.routing_policies": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.semantic_chunks": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.semantic_indexes": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.semantic_searches": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.studio_agent_versions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.studio_agents": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.studio_sessions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.tools": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.vector_probes": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.work_connection_events": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.work_connection_flows": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.work_connections": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.work_connector_reads": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "tess.work_connector_settings": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "tess."
+  },
+  "transformacao.comment_threads": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.comments": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.declarative_pipelines": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.declarative_updates": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.file_executions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.metric_view_versions": {
+   "mode": "metastore",
+   "reason": "transformacao.metric_view"
+  },
+  "transformacao.metric_views": {
+   "mode": "metastore",
+   "reason": "transformacao.metric_view"
+  },
+  "transformacao.notebook_executions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.notebook_outputs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.notebook_versions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.notebooks": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.open_notebook_snapshots": {
+   "mode": "metastore",
+   "reason": "dados.open_share"
+  },
+  "transformacao.pipeline_executions": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.pipelines": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.queries": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.query_result_cache": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.query_snippets": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.resource_presence": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.visual_preparation_runs": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  },
+  "transformacao.visual_preparations": {
+   "mode": "workspace-local",
+   "rls": true,
+   "reason": "transformacao."
+  }
+ }
+}

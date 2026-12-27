@@ -1,0 +1,47 @@
+{
+  "specVersion": 1,
+  "id": "databricks-meta-ads",
+  "version": "1.0.0",
+  "connector": "managed:databricks-meta-ads",
+  "title": "Meta Ads",
+  "vendor": "Meta",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "www.facebook.com",
+      "graph.facebook.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developers.facebook.com/docs/marketing-api/reference/ad-account",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Every call goes under the act_<id> ad account path, and the base URL rule refuses the underscore in that segment."
+}

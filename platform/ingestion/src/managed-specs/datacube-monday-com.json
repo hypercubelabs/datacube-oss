@@ -1,0 +1,46 @@
+{
+  "specVersion": 1,
+  "id": "databricks-monday-com",
+  "version": "1.0.0",
+  "connector": "managed:databricks-monday-com",
+  "title": "Monday.com",
+  "vendor": "monday.com",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "API token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.monday.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developer.monday.com/api-reference/docs",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "The API is GraphQL only (queries in a POST body), which the REST runtime does not send."
+}

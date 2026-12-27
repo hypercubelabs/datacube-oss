@@ -1,0 +1,6 @@
+bitarray==3.12.3
+impyla==0.24.0
+pure-sasl==0.6.2
+six==1.17.0
+thrift==0.25.0
+thrift-sasl==0.4.3

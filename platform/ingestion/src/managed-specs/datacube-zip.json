@@ -1,0 +1,46 @@
+{
+  "specVersion": 1,
+  "id": "databricks-zip",
+  "version": "1.0.0",
+  "connector": "managed:databricks-zip",
+  "title": "Zip",
+  "vendor": "Zip",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "API key",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.ziphq.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developers.ziphq.com/",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "The public API response format was not confirmed against a test account, so no object is mapped yet."
+}

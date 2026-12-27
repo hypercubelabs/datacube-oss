@@ -1,0 +1,47 @@
+{
+  "specVersion": 1,
+  "id": "databricks-zoho-books",
+  "version": "1.0.0",
+  "connector": "managed:databricks-zoho-books",
+  "title": "Zoho Books",
+  "vendor": "Zoho",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "www.zohoapis.com",
+      "accounts.zoho.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://www.zoho.com/books/api/v3/",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Every call needs the organization_id as a per-connection query parameter, which a fixed spec cannot carry."
+}

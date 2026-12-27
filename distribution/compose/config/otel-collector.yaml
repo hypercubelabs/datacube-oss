@@ -1,0 +1,58 @@
+# Compact profile collector configuration: OTLP/HTTP -> writing -> local file with rotation.
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 96
+    spike_limit_mib: 24
+  # Second barrier (the first is the API writing): removes sensitive name attributes and masks
+  # secret-shaped values, even if some OTLP client sends without writing.
+  attributes/sem-segredos:
+    actions:
+      - { key: http.request.header.authorization, action: delete }
+      - { key: http.request.header.cookie, action: delete }
+      - { key: http.request.header.x-api-key, action: delete }
+      - { key: http.response.header.set-cookie, action: delete }
+  redaction:
+    allow_all_keys: true
+    blocked_key_patterns:
+      - "(?i).*(password|passwd|secret|token|api[_-]?key|authorization|cookie|credential).*"
+    blocked_values:
+      - "(?i)bearer\\s+[a-z0-9._~+/=-]{8,}"
+      - "eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}"
+      - "(?i)[a-z][a-z0-9+.-]*://[^\\s/:@]+:[^\\s@/]+@"
+    summary: silent
+  batch:
+    timeout: 2s
+
+exporters:
+  file/traces:
+    path: /var/lib/datacube/telemetry/traces.jsonl
+    rotation:
+      max_megabytes: 8
+      max_days: 7
+      max_backups: 3
+      localtime: false
+    format: json
+
+service:
+  extensions: [health_check]
+  telemetry:
+    metrics:
+      level: none
+    logs:
+      level: warn
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, attributes/sem-segredos, redaction, batch]
+      exporters: [file/traces]

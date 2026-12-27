@@ -1,0 +1,17 @@
+const ref = (kind, id, version = 'v1') => ({ tenantId: 'tenant-a', workspaceId: 'ws-1', kind, id, version });
+const cell = { id: 'cell-1', kind: 'code', language: 'python', source: 'print(1 + 1)' };
+const asset = { ref: ref('notebook', 'nb-1', 'r2'), kind: 'notebook', parent: ref('folder', 'folder-1'), name: 'Análise', ownerSubjectId: 'ana', classification: 'internal', revision: 2 };
+const version = { ref: ref('version', 'nb-1'), state: 'published', branch: 'main', parent: null, digest: `sha256:${'a'.repeat(64)}`, publishedAt: '2026-10-23T12:00:00Z' };
+const document = { ref: ref('notebook', 'nb-1'), asset, version, language: 'python', cells: [cell], revision: 2, executionMode: 'stateless' };
+const state = { cellId: cell.id, language: 'python', state: 'running', run: ref('run', 'run-1', '1'), failureCode: null };
+const execution = { ref: ref('notebook-execution', 'exec-1', '1'), notebook: document.ref, version: 'v1', executionMode: 'stateless', revision: 1, state: 'running', cells: [state], createdAt: '2026-10-23T12:00:00Z' };
+const output = { cellId: cell.id, run: state.run, attemptId: 'attempt-1', kind: 'text', text: '2\n', truncated: false };
+export const notebookExamples = { NotebookCell: cell, NotebookCreateRequest: { name: asset.name, parentId: 'folder-1', language: 'python', cells: [cell] }, NotebookSaveRequest: { cells: [cell] }, NotebookDocument: document, NotebookVersionPage: { items: [document], nextCursor: null }, NotebookAutologRecord: { estimator: "linear_regression", rows: 3, features: 1, fitMillis: 2, fitIntercept: true, trainingScore: 1 }, NotebookExecuteRequest: { version: 'v1' }, NotebookAdvanceRequest: {}, NotebookCellExecution: state, NotebookExecution: execution, NotebookOutput: output, NotebookOutputPage: { items: [output], nextCursor: null } };
+const fileRef = ref('file', 'file-1', '3');
+const fileExecution = { ref: ref('file-execution', 'fexec-1', '1'), file: fileRef, fileRevision: 3, language: 'python', parameters: ['--day', '2026-11-02'], state: 'succeeded', run: ref('run', 'run-2', '1'), failureCode: null, outputs: [{ kind: 'text', text: 'ok\n', truncated: false }], createdAt: '2026-11-02T12:00:00Z' };
+Object.assign(notebookExamples, { PlotlyFigure: { data: [{ type: 'bar', x: ['jan', 'fev'], y: [3, 5] }], layout: { title: { text: 'Retiradas por mês' } } } });
+Object.assign(notebookExamples, { FileExecuteRequest: { revision: 3, parameters: ['--day', '2026-11-02'] }, FileExecutionOutput: fileExecution.outputs[0], FileExecution: fileExecution });
+export const notebookRejected = Object.entries(notebookExamples).map(([schema, data]) => ({ name: `${schema}: objeto fechado`, schema, data: { ...data, unexpected: true } }));
+notebookRejected.push({ name: 'NotebookCell: markdown não declara motor', schema: 'NotebookCell', data: { ...cell, kind: 'markdown' } }, { name: 'NotebookExecuteRequest: células repetidas', schema: 'NotebookExecuteRequest', data: { version: 'v1', cellIds: ['a', 'a'] } });
+notebookRejected.push({ name: 'NotebookOutput: figura Plotly sem figure', schema: 'NotebookOutput', data: { ...output, kind: 'plotly', text: undefined } }, { name: 'NotebookOutput: figura Plotly com texto', schema: 'NotebookOutput', data: { ...output, kind: 'plotly', figure: { data: [] } } });
+notebookRejected.push({ name: 'FileExecutionOutput: tabela sem linhas', schema: 'FileExecutionOutput', data: { kind: 'table', columns: ['a'], truncated: false } }, { name: 'FileExecuteRequest: parâmetro não texto', schema: 'FileExecuteRequest', data: { parameters: [1] } });

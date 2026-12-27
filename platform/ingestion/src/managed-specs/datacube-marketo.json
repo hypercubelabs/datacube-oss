@@ -1,0 +1,53 @@
+{
+  "specVersion": 1,
+  "id": "databricks-marketo",
+  "version": "1.0.0",
+  "connector": "managed:databricks-marketo",
+  "title": "Marketo",
+  "vendor": "Adobe",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "client_credentials",
+    "fields": [
+      {
+        "name": "client_id",
+        "label": "Client ID",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": "/identity/oauth/token"
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.mktorest.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developer.adobe.com/marketo-apis/api/mapi/",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "The token request is a GET with the client id and secret in the query string and lead data comes from asynchronous bulk extract jobs."
+}

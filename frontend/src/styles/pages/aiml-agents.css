@@ -1,0 +1,29 @@
+.aad-list .gwk-head{border-bottom:0}.aad-list .gwk-body{padding-top:0}.aad-list .gwk-head{margin-bottom:16px}.aad-list .gwk-table{overflow-x:auto}.aad-list .gwk-card[href]{color:var(--text);text-decoration:none}.aad-list .gwk-card[href]:hover{background:var(--surface-2);border-color:var(--text-3)}.aad-list .gwk-card[href]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* Creation follows the measured the reference product composition. Keep one application main. */
+.aad-create{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;color:var(--text);font:13px/18px var(--font)}
+.aad-create-head{box-sizing:border-box;display:flex;align-items:center;gap:4px;min-height:49px;padding:8px 0;border-bottom:1px solid var(--border);flex:none}
+.aad-create-head h1{min-width:0;margin:0;padding:0 4px;font:600 18px/24px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aad-back{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;color:var(--text-2)}
+.aad-back:hover{background:var(--surface-2)}
+.aad-back:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.aad-agent-icon{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;background:var(--surface-2);color:var(--text-2)}
+.aad-create-body{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:1 0 auto;padding:24px;min-width:0}
+.aad-data{box-sizing:border-box;width:600px;max-width:100%;min-width:0;padding-top:18px;text-align:left}
+.aad-data h2{display:flex;align-items:center;gap:4px;min-height:32px;font:600 22px/28px var(--font);margin:0 0 11px}
+.aad-data h2 svg{flex:none}
+.aad-data>p{font:13px/20px var(--font);color:var(--text-3);margin:0 0 24px}
+.aad-create .aad-drop{box-sizing:border-box;width:100%;height:300px;padding:24px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:transparent;border:2px dashed var(--border);color:var(--text);font:13px/20px var(--font);opacity:1}
+.aad-upload-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;background:var(--surface-2);color:var(--text-2)}
+.aad-upload-icon>span{position:relative;display:flex;width:20px;height:20px}
+.aad-upload-icon svg:last-child{position:absolute;right:-3px;bottom:-1px;background:var(--surface-2)}
+.aad-drop-label{font-weight:600}
+.aad-drop-label>span{color:var(--primary)}
+.aad-drop small{font:12px/16px var(--font);color:var(--text-3)}
+.aad-or{display:flex;align-items:center;gap:8px;text-align:center;color:var(--text-3);font:13px/20px var(--font);margin:16px 0}
+.aad-or::before,.aad-or::after{content:"";flex:1;border-top:1px solid var(--border)}
+.aad-source-buttons{display:flex;gap:8px}
+.aad-source-buttons .btn{display:flex;align-items:center;justify-content:center;gap:4px;flex:1;min-width:0;min-height:32px;padding:4px 12px;border:1px solid var(--border);background:transparent;color:var(--text);font:13px/20px var(--font)}
+.aad-source-buttons svg{flex:none}
+.aad-source .mlk-modal-body{min-height:400px;display:flex;flex-direction:column}.aad-source .mlk-modal-body>p{color:var(--text-2);line-height:20px}.aad-source-controls{display:flex;gap:12px;align-items:center}.aad-source-controls input{flex:1;min-width:0;height:32px;background:var(--surface);color:var(--text);border:1px solid var(--border);padding:0 10px}.aad-scope{display:flex;gap:16px;margin:16px 0}.aad-scope button{padding:6px 12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}.aad-scope button[aria-checked=true]{border-color:var(--primary);color:var(--primary)}.aad-source-empty{padding:12px 0;flex:1}.aad-source-empty p,.aad-source-path{color:var(--text-3);font-size:12px}.aad-source-path{border-top:1px solid var(--border);padding-top:12px}@media(max-width:800px){.aad-list .gwk-banner{flex-wrap:wrap;gap:12px}.aad-list .gwk-controls{flex-wrap:wrap}.aad-list .gwk-search{flex-basis:100%;max-width:none}.aad-list .gwk-table>.gwk-tr{min-width:650px}.aad-source .mlk-modal-body{min-height:260px}.aad-list .gwk-create{width:calc(100vw - 32px)}.aad-list .gwk-cards{grid-template-columns:1fr}}
+
+.aad-progress{display:flex;align-items:center;gap:8px;margin:16px 0;color:var(--text-2)}

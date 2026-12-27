@@ -1,0 +1,30 @@
+{
+  "format": "datacube-provenance-v1",
+  "source": "PyPI e Apache Spark v4.1.1; arquivos fixados por hash, sem executar o build do pacote.",
+  "materials": [
+    {
+      "uri": "https://files.pythonhosted.org/packages/41/b0/fde39357666529049f2f71235d7126c7b2d5b4c5e20c072dccf845e9a09d/pyspark_client-4.1.1.tar.gz",
+      "digest": {
+        "sha256": "23bd428d1f96c7196ae8ba29facca7eb56f66b3c380294385101ec8f1872a44a"
+      }
+    },
+    {
+      "uri": "https://raw.githubusercontent.com/apache/spark/v4.1.1/LICENSE",
+      "digest": {
+        "sha256": "b8ea0873b8410497804dbb19dac00ffa5017d2ab33582b9e7ce46692fa4a0da1"
+      }
+    },
+    {
+      "uri": "https://raw.githubusercontent.com/apache/spark/v4.1.1/NOTICE",
+      "digest": {
+        "sha256": "9346e8e0a1e21cb45ac792b75ca4d3adfd858bc57dd6627e47714c761e917a0d"
+      }
+    },
+    {
+      "uri": "https://files.pythonhosted.org/packages/4a/db/694fd552295ed091e7418d02b6268ee36092d4c93211136c448fe061fe32/kafka_python-2.3.0-py2.py3-none-any.whl",
+      "digest": {
+        "sha256": "831ba6dff28144d0f1145c874d391f3ebb3c2c3e940cc78d74e83f0183497c98"
+      }
+    }
+  ]
+}

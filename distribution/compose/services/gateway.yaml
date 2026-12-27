@@ -1,0 +1,54 @@
+# Gateway only on internal networks. The 127.0.0.1 input is relayed by the single (egress:8081) gateway with external network.
+services:
+  gateway:
+    build:
+      context: ../../..
+      dockerfile: distribution/gateway.Dockerfile
+    image: datacube-gateway:local
+    restart: unless-stopped
+    user: "101:101"
+    configs:
+      - source: gateway_origin
+        target: /etc/nginx/datacube-origin.conf
+      - source: gateway_conf
+        target: /etc/nginx/nginx.conf
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - internal
+      - frontend_ingress
+    mem_limit: 32m
+    memswap_limit: 32m
+    cpus: 0.25
+    pids_limit: 64
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/gateway-health"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+
+configs:
+  gateway_origin:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/gateway-origin.conf
+  gateway_conf:
+    file: ../config/nginx.conf
+
+networks:
+  internal:
+    internal: true
+  frontend_ingress:
+    internal: true

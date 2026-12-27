@@ -1,0 +1,77 @@
+/* Notebook cells as in the reference product: centered column, rail on the left, 3-column cell bar, dividers, Tess box. Both themes through tokens. */
+:root[data-theme] .notebook-cell-list{padding:24px 16px 64px;--nb-col:minmax(0,min(max(70vw,122ch),calc(100% - 64px)))}
+:root[data-theme] .notebook-cell-list.wide{--nb-col:minmax(0,1fr)}
+:root[data-theme] .notebook-cell-row,.cell-divider{display:grid;grid-template-columns:24px var(--nb-col) 24px;justify-content:center;gap:8px;align-items:start}
+:root[data-theme] .notebook-cell-row{--notebook-cell-action-visibility:hidden;--notebook-cell-row-action-opacity:0}
+:root[data-theme] .notebook-cell-row:hover,:root[data-theme] .notebook-cell-row:focus-within,:root[data-theme] .notebook-cell-row:has(.notebook-cell.selected){--notebook-cell-action-visibility:visible;--notebook-cell-row-action-opacity:1}
+:root[data-theme] .notebook-cell-row .cell-drag-rail{padding-top:9px;gap:8px}
+:root[data-theme] .notebook-cell-row .cell-drag-rail button{width:24px;height:24px;opacity:var(--notebook-cell-row-action-opacity)}
+:root[data-theme] .notebook-cell{border-radius:4px;overflow:visible;background:var(--surface-2)}
+:root[data-theme] .notebook-cell.selected{border-color:var(--focus)}
+:root[data-theme] .notebook-cell>header{display:grid;grid-template-columns:1fr minmax(96px,auto) 1fr;align-items:center;gap:8px;min-height:0;padding:8px}
+.nc-left,.nc-right{display:flex;align-items:center;gap:8px;min-width:0}
+.nc-right{justify-content:flex-end}
+.nc-right .icon-btn{width:24px;height:24px}
+:root[data-theme] .notebook-cell-row:not(:hover):not(:focus-within):not(:has(.notebook-cell.selected)) .nc-right{visibility:hidden}
+.nc-status{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-2);white-space:nowrap}
+.nc-status.failed{color:var(--red)}
+.notebook-cell .cell-title{flex:none;width:100%;max-width:40ch;min-width:96px;height:24px;text-align:center;font-size:13px;color:var(--text-2);field-sizing:content}
+.notebook-cell .cell-title::placeholder{color:var(--text-2)}
+:root[data-theme] .notebook-cell:not(.selected):not(.nbt-pending) .run-group .btn{background:transparent;border-color:transparent;color:var(--text-2);box-shadow:none}
+.run-group .btn .icon{width:14px;height:14px}
+.notebook-cell .cell-code{position:relative;padding:0 0 16px}
+.notebook-cell .code-host{height:20px;min-height:20px;overflow:hidden}
+.cell-placeholder{position:absolute;left:36px;top:0;font:13px/20px var(--mono);color:var(--text-3);pointer-events:none}
+.cell-placeholder[hidden]{display:none}
+.cell-placeholder button{pointer-events:auto;font:inherit;color:inherit;text-decoration:underline;padding:0}
+.results-only .cell-placeholder,.code-only .cell-placeholder{display:none}
+/* divider */
+.cell-divider{height:32px;padding:4px 0;opacity:0;transition:opacity .1s}
+.cell-divider:hover,.cell-divider:focus-within{opacity:1}
+.cell-divider .cd-rail{display:flex;justify-content:center}
+.cell-divider .cd-rail .icon-btn{width:24px;height:24px;color:var(--text-2)}
+.cell-divider .cd-main{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.cell-divider .cd-main i{flex:1;border-top:1px dashed var(--border)}
+.cell-divider .cd-main button{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:0;background:transparent;color:var(--text-2);font-size:13px;border-radius:4px}
+.cell-divider .cd-main button:hover{background:var(--surface-3)}
+.cell-divider .cd-main .icon{width:12px;height:12px}
+.focus-mode .cell-divider,.focus-mode .nbt-empty{display:none}
+/* Tess box in the cell */
+.nbt-wrap{margin:0 8px 8px}
+.nbt-box{position:relative;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:4px 4px 4px 8px}
+.nbt-box:focus-within{border-color:var(--border)}
+.nbt-input{flex:1;min-width:0;height:24px;border:0;outline:0;background:transparent;color:var(--text);font-size:13px}
+.nbt-input::placeholder{color:var(--text-3)}
+.nbt-actions{display:flex;align-items:center;gap:8px}
+.nbt-actions .btn{display:inline-flex;align-items:center;gap:4px}
+.nbt-actions kbd{font:11px var(--font);opacity:.7}
+.nbt-split{display:inline-flex}
+.nbt-split .btn:first-child{border-top-right-radius:0;border-bottom-right-radius:0}
+.nbt-split .btn:last-child{border-top-left-radius:0;border-bottom-left-radius:0;padding:0 4px;border-left:1px solid color-mix(in srgb,var(--surface) 40%,transparent)}
+.nbt-menu{position:absolute;right:4px;top:calc(100% + 4px);z-index:5;background:var(--surface);border:1px solid var(--border);border-radius:4px;box-shadow:var(--shadow-pop);padding:4px}
+.nbt-menu button{display:flex;gap:24px;justify-content:space-between;width:100%;padding:4px 8px;font-size:13px;text-align:left;border-radius:4px}
+.nbt-menu button:hover{background:var(--surface-3)}
+.nbt-menu kbd{font:12px var(--font);color:var(--text-3)}
+.nbt-error{margin-top:4px;font-size:12px;color:var(--red)}
+.nbt-pending{border-color:var(--focus)}
+.nbt-added-line{background:color-mix(in srgb,#6a9f2a 22%,transparent)}
+/* pending bar */
+.nbt-bar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;width:max-content;max-width:calc(100% - 32px);margin:0;display:flex;align-items:center;gap:8px;padding:4px 8px;background:var(--surface);border:1px solid var(--border);border-radius:4px;box-shadow:var(--shadow-pop);font-size:12px}
+/* empty notebook */
+.nbt-empty{display:flex;flex-direction:column;align-items:center;margin-top:94px}
+.nbt-empty[hidden]{display:none}
+.nbt-or{display:flex;align-items:center;gap:8px;color:var(--text-2);font-size:12px}
+.nbt-or i{width:85px;border-top:1px solid var(--divider)}
+.nbt-home{display:flex;align-items:center;gap:8px;margin-top:40px;width:min(600px,100%);padding:8px 16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.nbt-home:focus-within{border-color:var(--focus)}
+.nbt-home-icon .icon{width:16px;height:16px}
+.nbt-home-field{position:relative;flex:1;min-width:0;height:24px}
+.nbt-home-field input{position:absolute;inset:0;width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:13px}
+.nbt-home-hint{position:absolute;inset:0;display:flex;align-items:center;gap:4px;font-size:13px;color:var(--text-2);pointer-events:none;white-space:nowrap;overflow:hidden}
+.nbt-home-hint b{font-weight:400;color:var(--accent)}
+.nbt-home:has(input:not(:placeholder-shown)) .nbt-home-hint{display:none}
+.nbt-home .icon-btn{width:24px;height:24px}
+.nbt-home .icon-btn:disabled{opacity:.4}
+
+.authoring-pane:has(.nbt-bar){position:relative}
+:root[data-theme] .nbt-box .nbt-input:focus,:root[data-theme] .nbt-box .nbt-input:focus-visible{outline:0;box-shadow:none;border:0}

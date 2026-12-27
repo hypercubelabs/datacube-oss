@@ -1,0 +1,242 @@
+{
+  "specVersion": 1,
+  "id": "community-collibra",
+  "version": "1.0.0",
+  "connector": "managed:community-collibra",
+  "title": "Collibra",
+  "vendor": "Collibra",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "basic",
+    "fields": [
+      {
+        "name": "base_url",
+        "label": "Instance URL (https://<instance>.collibra.com)",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "username",
+        "label": "Username",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.collibra.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "assets",
+      "path": "/rest/2.0/assets",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "offset",
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 500
+      },
+      "cursorField": "lastModifiedOn",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "results",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "createdOn",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "lastModifiedOn",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "communities",
+      "path": "/rest/2.0/communities",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "offset",
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 500
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "results",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "domains",
+      "path": "/rest/2.0/domains",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "offset",
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 500
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "results",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "path": "/rest/2.0/users",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "offset",
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 500
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "results",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "userName",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "firstName",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "lastName",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "emailAddress",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developer.collibra.com/rest/",
+  "baseUrl": null,
+  "headers": []
+}

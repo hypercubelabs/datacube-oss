@@ -1,0 +1,17 @@
+{
+  "name": "@datacube/dispatcher",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "description": "Dispatcher e proxy do Docker do motor python-sandbox (DAT-34). Sem dependências próprias: importa o código de ../../platform por caminho relativo e usa os pacotes instalados em platform/node_modules.",
+  "scripts": {
+    "start": "node src/main.ts",
+    "proxy": "node src/proxy-main.ts",
+    "typecheck": "node ../../platform/node_modules/typescript/bin/tsc -p tsconfig.json",
+    "test:unit": "node --test \"test/unit/*.test.ts\"",
+    "test:db": "node --test --test-concurrency=1 \"test/pg/*.test.ts\"",
+    "test:docker": "node --test --test-concurrency=1 \"test/docker/*.test.ts\"",
+    "test:integration": "node --test --test-concurrency=1 \"test/integration/*.test.ts\""
+  }
+}

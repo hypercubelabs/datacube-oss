@@ -1,0 +1,6 @@
+import {phrase} from '../core/i18n.js';
+import {esc} from '../core/utils.js';
+import {ic} from '../core/icons.js';
+let timer;
+// link: {href,label} opens what the notification is about (e.g. the YAML file that received the edit of a bundle job).
+export function toast(message,error=false,{placement,title,icon,link}={}){const more=link?.href?` <a class="toast-link" href="${esc(link.href)}">${esc(link.label||link.href)}</a>`:'';clearTimeout(timer);const side=placement==='side',host=document.querySelector('#toasts');host.innerHTML=`<div class="toast ${side?'toast-side':''} ${error?'error':''}" role="${error?'alert':'status'}">${side?`${icon==='success'?'<span class="toast-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.5"/><path d="M5 8.2l2 2L11 6"/></svg></span>':''}<div class="toast-message">${title?`<strong>${esc(title)}</strong>`:''}<span>${esc(message)}${more}</span></div><button class="icon-btn toast-close" aria-label="${phrase`Dismiss notification`}">${ic('close')}</button>`:esc(message)+more}</div>`;host.querySelector('.toast-close')?.addEventListener('click',()=>{clearTimeout(timer);host.replaceChildren();});timer=setTimeout(()=>host.replaceChildren(),side?5000:4000);}

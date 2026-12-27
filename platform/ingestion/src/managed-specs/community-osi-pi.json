@@ -1,0 +1,51 @@
+{
+  "specVersion": 1,
+  "id": "community-osi-pi",
+  "version": "1.0.0",
+  "connector": "managed:community-osi-pi",
+  "title": "OSI PI",
+  "vendor": "AVEVA",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "basic",
+    "fields": [
+      {
+        "name": "username",
+        "label": "Username",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "destination",
+    "domains": []
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://docs.aveva.com/bundle/pi-web-api-reference/page/help.html",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "PI Web API runs on a server the customer hosts, with no fixed provider domain to allow."
+}

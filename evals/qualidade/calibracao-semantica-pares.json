@@ -1,0 +1,22 @@
+[
+["Qual pedido está atrasado na Argentina?","Pedido PED-1006, status delayed (atrasado), região AR, valor 5300.50.",1],
+["Quais entregas a Transportadora X faz?","Entrega ENT-05 realizada pela Transportadora X para o pedido PED-1008.",1],
+["Quem é o cliente do pedido PED-1004?","Pedido PED-1004 do cliente C-002 (Cliente Beta), região BR, status delayed.",1],
+["Quanto vale o pedido PED-1003?","Pedido PED-1003, valor (amount) 9800.00, status shipped, região CL.",1],
+["pedidos que ainda não foram entregues","Entrega ENT-02: status em trânsito, previsão de chegada em 3 dias, pedido PED-1002.",1],
+["clientes do Brasil","Cliente Alfa (C-001), país Brasil, segmento varejo, ativo desde 2022.",1],
+["qual fornecedor atrasou a remessa","Fornecedor Norte Logística: remessa com 4 dias de atraso na doca de recebimento.",1],
+["política de devolução de mercadoria","Procedimento de devoluções: o cliente tem 30 dias para devolver o produto com nota fiscal.",1],
+["how many orders are delayed","Pedido PED-1002 está com status delayed na região BR; pedido PED-1004 também está delayed.",1],
+["regras de aprovação de pedidos grandes","Pedidos acima de 10 mil exigem aprovação do gerente comercial antes do envio.",1],
+["Qual pedido está atrasado na Argentina?","Cliente Gama (C-003) abriu chamado sobre a fatura de outubro e o prazo de pagamento.",0],
+["Quais entregas a Transportadora X faz?","Receita de bolo de cenoura com cobertura de chocolate: misture os ovos, o óleo e a cenoura.",0],
+["Quem é o cliente do pedido PED-1004?","Manual de segurança do armazém: use colete refletivo e capacete na área de carga.",0],
+["Quanto vale o pedido PED-1003?","Reunião semanal de planejamento marcada para terça às 10h na sala azul.",0],
+["clientes do Brasil","Entrega ENT-07 atrasada por greve de caminhoneiros na rodovia, pedido PED-1008.",0],
+["política de devolução de mercadoria","Fornecedor Sul Embalagens entrega caixas de papelão todo mês, contrato válido até dezembro.",0],
+["how many orders are delayed","Cliente Delta (C-004) mudou o endereço de cobrança para Santiago, Chile.",0],
+["regras de aprovação de pedidos grandes","Previsão do tempo para a semana: chuva forte no litoral e temperaturas amenas.",0],
+["qual fornecedor atrasou a remessa","Cliente Beta (C-002) é do segmento atacado e tem limite de crédito de 50 mil.",0],
+["pedidos que ainda não foram entregues","Política de privacidade: os dados pessoais são tratados conforme a LGPD.",0]
+]

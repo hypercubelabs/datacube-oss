@@ -1,0 +1,739 @@
+# Limits of the initial version. Each exception can only decrease.
+# Each permitted occurrence is exact (rule, key, file, fingerprint and count).
+# Remove resolved anchors and exceptions; do not update fingerprints to accommodate new code.
+version: 1
+baseline: ea60cc4b69eaab6e3823c979e6da7fec3c2c40b483c8fb2a71ce2f88a5898d35
+duplicates:
+  - id: legacy-dataset
+    concept: dataset
+    group: dados
+    task: DAT-17
+    kind: divergence
+    description: "No dx files import Catalog; lumina.* tables do not exist in Catalog; the type wizard list is fixed (TABLES) and columns are invented by regex (colsFor). Table created in Data Ingestion/Catalog does not run in SQL Editor (only static `schemas`, sql.js:18) nor appears in the Ontology wizard. The link \"Open Catalog\" is only #/catalog (object-widgets.js:79-81), without id."
+    locations:
+      - file: frontend/src/pages/ontology-manager.js
+        anchor: export const
+          TABLES=['lumina.sales.orders','lumina.sales.customers','lumina.logistics.deliveries','lumina.purchasing.suppliers','lumina.sales.products','lumina.logistics.warehouses
+      - file: frontend/src/services/dx-data.js
+        anchor: export const
+          colsFor=x=>/orders$/.test(x)&&!/lumina_ext/.test(x)?keysOf('order'):/customers$/.test(x)?keysOf('customer'):/deliveries$/.test(x)?keysOf('delivery'):/suppliers$/.test(
+      - file: frontend/src/services/sql.js
+        anchor: "if(match){const name=match[2].split('.').at(-1);if(!schemas[name])throw
+          new Error(`Unknown table:
+          ${match[2]}`);if(!syntheticProjection(name,match[1]))throw new
+          Error(\"This SQL pro"
+      - file: frontend/src/services/catalog.js
+        anchor: function tables(data){return
+          unique([...objects(data.tables),...resourceTables(data),...resources(data,'Table')].filter(value=>!value.deletedAt&&ingestionVisible(data,value,'table'
+    findings:
+      - rule: foreign-write
+        file: frontend/src/actions/dx-ontology.js
+        key: dx.model
+        fingerprint: 9778656ae30b94c0c8f44123dc5f6b8b98a461b6f21e1fef9a8b4409b89fef8e
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/actions/dx-ontology.js
+        key: dx.model
+        fingerprint: c0b18de9687de28656acc9a52d001877dd5ee2c5aae3d023e2c164564a259bfd
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/actions/dx.js
+        key: dx.model
+        fingerprint: 1af2e1b9c375fd3679f3885b1ee80a36b10903fac6de5a687b433a714be6ac45
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/actions/dx.js
+        key: dx.model
+        fingerprint: 16962b6165b6ac031bbcd56519c78929e3292c92e8be34f234a34983b427e993
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-actions.js
+        key: dx.objects
+        fingerprint: 351f53cd9a7216a756423b11a367795f2e2e35789389302061017ea2e23153eb
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-actions.js
+        key: dx.objects
+        fingerprint: f1893f9a160bad1d9a5b576c96fc8d8bc4e53f542c9469ea7679c9c83a476b5b
+        count: 1
+      - rule: dynamic-storage
+        file: frontend/src/services/dx-data.js
+        key: dx.*
+        fingerprint: 51a6c7943014e0ce10d4415bf5b30713ceb206c5fc15bb5a969003d43e0e0e0d
+        count: 1
+      - rule: dynamic-storage
+        file: frontend/src/services/dx-data.js
+        key: dx.*
+        fingerprint: 91257d157d40e8ad9c5946d40b82a7333226a88da6cfb51d418e43129d920ff5
+        count: 1
+      - rule: dynamic-storage
+        file: frontend/src/services/dx-data.js
+        key: dx.*
+        fingerprint: 99deb441fef8646383c4e092702d9f2dbfc2431a782d905e915600a1654c4236
+        count: 1
+  - id: legacy-dashboard
+    concept: dashboard
+    group: aplicacoes
+    task: DAT-17
+    kind: duplicate
+    description: "Quiver's \"Create dashboard\" creates a Workshop module (dx.modules), not a Lakeview Dashboard. Both sides do not share folder, trash, permissions or run history: Lakeview wheel executeSQL (ls.queryHistory record); Workshop/Quiver calculates on dx.objects."
+    locations:
+      - file: frontend/src/services/dashboards.js
+        anchor: for(const dataset of document.datasets){if(!plain(dataset))throw
+          unsupported();identity(dataset.id);label(dataset.name);if(typeof
+          dataset.sql!=='string'||dataset.sql.length>100000)
+    findings: []
+  - id: legacy-application
+    concept: application
+    group: aplicacoes
+    task: DAT-17
+    kind: duplicate
+    description: "Three unconnected apps (no cross import)."
+    locations:
+      - file: frontend/src/services/local-projects.js
+        anchor: const
+          namespaces={lakebase:'lakebaseProjectsLocal',apps:'appsLocal'},types={lakebase:'Datacube Database
+          project',apps:'Datacube app'};
+      - file: frontend/src/actions/dx-ws.js
+        anchor: mutate(d=>{const
+          m=d.modules.find(x=>x.id===id);if(m){m.version=publishVersion(m.status==='Published',m.version);m.status='Published';}});
+      - file: frontend/src/services/dx-sdk.js
+        anchor: export const appsOf=()=>D().devapps||SEED();
+    findings:
+      - rule: foreign-write
+        file: frontend/src/services/dx-data.js
+        key: dx.layouts
+        fingerprint: f9967cf82b2d7d8278f868aaaf7c70cdd2b4f8e67ea3278289fc275f5fb65e95
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-data.js
+        key: dx.layouts
+        fingerprint: 0eec2ba469076a8a24f6ad5b1be710535500554ba0a660dd8685090049a04cf1
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-map.js
+        key: dx.map
+        fingerprint: 940ff80f17a7464da03f44eba66aa6c6a32d0023a8e22cf4913efd7ac7f0688e
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-map.js
+        key: dx.map
+        fingerprint: c28a81f2496a926873be266d8570acac0c44267d7693623333509c34239c7419
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-map.js
+        key: dx.map
+        fingerprint: 9601d4a8b8a51f5e6c38e50057a0acab06e0378628c6c5527f6ac0dc6426d0b5
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-ws.js
+        key: dx.ws
+        fingerprint: 1900e5c9ccc928e5e777028fa4b5a88b39433ba85db8936c2034c013e0632ea2
+        count: 1
+  - id: legacy-pipeline
+    concept: pipeline
+    group: transformacao
+    task: DAT-17
+    kind: duplicate
+    description: "Three distinct \"pipelines\" (ETL, ingestion, Visual Prep) with no id-related relationship. The lineage reads none of them: the \"transform\" nodes are fixed (dx-lineage.js:30-35)."
+    locations:
+      - file: frontend/src/services/pipelines.js
+        anchor: export const PIPELINE_TYPES=new Set(['ETL pipeline','ETL Pipeline']);
+      - file: frontend/src/services/visual-data-prep.js
+        anchor: import {store,uid,OWNER} from '../core/store.js';
+    findings: []
+  - id: legacy-schedule
+    concept: schedule
+    group: fundacao
+    task: DAT-17
+    kind: duplicate
+    description: "Six agenda models with different fields; none triggers actual execution (B11 matrix admits it does not prove scheduler)."
+    locations:
+      - file: frontend/src/services/alerts.js
+        anchor: export const
+          defaultAlertConfig=()=>({sql:'',warehouse:'local-preview',condition:{column:'',aggregation:'first',operator:'>',threshold:'',valueType:'number'},notifications:{recipie
+      - file: frontend/src/services/genie-one.js
+        anchor: // ---- Scheduled tasks, skills and connectors ----
+    findings: []
+  - id: legacy-execution
+    concept: execution
+    group: fundacao
+    task: DAT-17
+    kind: divergence
+    description: "The Runs screen reads only ls.runs. dx.runs guard `when` as display text (\"Oct 18 2:02 PM\", dx-data.js:12) and ls.runs uses ISO (startedAt). An action records in dx.history and dx.actionRuns (legacyRuns derives from each other, dx-data.js:352)."
+    locations:
+      - file: frontend/src/services/runs.js
+        anchor: function filtered(data,filters={}){const rows=[];for(const row of
+          data.runs)try{rows.push(project(data,row));}catch(e){if(['RUN_PRIVATE','RUN_FOREIGN','RUN_UNSUPPORTED'].includes(e
+      - file: frontend/src/services/dx-data.js
+        anchor: export const allRuns=()=>D().actionRuns||legacyRuns(D());
+      - file: frontend/src/services/dx-data.js
+        anchor: export const now=()=>{const d=new Date(),h=d.getHours();return
+          `${MON[d.getMonth()]} ${d.getDate()} ${h%12||12}:${p2(d.getMinutes())}
+          ${h<12?'AM':'PM'}`;};
+      - file: frontend/src/services/sql.js
+        anchor: persisting=true;store.update(s=>{if(!Array.isArray(s.queryHistory))throw
+          new Error('Unsupported query history format; existing data was
+          preserved');s.queryHistory.unshift({id,name,
+      - file: frontend/src/services/dx-actions.js
+        anchor: if(nChanges||created)d.history.unshift({who,what:created&&!nChanges?`created
+          ${created} ${created===1?'object':'objects'} using ${a.name}`:`changed
+          ${nChanges} ${nChanges===1?'prop
+    findings:
+      - rule: foreign-write
+        file: frontend/src/actions/dx.js
+        key: dx.runs
+        fingerprint: 1f19ad072f5502981c45e861a1a8e45f53d692229fbd627d105f8c6bffe6852c
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/actions/dx.js
+        key: dx.runs
+        fingerprint: 496806706036a676ded47de365553a552239a91e45a076074390139d5094455b
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/alerts.js
+        key: activity
+        fingerprint: 0766077aa056cc92ebe446681145401c3b4ee24313538407478c5fc029caf43d
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/authoring.js
+        key: runs
+        fingerprint: f32767d7e1680712f452d29b9d15805dd78457b6f821665d159e92d8834737d8
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dashboards.js
+        key: activity
+        fingerprint: 5b42615fdcdfab5f2c9372fe9afb7b3580093fb3312fe971eb976560e96fadca
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-actions.js
+        key: dx.history
+        fingerprint: c4e9f5e1a070f345e926ecb56866b978aa77d5b37ff716f9c599c071876e47f4
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-actions.js
+        key: dx.history
+        fingerprint: 610d8623f73a21bbef182682498d1c7191abf8ca91efaaacae7e53a80e48fa99
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-actions.js
+        key: dx.runs
+        fingerprint: 46a707342220785abae245d97f4ae980289e1e7980d0a9bde1933530c7a13527
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-actions.js
+        key: dx.history
+        fingerprint: c5858263c57517fff6dd56dab4467e814a6d88a6d9c596b30a675ab0d26cc999
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/pipelines.js
+        key: runs
+        fingerprint: 27dbd38d2f591bd532449d06e16df2eb12d1f15facdd1fa9bfe20b90d3bde8a1
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/resources.js
+        key: activity
+        fingerprint: c20c5aebd3179cf46347df2ae194237c8b1e6e648c5cbe2b96c702585dd9732e
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/resources.js
+        key: activity
+        fingerprint: 34717a2f88b1760a6985f5fdb793c8c0ffc4c991a428a56ca11c050e69a63613
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/sql.js
+        key: queryHistory
+        fingerprint: 01cb38ebd514681d15b7368e831b732200efeff9e659a69855dc6d68bf11746a
+        count: 2
+  - id: legacy-automation
+    concept: automation
+    group: acoes
+    task: DAT-17
+    kind: duplicate
+    description: "Same function (condition -> warn someone), different names and warehouses. Automate's own seed is called \"Alert on critical delay\" (dx-lumina.js:39), and the Workshop has a \"Alerts\" page (dx-ws.js:2) that is not SQL Alerts screen."
+    locations:
+      - file: frontend/src/services/alerts.js
+        anchor: function
+          ready(data,c){configuration(c);if(!c.sql.trim()||!c.condition.column||!c.notifications.recipients.length)throw
+          Error('Set a query, condition column and local recipient bef
+    findings: []
+  - id: legacy-sql-query
+    concept: sql-query
+    group: transformacao
+    task: DAT-17
+    kind: duplicate
+    description: "Queries and SQL Editor share the same line (queries.js:51 calls authoring.create). Alerts and dashboards store a copy of SQL, without reference to Query id."
+    locations:
+      - file: frontend/src/services/alerts.js
+        anchor: function
+          ready(data,c){configuration(c);if(!c.sql.trim()||!c.condition.column||!c.notifications.recipients.length)throw
+          Error('Set a query, condition column and local recipient bef
+      - file: frontend/src/services/dashboards.js
+        anchor: for(const dataset of document.datasets){if(!plain(dataset))throw
+          unsupported();identity(dataset.id);label(dataset.name);if(typeof
+          dataset.sql!=='string'||dataset.sql.length>100000)
+      - file: frontend/src/services/sql.js
+        anchor: persisting=true;store.update(s=>{if(!Array.isArray(s.queryHistory))throw
+          new Error('Unsupported query history format; existing data was
+          preserved');s.queryHistory.unshift({id,name,
+    findings: []
+  - id: legacy-execution-engine
+    concept: execution-engine
+    group: fundacao
+    task: DAT-17
+    kind: duplicate
+    description: "Five independent evaluators, all simulated; the module \"Insulated engines\" of the plan provides for a single contract."
+    locations:
+      - file: frontend/src/services/sql.js
+        anchor: const
+          match=text.match(/^select\s+(.+?)\s+from\s+([\w.]+)(?:\s+limit\s+(\d+))?$/i);
+      - file: frontend/src/services/alert-preview.js
+        anchor: export function alertSource(data,sql){
+      - file: frontend/src/services/notebook.js
+        anchor: const literal=value=>{
+      - file: frontend/src/services/dx-explore.js
+        anchor: "// DAT-9 part 2: logic of the Object Explorer for any object type:
+          property filters, charts by any property, search around (pivot by
+          link), comparison and CSV."
+    findings: []
+  - id: legacy-conversation
+    concept: conversation
+    group: tess
+    task: DAT-17
+    kind: duplicate
+    description: "Seven chat surfaces (overlay Tess Code, which the Home Ask also opens, editor panel, Tess, Tess Agents, Playground, Agent Studio, Workshop widget), four historical. On the skin Datacube \"Tess\" turns \"Tess\" only as text exchange (brand.js:24); the data is not unified."
+    locations:
+      - file: frontend/src/services/genie-one.js
+        anchor: const root=data=>{const value=data.genieOne;if(value===undefined)return
+          data.genieOne={version:1,chats:[],tasks:[],skills:[],connectors:{},dismissed:[],feedback:[],compute:'Auto'};
+      - file: frontend/src/services/genie-agents.js
+        anchor: function newId(data,h){const id=uid();if(typeof
+          id!=='string'||!id||genieIndex(data).has(id)||h?.conversations.some(c=>c.id===id||(Array.isArray(c.messages)&&c.messages.some(m=>m.i
+      - file: frontend/src/services/dx-agent.js
+        anchor: // ---------- sessions ----------
+      - file: frontend/src/actions/actions.js
+        anchor: genie(el){openOverlay('genie',el);renderOverlay();focus('#genie-query');},
+    findings:
+      - rule: foreign-write
+        file: frontend/src/services/dx-agent.js
+        key: dx.sessions
+        fingerprint: 2c15041c2b776316d721b5693118767ffe88f0872195543ed9dfb695db7a1c5d
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-agent.js
+        key: dx.sessions
+        fingerprint: 4fda91ce69a19190acb041f05f4160b298802ad57d5de3e19677f3615e0be14b
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-agent.js
+        key: dx.sessions
+        fingerprint: 598115d0aec367e1d494705761489cc643891ac7b0efc482685d8ca748c5de28
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-agent.js
+        key: dx.sessions
+        fingerprint: aa38b09ad545954fcf6c10d86b90441642c73cb2e68c905fdc63cc84190a1b41
+        count: 1
+  - id: legacy-agent
+    concept: agent
+    group: tess
+    task: DAT-17
+    kind: duplicate
+    description: "Three agent independent settings. Real links: AI Gateway reads agentsLocal by definitionId; Tess lists Tess Agents. Experiments have \"Agents\" type (experiments.js:9) unconnected. In the menu: Tess Agents (SQL section), Agents and Agent Studio (AI/ML); Datacube \"Tess Agents\" skin turns \"Tess Agents\", colliding with \"Agents\"."
+    locations:
+      - file: frontend/src/services/genie-agents.js
+        anchor: function holder(row){const
+          h=row.genieLocal;if(!plain(h)||h.version!==1||!Number.isSafeInteger(h.revision)||h.revision<1||!Array.isArray(h.conversations))throw
+          unsupported();config
+      - file: frontend/src/actions/genie-one.js
+        anchor: if(u.sub==='agents'){const
+          p=u.pages.agents||={query:'',sort:'relevance',quick:[]};const
+          snap=genieAgents.snapshot({query:p.query,sort:p.sort,view:'list',page:1,quick:Object.fromEn
+      - file: frontend/src/services/experiments.js
+        anchor: const TYPES=['Agents','Machine learning','Forecasting'],SPANS=['Local
+          fixture','Synthetic evaluation','Local summary'];
+    findings: []
+  - id: legacy-tool
+    concept: tool
+    group: tess
+    task: DAT-17
+    kind: duplicate
+    description: "Tess also guard skills and connectors in your local warehouse."
+    locations:
+      - file: frontend/src/services/genie-one.js
+        anchor: const root=data=>{const value=data.genieOne;if(value===undefined)return
+          data.genieOne={version:1,chats:[],tasks:[],skills:[],connectors:{},dismissed:[],feedback:[],compute:'Auto'};
+    findings: []
+  - id: legacy-model-catalog
+    concept: model-catalog
+    group: tess
+    task: DAT-17
+    kind: divergence
+    description: "The same model has different ids: gpt-oss-120b (playground.js:38, ai-gateway.js:9) x system.ai.gpt-oss-120b (foundry-strings.js:181).Agent Studio offers only \"Datacube default model\" and \"Fast model\"."
+    locations:
+      - file: frontend/src/core/gateway-builtin.js
+        anchor: export const BUILTIN_MODELS=[
+      - file: frontend/src/core/foundry-strings.js
+        anchor: models:[['system.ai.gpt-oss-120b','Recommended','Open-weight 120B model,
+          good balance of quality and
+          cost.'],['system.ai.llama-4-maverick','Recommended','General model
+          with long co
+      - file: frontend/src/core/foundry-strings.js
+        anchor: "newTitle:'New agent',nameL:'Name',namePh:'E.g.: Supplier
+          Assistant',modelL:'Model',models:['Datacube default model','Fast
+          model'],tempL:'Temperature',createBtn:'Create agent',newDe"
+      - file: frontend/src/services/dx-logic.js
+        anchor: "export const
+          allModels=()=>[...t.models,...endpoints().map(e=>[`endpoint.${e.name}\
+          `,'Additional',`Your own endpoint: ${e.url}`])];"
+    findings: []
+  - id: legacy-model-endpoint
+    concept: model-endpoint
+    group: tess
+    task: DAT-17
+    kind: duplicate
+    description: "Serving and AI Gateway keep \"model service\" separate, without import between them."
+    locations:
+      - file: frontend/src/services/dx-logic.js
+        anchor: export const endpoints=()=>D().endpoints||[];
+    findings:
+      - rule: foreign-write
+        file: frontend/src/actions/dx-logic.js
+        key: dx.endpoints
+        fingerprint: 0982cf787db052d2a2035bbac0bdcd644e5959fda784a7d884bb1a17a52fd390
+        count: 1
+  - id: legacy-evaluation
+    concept: evaluation
+    group: tess
+    task: DAT-17
+    kind: duplicate
+    description: "Legacy debt remaining from Experiments and related screens. Logic and Studio Evals have been using the actual API since DAT-137."
+    locations:
+      - file: frontend/src/services/experiments.js
+        anchor: const TYPES=['Agents','Machine learning','Forecasting'],SPANS=['Local
+          fixture','Synthetic evaluation','Local summary'];
+    findings: []
+  - id: legacy-lineage
+    concept: lineage
+    group: dados
+    task: DAT-17
+    kind: duplicate
+    description: "Where there is shared data is only the graph (pages/dx-graph.js is reused by Lineage, Vertex, Map of Ontology and Quiver). Do not read Jobs, Pipelines or Catalog; the model node ml:delay-risk is fixed."
+    locations:
+      - file: frontend/src/pages/dx-lineage.js
+        anchor: export function pageLineage(){
+      - file: frontend/src/pages/dx-lineage.js
+        anchor: export function pageWorkflowLineage(){
+    findings: []
+  - id: legacy-permission
+    concept: permission
+    group: fundacao
+    task: DAT-17
+    kind: divergence
+    description: "13 *-access.js and 3 *-permissions.js files on Datacube side; four vocabularies (booleans, CAN_*, roll by group, scroll by person). \"Identity and access\" in Settings has no content (settings.js:22)."
+    locations:
+      - file: frontend/src/services/workspace-access.js
+        anchor: for(const key of
+          ['readOnly','readonly','canEdit','canRun'])if(Object.hasOwn(value,key)&&typeof
+          value[key]!=='boolean')throw Error('Workspace access metadata has an
+          unsupported for
+      - file: frontend/src/services/dx-actions.js
+        anchor: export const asGroup=()=>DX.action.asGroup||'Logistics';
+    findings:
+      - rule: foreign-write
+        file: frontend/src/services/alerts.js
+        key: resources
+        fingerprint: 5a1fc81a7dea1543b844b352ff566d3276ce165871f077961831545b94793e29
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dashboards.js
+        key: resources
+        fingerprint: 1e46ca007e2cc4cf04dd997ec023a825f6a07ce84474a93efc3b24baa8699e38
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/experiments.js
+        key: resources
+        fingerprint: efe3393fd7b7867ba0c9cbfd7637e90c0141584fd4f45840ba2f9a9c24013224
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/genie-agents.js
+        key: resources
+        fingerprint: e51b25401f5a0babdef21e8a3758a0514218ab4e3a03367ae99f507f3c1311ba
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/migration-projects.js
+        key: resources
+        fingerprint: e07e4c18985fd2d8a20bdbee0101e11649dd13fcb0eabfd23209bc2a9d8e3c09
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/pipelines.js
+        key: resources
+        fingerprint: 74ad4c7f0bdb61b81b97af5b957f7a86e8777751107fd1338a6e215dba59e876
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/visual-data-prep.js
+        key: resources
+        fingerprint: f3274a79bf78a95d632729f013fcde2a1cb05b44ac3922da20f8ddd044a21285
+        count: 1
+  - id: legacy-identity
+    concept: identity
+    group: fundacao
+    task: DAT-17
+    kind: divergence
+    description: "Owner of items: \"Local user\" (Datacube) x session person (Foundry). Lists of different groups (KNOWN_GROUPS has Admins, USER_GROUPS has Purchasing). The profile has own key (databricks.profile.local.v1)."
+    locations:
+      - file: frontend/src/core/store.js
+        anchor: export const OWNER='Local user';
+      - file: frontend/src/services/dx-data.js
+        anchor: export const
+          USER_GROUPS=['Logistics','Sales','Analysts','Finance','Purchasing'];
+      - file: frontend/src/pages/ontology-manager.js
+        anchor: const KNOWN_GROUPS=['Logistics','Sales','Analysts','Finance','Admins'];
+      - file: frontend/src/services/settings.js
+        anchor: return
+          {theme,language,plotly,dateFormat,timeFormat,canEdit,profile:{displayName:OWNER,groups:['account
+          users','admins','users']}};
+    findings: []
+  - id: legacy-search
+    concept: search
+    group: fundacao
+    task: DAT-17
+    kind: duplicate
+    description: "Searching for demonstrations in dx-kit and dx-logic still uses local lists. Global Search consults the server index."
+    locations:
+      - file: frontend/src/pages/dx-kit.js
+        anchor: export const searchBox=(value,ph,inAct,focus)=>`<label
+          class="dx-search">${dxi('search')}<input type="text"
+          placeholder="${esc(ph)}" value="${esc(value||'')}" data-in="${inAct}"
+          da
+      - file: frontend/src/services/dx-logic.js
+        anchor: export const DOCS=[
+    findings: []
+  - id: legacy-favorites-recents
+    concept: favorites-recents
+    group: fundacao
+    task: DAT-17
+    kind: divergence
+    description: "No Foundry screen calls store.visit/recents; Recents, Home and Search do not see Foundry."
+    locations:
+      - file: frontend/src/core/store.js
+        anchor: favorite(id){return
+          this.update(s=>s.favorites=s.favorites.includes(id)?s.favorites.filter(x=>x!==id):[...s.favorites,id]);},
+    findings:
+      - rule: foreign-write
+        file: frontend/src/services/alerts.js
+        key: recents
+        fingerprint: 65b4ec3e1832d8276bfeef410c95910a9963abaaa74aba3dec8ee1d201a95939
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/alerts.js
+        key: favorites
+        fingerprint: 248f7398b6312b5e0554333062db82227166abab67e50f47c8e07de34888e808
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/catalog.js
+        key: favorites
+        fingerprint: 25a6401780555f4fac81994f7aaca2e4789401412bc32f687571632130be5809
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dashboards.js
+        key: recents
+        fingerprint: 4086a3c50f09c7449d5247e0068757465c948de40e757a8bc2f2efac0853f58d
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dashboards.js
+        key: favorites
+        fingerprint: 25a6401780555f4fac81994f7aaca2e4789401412bc32f687571632130be5809
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/experiments.js
+        key: recents
+        fingerprint: 6b6f85f8ca2de9b1f1304e235d980c68cc5245755029a08c74c686adfbc84625
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/experiments.js
+        key: favorites
+        fingerprint: 25a6401780555f4fac81994f7aaca2e4789401412bc32f687571632130be5809
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/genie-agents.js
+        key: recents
+        fingerprint: 81456f2931a4339a4994c549619035b31dd863d86e34e2f66616019522c9212c
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/genie-agents.js
+        key: favorites
+        fingerprint: 527595476b321708b989ba3e32de2673c0f278384f20607ff63e25935615d94b
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/migration-projects.js
+        key: recents
+        fingerprint: 5e25836f4a38dae38109b02d6f49a17ec2ba31d8a4f5981b4b5d6fc4aa4a0ba0
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/pipelines.js
+        key: recents
+        fingerprint: 68df7daa37578e068399fb48ab99f453c28db3efedf8d43c35bbf4b614900998
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/visual-data-prep.js
+        key: recents
+        fingerprint: 5e25836f4a38dae38109b02d6f49a17ec2ba31d8a4f5981b4b5d6fc4aa4a0ba0
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/visual-data-prep.js
+        key: favorites
+        fingerprint: 4c2383a2d3946ef489374fe4234c4fb094da960ad3cb29b2128066b1df92816f
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/workspace-view.js
+        key: favorites
+        fingerprint: 25a6401780555f4fac81994f7aaca2e4789401412bc32f687571632130be5809
+        count: 1
+  - id: legacy-lakebase
+    concept: lakebase
+    group: dados
+    task: DAT-17
+    kind: duplicate
+    description: "local-projects.js kind lakebase is not used by any screen (layout.js:47 returns pageLakebase/pageApps before pageLocalProjects). Datacube Database also does not create resources, so it does not appear in Workspace or in the search."
+    locations:
+      - file: frontend/src/services/local-projects.js
+        anchor: const
+          namespaces={lakebase:'lakebaseProjectsLocal',apps:'appsLocal'},types={lakebase:'Datacube Database
+          project',apps:'Datacube app'};
+      - file: frontend/src/shell/layout.js
+        anchor: export function renderShell(){const
+          session=profileLocal.session();if(session.status!=='active')return
+          profileLocalSessionPage(session,S.ui.profileLocal?.error);if(S.ui.route==='te
+    findings: []
+  - id: legacy-version
+    concept: version
+    group: fundacao
+    task: DAT-17
+    kind: duplicate
+    description: "Three independent ramo/revison mechanisms."
+    locations:
+      - file: frontend/src/services/dx-data.js
+        anchor: export const autosOf=d=>{const
+          b=d.branch!=='main'&&d.branches[d.branch];if(!b)return
+          d.automations;if(!b.autos){b.autosBase=clone(d.automations);b.autos=clone(d.automations);}retu
+      - file: frontend/src/services/dx-logic.js
+        anchor: export const
+          curBranch=f=>f?.branch&&f.branches?.[f.branch]?f.branch:'main';
+      - file: frontend/src/services/resources.js
+        anchor: function
+          advanceVisual(row){if(isWorkspaceExperiment(row)){advanceExperimentRevision(row);return;}if(PIPELINE_TYPES.has(row.type)){advancePipelineRevision(row);return;}if(row.type=
+    findings:
+      - rule: foreign-write
+        file: frontend/src/core/store.js
+        key: localStorage:databricks.local.v1
+        fingerprint: c3e30d1ff95d91daeb33b3345901a6e60a6aa9e1ce20277c51cf606cebca5a7d
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-data.js
+        key: dx.branches
+        fingerprint: 40b86da214184f54e0f0c94bec66a98cb0eecc6525717e41e00fb8866c18027c
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-data.js
+        key: dx.branch
+        fingerprint: ca3a14f4c0f3d4ec309a7a60964884cc8ca5afd7ed2df26d8d31c38c13666e9b
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-data.js
+        key: dx.branch
+        fingerprint: 089b62ab6a159310022a3f9bb6fe354a65a671b2558fdde0ba81d0b56f6f8de7
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-data.js
+        key: dx.branch
+        fingerprint: af7740613316f9d00403bdf604eae772ac9be3d34d2db8a0fd4adf4e20afe893
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/dx-data.js
+        key: dx.branches
+        fingerprint: 9d24cd6072b861fcf16d58ae16fafa2be508420ec517d383783d62b42fcc8c4a
+        count: 2
+      - rule: foreign-write
+        file: frontend/src/services/dx-data.js
+        key: dx.branch
+        fingerprint: d3239182fbab261d688db5d78b91fc474247708ea4893aba2adf7c7d5e4d0d5c
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/resources.js
+        key: authoringDrafts
+        fingerprint: 0c1e673eecc65b9c758b6276e48b14d591b718ebd9c5efe20eb52ff94d8245c8
+        count: 1
+  - id: legacy-preferences
+    concept: preferences
+    group: fundacao
+    task: DAT-17
+    kind: divergence
+    description: "Preferences spread over four places; only 3 of the 12 sections of Settings exist."
+    locations:
+      - file: frontend/src/core/store.js
+        anchor: const empty = () =>
+          ({version:1,resources:[],preferences:{theme:'dark',collapsed:false,groups:{}},favorites:[],recents:[],runs:[],queryHistory:[],catalogs:[],tables:[],folders:[],a
+      - file: frontend/src/services/profile-local.js
+        anchor: const KEY='databricks.profile.local.v1',VERSION=1,OWNER='Local user';
+    findings:
+      - rule: foreign-write
+        file: frontend/src/actions/actions.js
+        key: preferences
+        fingerprint: ce81e35a1e3c02fb1a123803bf5b00901f1262626cafedd9a768e6d352a2ba2c
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/actions/apps.js
+        key: homePreferences
+        fingerprint: 790cefa6bec8892b305583b9edb6b3ac941be671514e4a8b8efa1841efbe0a56
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/actions/apps.js
+        key: homePreferences
+        fingerprint: 0797782f4db8b3c4e7901f7cca799c18aec41728705978f6606cb795a37e8981
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/actions/editor.js
+        key: preferences
+        fingerprint: 4aee3229f2eba70fb5ed042e6fcc2c260ea9d988dea437ac7f6a758b0741fd9e
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/actions/editor.js
+        key: preferences
+        fingerprint: 762fb7d26d36d6f9ee608b287c1682b27c3711e09f7336edcdeb231e3f8c5478
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/editor-preferences.js
+        key: preferences
+        fingerprint: 061312c2fd43d4a9f4a7ba07890b277a0f5ee3e15152a1e15992712fa04fa749
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/editor-preferences.js
+        key: preferences
+        fingerprint: ba1c524100251648f1226ce1278272b15270ab930ce766821f12f5a70ea18b21
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/genie-agents.js
+        key: preferences
+        fingerprint: cf2ee227ccdac1093f9487269751bf60b03a72dfdbf9abbb535b3ae13752cd3d
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/home.js
+        key: homePreferences
+        fingerprint: e68bbfa9e7f1090a3785ecfc22d88f1b7e9ad82a1fc9fe933ab17be3bf99cc03
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/home.js
+        key: homePreferences
+        fingerprint: ecab0572a460dc290e8e8fb33f42d7a8a72941f1b910c19e77c2d1e05b103d96
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/profile-local.js
+        key: localStorage:databricks.profile.local.v1
+        fingerprint: f4d8cdbc1ebdc99f86eb7e9f4389e1dd464e2ca49065c0388969073db4949bfd
+        count: 1
+      - rule: foreign-write
+        file: frontend/src/services/visual-data-prep.js
+        key: preferences
+        fingerprint: 6fe6ccdcd73991b71a9097acec5506bbdf3ba0cbf3ba00687efccd80a45078da
+        count: 1

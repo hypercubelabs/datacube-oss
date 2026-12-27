@@ -1,0 +1,39 @@
+node_modules/
+**/__pycache__/
+dist/
+.local/
+# Open source third party project clones (static analysis); are located only on site
+sources/
+# Raw captures of REA; are only local
+evidence/rea/
+.env*
+*.log
+# Compact installation's local status and secrets (datacube up)
+.datacube/
+# Suckdb Engine Libraries (lock wheel extracted by install_libs.py; read-only mounted on sandbox)
+adapters/engines/duckdb/libs/
+# python-3.12-data Runtime Libraries (DAT-110; hash lock wheels, only mounted reading on python-data and duckdb-data engines)
+adapters/runtimes/python-3.12-data/libs/
+adapters/engines/media-extraction/libs/
+
+# installer outputs (published package and CLI in single file)
+dist-release/
+cli/dist-single/
+adapters/runtimes/apps-python-3.12/libs/
+
+# Local archives and audit results
+.DS_Store
+*.pem
+*.key
+*.p12
+*.pfx
+*.bundle
+*.har
+*.mhtml
+*.sqlite*
+*.dump
+*.bak
+exports/
+evidence/
+coverage/
+.gitleaks-report*

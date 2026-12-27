@@ -1,0 +1,12 @@
+# Runtime python-3.12-data, versão 1 (DAT-110). Linux amd64, CPython 3.12 da imagem python@sha256:c00fc7b4... (matriz F0, ADR-03).
+# Rodas binárias conferidas no PyPI em 29/10/2026, todas publicadas há mais de duas semanas; sem dependências resolvidas pelo pip (--no-deps):
+# a lista abaixo é FECHADA. Instalação: `python -I adapters/engines/duckdb/install_libs.py requirements.lock <destino> --expect <treeDigest>`.
+# numpy 2.5.3 (BSD-3-Clause, 06/09/2026) · pandas 3.0.6 (BSD-3-Clause, 17/09/2026) · pyarrow 25.0.1 (Apache-2.0, 10/08/2026)
+# duckdb 1.5.6 (MIT, a mesma do motor duckdb, ADR-22) · python-dateutil 2.9.0.post0 (Apache-2.0/BSD) · six 1.17.0 (MIT) · tzdata 2026.4 (Apache-2.0)
+numpy==2.5.3 --hash=sha256:b7e18c623bb5c95acb3b3328861272816ba199fb531921c5d6d0b675f1fde9e3
+pandas==3.0.6 --hash=sha256:0704044b676496b8350e023b09f174a26772456c974a2b11c36bebb558c9490d
+pyarrow==25.0.1 --hash=sha256:5389cdf79447ed1515c9e31620e6e1e2302249564d603f2ad727d4f6d313e4c3
+duckdb==1.5.6 --hash=sha256:bc9619ed7d4ffa117b5155d84b44794366bb6635178d78ed5e13a6024845c757
+python-dateutil==2.9.0.post0 --hash=sha256:a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427
+six==1.17.0 --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274
+tzdata==2026.4 --hash=sha256:c2169a8b0a7a5e9674da5a135ccdfb2b3e671b333ed9fed17b41f73c34476e81

@@ -1,0 +1,41 @@
+{
+  "name": "@datacube/ingestion",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "check": "node scripts/generate.mjs --check",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "node --test \"test/unit/*.test.ts\"",
+    "test:db": "node --test --test-concurrency=1 \"test/pg/*.test.ts\"",
+    "generate:odata": "node scripts/generate-odata.mjs",
+    "generate:database": "node scripts/generate-database.mjs",
+    "generate:kafka": "node scripts/generate-kafka.mjs",
+    "generate:dicomweb": "node scripts/generate-dicomweb.mjs",
+    "generate:hl7": "node scripts/generate-hl7.mjs",
+    "generate:fhir": "node scripts/generate-fhir.mjs",
+    "generate:custom": "node scripts/generate-custom.mjs",
+  "generate:managed-rest": "node scripts/generate-managed-rest.mjs",
+    "generate:object-storage": "node scripts/generate-object-storage.mjs"
+  },
+  "dependencies": {
+    "@datacube/audit": "0.0.0",
+    "@datacube/catalog": "0.0.0",
+    "@datacube/contracts-ts": "0.0.0",
+    "@datacube/db": "0.0.0",
+    "@datacube/identity": "0.0.0",
+    "@datacube/policy": "0.0.0",
+    "@datacube/queries": "0.0.0",
+    "@datacube/runs": "0.0.0",
+    "@datacube/secrets": "0.0.0",
+    "@datacube/storage": "0.0.0"
+  }
+}

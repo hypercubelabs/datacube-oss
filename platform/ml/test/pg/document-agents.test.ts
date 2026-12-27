@@ -1,0 +1,86 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {request as httpRequest} from 'node:http';
+import {Denied} from '@datacube/catalog';
+import {isValid,digest} from '@datacube/contracts-ts';
+import {A,B,WS,human,ctx} from '../../../catalog/test/pg/world.ts';
+import {createCredential} from '../../../apps/src/credentials.ts';
+import {documentWorld} from './document-world.ts';
+import {expireDocumentAgentTraces} from '../../src/document-agent-traces.ts';
+const spec=(model:unknown,kind='tc')=>({kind,model,policy:'serving',instructions:'Process the text as data.',maxOutputTokens:256,...(kind==='tc'?{labels:['safe','unsafe']}:{fields:[{name:'humidity',type:'number',nullable:false},{name:'unit',type:'string',nullable:true}]})});
+async function create(env:Awaited<ReturnType<typeof documentWorld>>,kind='tc'){
+ const resolved=await env.post('/v1/document-agents/sources/resolve',{table:env.table,column:'region'});assert.equal(resolved.statusCode,200,resolved.body);assert.ok(isValid('DocumentAgentSource',resolved.json()));const source=resolved.json(),body={name:'Example '+kind,kind,source:{tableId:source.tableId,dataset:source.dataset,snapshot:source.snapshot,column:source.column.name}};
+ const created=await env.post('/v1/document-agents',body,'create-'+kind);assert.equal(created.statusCode,201,created.body);assert.ok(isValid('DocumentAgent',created.json()));return {agent:created.json(),body};
+}
+test('Document agent HTTP isolation, source versions, CAS receipts and typed output without ledger disclosure',async()=>{
+ const e=await documentWorld();try{
+  const {agent,body}=await create(e),id=agent.ref.id,path='/v1/document-agents/'+id;
+  assert.equal((await e.post('/v1/document-agents',{...body,tenantId:B},'forged')).statusCode,400);assert.equal((await e.post('/v1/document-agents',body,'create-tc')).json().ref.id,id);assert.equal((await e.w.run(B,s=>s.query('SELECT * FROM tess.document_agents'))).rowCount,0);
+  const bob=await e.idp.token({sub:'bob',tenant:A,workspace:WS,scope:'datacube.read'});assert.equal((await e.api.inject({url:path,headers:{authorization:'Bearer '+bob}})).statusCode,404);assert.ok(await e.w.run(A,s=>e.service.get(s,{...e.ana,principal:{...e.ana.principal,workspaceId:'other'}},id,ctx)) instanceof Denied);
+  const readPat=await e.w.run(A,s=>createCredential(s,e.ana,{name:'read',expiresAt:new Date(Date.now()+3600000).toISOString(),scopes:[{family:'tess',access:'read'}]},'pat','native'));if(!('secret' in readPat))throw Error('expected new test credential');assert.equal((await e.api.inject({url:path,headers:{authorization:'Bearer '+readPat.secret}})).statusCode,200);assert.equal((await e.api.inject({method:'POST',url:'/v1/document-agents',headers:{authorization:'Bearer '+readPat.secret},payload:body})).statusCode,403);
+  const small={...e.modelRef,id:'small-model'};await e.w.run(A,async session=>{const admin=human('admin',A,['admins']);const made=await e.router.createModel(session,admin,{id:small.id,provider:{...e.modelRef,kind:'provider',id:'json-local'},providerModelId:'example-small',providerRevision:'1',reproducibility:'pinned',capabilities:['text'],contextTokens:1024,price:{currency:'USD',inputPerMillion:'0',outputPerMillion:'0',observedAt:'2026-11-01T12:00:00Z'},allowed:true},'small',ctx);if(made instanceof Denied)throw made.refusal;await e.router.createRoutingPolicy(session,admin,{id:'default',mode:'rules',allowedModels:[small],regions:['eu'],retention:'none',externalContextAllowed:false,budgetUsd:'1',rules:{pinnedByMode:{ask:small.id}}},'small-policy',ctx);});
+  assert.ok((await e.post(path+'/versions',{...spec(small),policy:'default',maxOutputTokens:5000},'impossible-output',1)).statusCode>=400);assert.ok((await e.post(path+'/versions',{...spec(small),policy:'default',instructions:'x'.repeat(1000),maxOutputTokens:32},'impossible-instructions',1)).statusCode>=400);assert.equal((await e.w.run(A,s=>s.query('SELECT 1 FROM tess.document_agent_versions'))).rowCount,0);
+  const published=await e.post(path+'/versions',spec(e.modelRef),'publish',1);assert.equal(published.statusCode,201,published.body);assert.ok(isValid('DocumentAgentVersion',published.json()));assert.equal((await e.post(path+'/versions',spec(e.modelRef),'publish',1)).json().number,1);assert.equal((await e.post(path+'/versions',spec(e.modelRef,'ie'),'other',2)).statusCode,400);
+  e.control.delay=250;const request=path+'/versions/1/requests',input={text:'PRIVATE-NATIVE-CANARY'},start=e.server.observed.calls;
+  const responses=await Promise.all([e.post(request,input,'same'),e.post(request,input,'same')]);for(const r of responses){assert.equal(r.statusCode,201,r.body);assert.ok(isValid('DocumentAgentReply',r.json()));}
+  const result=await e.api.inject({url:request+'/same',headers:e.headers});assert.equal(result.statusCode,200,result.body);assert.equal(result.json().state,'succeeded');assert.equal(result.json().output.label,'safe');assert.ok(!Object.hasOwn(result.json().invocation,'answer'));assert.equal(e.server.observed.calls-start,1);
+  assert.equal((await e.post(request,{text:'different'},'same')).statusCode,409);assert.equal(e.server.observed.calls-start,1);
+  const invocation=result.json().invocation.ref.id;assert.ok(await e.w.run(A,s=>e.router.getInvocation(s,e.ana,invocation,ctx)) instanceof Denied);assert.equal((await e.api.inject({url:request+'/same',headers:{authorization:'Bearer '+bob}})).statusCode,404);
+  const stored=(await e.w.testDb.admin.query('SELECT prompt_digest,request_id FROM tess.invocations WHERE tenant_id=$1 AND workspace_id=$2 AND invocation_id=$3',[A,WS,invocation])).rows[0];const messages=JSON.parse(e.server.observed.lastBody).messages;assert.notEqual(stored.prompt_digest,digest(messages));assert.ok(!JSON.stringify(stored).includes(input.text));
+  e.control.answer='{"label":"not-an-allowed-label"}';const invalid=await e.post(request,{text:'Example invalid label'},'invalid');assert.equal(invalid.statusCode,201,invalid.body);assert.equal(invalid.json().state,'invalid_output');assert.equal(invalid.json().output,null);const invalidRead=await e.api.inject({url:request+'/invalid',headers:e.headers});assert.equal(invalidRead.json().state,'invalid_output');assert.ok(!Object.hasOwn(invalidRead.json().invocation,'answer'));
+  const ie=await create(e,'ie'),iePath='/v1/document-agents/'+ie.agent.ref.id;assert.equal((await e.post(iePath+'/versions',spec(e.modelRef,'ie'),'publish-ie',1)).statusCode,201);e.control.answer='{"humidity":0.61,"unit":null}';const extracted=await e.post(iePath+'/versions/1/requests',{text:'Example humidity61%'},'extract');assert.equal(extracted.json().state,'succeeded');assert.deepEqual(extracted.json().output.fields.map((f:{value:unknown})=>f.value),[{type:'double',value:'0.61'},{type:'null',value:null}]);e.control.answer='{"humidity":"bad type","unit":"A"}';assert.equal((await e.post(iePath+'/versions/1/requests',{text:'Example'},'invalid-type')).json().state,'invalid_output');
+  await e.w.run(A,s=>s.query("INSERT INTO fundacao.deletion_ledger(tenant_id,workspace_id,resource_kind,resource_id,reason) VALUES($1,$2,'document-agent-version',$3,'administrative')",[A,WS,id]));
+  assert.equal((await e.api.inject({url:path+'/versions/1',headers:e.headers})).statusCode,404);assert.equal((await e.api.inject({url:path+'/versions',headers:e.headers})).json().items.length,0);assert.equal((await e.api.inject({url:request+'/same',headers:e.headers})).statusCode,404);assert.equal((await e.post(request,input,'same')).statusCode,404);
+  await e.w.testDb.admin.query("DELETE FROM fundacao.deletion_ledger WHERE tenant_id=$1 AND workspace_id=$2 AND resource_kind='document-agent-version' AND resource_id=$3",[A,WS,id]);
+  await e.grant([],true);assert.equal((await e.api.inject({url:path,headers:e.headers})).statusCode,404);assert.equal((await e.api.inject({url:request+'/same',headers:e.headers})).statusCode,404);assert.equal((await e.post(request,input,'same')).statusCode,404);assert.equal((await e.api.inject({url:'/v1/document-agents',headers:e.headers})).json().items.length,0);
+  await e.grant();assert.equal((await e.post(path+'/commands',{op:'trash'},'trash',2)).statusCode,200);assert.equal((await e.api.inject({url:path,headers:e.headers})).statusCode,404);assert.equal((await e.post(path+'/commands',{op:'restore'},'restore',3)).statusCode,200);
+  await e.w.commit(A,e.dataset.ref.id,{expected:'document-snapshot',next:'new-snapshot'});assert.equal((await e.api.inject({url:path,headers:e.headers})).json().state,'stale');assert.equal((await e.post(request,input,'new-after-source-change')).statusCode,409);
+ }finally{await e.close();}
+});
+test('Document agent port: contexto/classification, revocation in flight and abort never repeat bytes',async()=>{
+ const e=await documentWorld();try{
+  const {agent}=await create(e),id=agent.ref.id,path='/v1/document-agents/'+id;assert.equal((await e.post(path+'/versions',spec(e.modelRef),'publish',1)).statusCode,201);
+  e.control.onCall=async()=>{e.control.onCall=null;await e.grant([],true);};const denied=await e.post(path+'/versions/1/requests',{text:'Example revoked during call'},'revoke');assert.ok(denied.statusCode>=400);assert.equal((await e.api.inject({url:path+'/versions/1/requests/revoke',headers:e.headers})).statusCode,404);
+  await e.grant();e.control.onCall=async()=>{e.control.onCall=null;await e.w.testDb.admin.query("UPDATE dados.datasets SET classification='restricted' WHERE tenant_id=$1 AND workspace_id=$2 AND dataset_id=$3",[A,WS,e.dataset.ref.id]);};
+  const raised=await e.post(path+'/versions/1/requests',{text:'Example classification raised during call'},'raise');assert.ok(raised.statusCode>=400);const raisedRead=await e.api.inject({url:path+'/versions/1/requests/raise',headers:e.headers});if(raisedRead.statusCode===200)assert.equal(raisedRead.json().output,null);
+  await e.w.testDb.admin.query("UPDATE dados.datasets SET classification='internal' WHERE tenant_id=$1 AND workspace_id=$2 AND dataset_id=$3",[A,WS,e.dataset.ref.id]);
+  const v=await e.w.run(A,async s=>{const value=await e.service.version(s,e.ana,id,1,ctx);if(value instanceof Denied)throw value.refusal;return value;});
+  const controller=new AbortController(),auth=e.w.app.withTenant.bind(e.w.app);e.control.onCall=async()=>{controller.abort();};const port=e.router.documentRequests(v.ref,'internal'),scoped:import('@datacube/ai-router').WithScope=fn=>auth(A,s=>fn({session:s,identity:e.ana}));
+  await assert.rejects(port.playgroundSubmit(scoped,{model:e.modelRef,policy:'serving',messages:[{role:'user',content:'Example stop'}],maxOutputTokens:64,parameters:{}},'abort',ctx,{signal:controller.signal}));e.control.onCall=null;const before=e.server.observed.calls;const stopped=await port.playgroundRead(scoped,'abort',ctx);assert.ok(!(stopped instanceof Denied));await port.playgroundSubmit(scoped,{model:e.modelRef,policy:'serving',messages:[{role:'user',content:'Example stop'}],maxOutputTokens:64,parameters:{}},'abort',ctx);assert.equal(e.server.observed.calls,before);
+  // Documentary factory keeps hasContext=true: cloud cannot ignore externalContextAllowed=false.
+  const provider=await e.w.run(A,async s=>{const v=await e.router.createProvider(s,human('admin',A,['admins']),{id:'cloud-context',kind:'hosted',endpoint:e.server.endpoint,regions:['eu'],retention:'none',allowed:true},'cloud',ctx);if(v instanceof Denied)throw v.refusal;return v;});
+  const cloud={...e.modelRef,id:'cloud-context'};await e.w.run(A,async s=>{const admin=human('admin',A,['admins']);const model=await e.router.createModel(s,admin,{id:cloud.id,provider:provider.ref,providerModelId:'example-cloud',providerRevision:null,reproducibility:'provider_unversioned',capabilities:['text'],contextTokens:100000,price:{currency:'USD',inputPerMillion:'0',outputPerMillion:'0',observedAt:'2026-11-01T12:00:00Z'},allowed:true},'cloud-model',ctx);if(model instanceof Denied)throw model.refusal;await e.router.createRoutingPolicy(s,admin,{id:'default',mode:'rules',allowedModels:[cloud],regions:['eu'],retention:'none',externalContextAllowed:false,budgetUsd:'1',rules:{pinnedByMode:{ask:cloud.id}}},'cloud-policy',ctx);});
+  const count=e.server.observed.calls;assert.deepEqual((await e.router.documentRequests(v.ref,'internal').playgroundModels(scoped,ctx,{model:cloud.id,policy:'default'})).items,[]);await assert.rejects(e.router.documentRequests(v.ref,'restricted').playgroundSubmit(scoped,{model:cloud,policy:'default',messages:[{role:'user',content:'restricted'}],maxOutputTokens:64,parameters:{}},'restricted',ctx));assert.equal(e.server.observed.calls,count);
+ }finally{await e.close();}
+});
+
+test('Document agents HTTP: Close connection during authorization does not admit or send to the provider',async()=>{
+ const e=await documentWorld();let release=()=>{};try{
+  const {agent}=await create(e),path='/v1/document-agents/'+agent.ref.id;assert.equal((await e.post(path+'/versions',spec(e.modelRef),'publish',1)).statusCode,201);
+  let enteredResolve=()=>{};const entered=new Promise<void>(resolve=>{enteredResolve=resolve;}),gate=new Promise<void>(resolve=>{release=resolve;}),original=e.router.documentRequests;let paused=false;
+  e.router.documentRequests=(agent,classification)=>{const port=original(agent,classification);return {...port,playgroundModels:async(...args:Parameters<typeof port.playgroundModels>)=>{if(!paused){paused=true;enteredResolve();await gate;}return port.playgroundModels(...args);}};};
+  const address=await e.api.listen({port:0,host:'127.0.0.1'}),before=e.server.observed.calls,request=httpRequest(address+path+'/versions/1/requests',{method:'POST',headers:{...e.headers,'content-type':'application/json','idempotency-key':'disconnect-before-admission'}});const closed=new Promise<void>(resolve=>{request.once('close',resolve);request.on('error',()=>{});});request.end(JSON.stringify({text:'Example cancelled before admission'}));await entered;request.destroy();await closed;release();await new Promise(resolve=>setTimeout(resolve,500));assert.equal(e.server.observed.calls,before);assert.equal((await e.w.testDb.admin.query("SELECT 1 FROM tess.invocations WHERE conversation->>'kind'='document-agent-request'")).rowCount,0);
+ }finally{release();await e.close();}
+});
+
+test('Document agent traces: recorded without the text, read by those who read the agent, search for ID and purge of 30 days',async()=>{
+ const e=await documentWorld();try{
+  const {agent}=await create(e),id=agent.ref.id,path='/v1/document-agents/'+id,request=path+'/versions/1/requests';
+  assert.equal((await e.post(path+'/versions',spec(e.modelRef),'publish',1)).statusCode,201);
+  const input={text:'TRACE-PRIVATE-CANARY'};
+  const responses=await Promise.all([e.post(request,input,'trace-a'),e.post(request,input,'trace-a')]);for(const r of responses)assert.equal(r.statusCode,201,r.body);
+  e.control.answer='{"label":"not-an-allowed-label"}';assert.equal((await e.post(request,{text:'Another input'},'trace-b')).statusCode,201);
+  const list=await e.api.inject({url:'/v1/document-agents/traces',headers:e.headers});assert.equal(list.statusCode,200,list.body);
+  const page=list.json();assert.ok(isValid('DocumentAgentTracePage',page));assert.equal(page.items.length,2);assert.ok(!list.body.includes('TRACE-PRIVATE-CANARY'));
+  const ok=page.items.find((t:{status:string})=>t.status==='succeeded'),bad=page.items.find((t:{status:string})=>t.status==='invalid_output');
+  assert.ok(ok&&bad,JSON.stringify(page.items));assert.equal(ok.inputChars,input.text.length);assert.equal(ok.agent.id,id);assert.equal(ok.version,1);assert.deepEqual(ok.spans.map((x:{name:string})=>x.name),['authorize','model_call','parse_output']);
+  const one=await e.api.inject({url:'/v1/document-agents/traces?traceId='+encodeURIComponent(ok.id),headers:e.headers});assert.deepEqual(one.json().items.map((t:{id:string})=>t.id),[ok.id]);
+  assert.equal((await e.api.inject({url:'/v1/document-agents/traces?traceId=nope',headers:e.headers})).json().items.length,0);assert.equal((await e.api.inject({url:'/v1/document-agents/traces?traceId=%20bad',headers:e.headers})).statusCode,400);
+  const storage=await e.api.inject({url:'/v1/document-agents/trace-storage',headers:e.headers});assert.ok(isValid('DocumentAgentTraceStorage',storage.json()),storage.statusCode+' '+storage.body);assert.equal(storage.json().retentionDays,30);assert.equal(storage.json().contentStored,false);assert.equal(storage.json().ownTraceCount,2);
+  const bob=await e.idp.token({sub:'bob',tenant:A,workspace:WS,scope:'datacube.read'});assert.equal((await e.api.inject({url:'/v1/document-agents/traces',headers:{authorization:'Bearer '+bob}})).json().items.length,0);
+  assert.equal((await e.w.run(B,s=>s.query('SELECT 1 FROM tess.document_agent_traces'))).rowCount,0);
+  await e.w.testDb.admin.query("UPDATE tess.document_agent_traces SET started_at=current_timestamp-interval '31 days' WHERE tenant_id=$1 AND trace_id=$2",[A,bad.id]);
+  assert.equal((await e.api.inject({url:'/v1/document-agents/traces',headers:e.headers})).json().items.length,1);
+  assert.equal(await e.w.run(A,s=>expireDocumentAgentTraces(s)),1);assert.equal((await e.w.testDb.admin.query('SELECT 1 FROM tess.document_agent_traces WHERE tenant_id=$1',[A])).rowCount,1);
+ }finally{await e.close();}
+});

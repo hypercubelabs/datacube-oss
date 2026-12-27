@@ -1,0 +1,55 @@
+{
+  "specVersion": 1,
+  "id": "community-mixpanel",
+  "version": "1.0.0",
+  "connector": "managed:community-mixpanel",
+  "title": "Mixpanel",
+  "vendor": "Mixpanel",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "basic",
+    "fields": [
+      {
+        "name": "username",
+        "label": "Service account username",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "password",
+        "label": "Service account secret",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "mixpanel.com",
+      "data.mixpanel.com",
+      "eu.mixpanel.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developer.mixpanel.com/reference/overview",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Events are exported as JSON lines and profiles are read with POST, which the REST runtime does not do."
+}

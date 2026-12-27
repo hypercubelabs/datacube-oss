@@ -1,0 +1,26 @@
+import {phrase} from '../core/i18n.js';
+import {resourceMenuButton} from '../components/resource-lifecycle-menu.js';
+// Settings › Workspace admin › Markings: categories, markings and who holds each role. Pure renderer; src/actions/markings.js owns the data.
+import {LIFECYCLE_TEXT as lt} from '../core/resource-lifecycle-strings.js';
+import {esc} from '../core/utils.js';
+import {ROLES, PRINCIPAL_KINDS, roleLabel} from '../services/markings-api.js';
+
+const kindLabel = kind => PRINCIPAL_KINDS.find(k => k[0] === kind)?.[1] || kind;
+const nameOf = (u, m) => (u.data?.principals || []).find(p => p.kind === m.principalKind && p.id === m.principalId)?.displayName || m.principalId;
+const memberRow = (u, marking, m) => `<li class="marking-member"><span><strong>${esc(nameOf(u, m))}</strong> <span class="settings-group">${esc(kindLabel(m.principalKind))}</span> <span class="marking-role">${esc(roleLabel(m.role))}</span></span><button type="button" class="btn" data-a="markingMemberRemove" data-id="${esc(marking.id)}" data-kind="${esc(m.principalKind)}" data-pid="${esc(m.principalId)}" data-role="${esc(m.role)}" aria-label="${phrase`Remove ${esc(nameOf(u, m))} as ${esc(roleLabel(m.role))}`}">${phrase`Remove`}</button></li>`;
+const addMember = (u, marking) => {
+  const people = u.data?.principals || [];
+  if (!people.length) return `<p class="ingestion-help">${phrase`No people or groups are available to add.`}</p>`;
+  return `<form class="marking-form" data-submit="markingMemberAdd" data-id="${esc(marking.id)}"><label class="form-field">${phrase`Person, group or service`}<select name="principal" required><option value="" disabled selected>${phrase`Choose…`}</option>${PRINCIPAL_KINDS.map(([kind, label]) => { const group = people.filter(p => p.kind === kind); return group.length ? `<optgroup label="${esc(label)}">${group.map(p => `<option value="${esc(kind + ':' + p.id)}">${esc(p.displayName)}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label><label class="form-field">${phrase`Role`}<select name="role">${ROLES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label><button type="submit" class="btn">${phrase`Add`}</button></form>${u.data?.principalsTruncated ? `<p class="ingestion-help">${phrase`Only the first 100 are listed.`}</p>` : ''}`;
+};
+function markingBlock(u, marking) {
+  const members = marking.members || [];
+  return `<div class="identity-table-wrap marking-block"><table class="identity-table"><tbody><tr><td><strong>${esc(marking.name)}</strong>${marking.description ? `<br><span class="ingestion-help">${esc(marking.description)}</span>` : ''}<br><span class="ingestion-help">${phrase`Applied to ${marking.resources} dataset`}${marking.resources === 1 ? '' : 's'}</span></td><td>${members.length ? `<ul class="marking-members">${members.map(m => memberRow(u, marking, m)).join('')}</ul>` : `<span class="ingestion-help">${phrase`Nobody holds this marking yet. Add a member so someone can open the data.`}</span>`}${marking.canManage ? addMember(u, marking) : ''}</td><td>${marking.resources === 0 ? `<button type="button" class="btn" data-a="markingDelete" data-id="${esc(marking.id)}" data-name="${esc(marking.name)}">${phrase`Delete`}</button>` : ''}</td></tr></tbody></table></div>`;
+}
+export function markingsSettings(u) {
+  const data = u.data || {items: [], canCreate: false};
+  const err = u.error ? `<p class="settings-error" role="alert">${esc(u.error)}</p>` : '';
+  const create = data.canCreate ? `<form class="marking-form" data-submit="markingCategoryAdd"><label class="form-field">${phrase`New category`}<input name="name" required maxlength="128" autocomplete="off" placeholder="${phrase`For example: Access level`}"></label><button type="submit" class="btn primary">${phrase`Create category`}</button></form>` : '';
+  const cats = data.items.map(cat => `<section class="marking-category"><h3 class="identity-group-title">${esc(cat.name)}${data.canCreate?resourceMenuButton({action:'markingCategoryMenu',id:cat.id,name:cat.name}):''}</h3>${cat.markings.map(marking => markingBlock(u, marking)).join('') || `<p class="ingestion-help">${phrase`No markings in this category yet.`}</p>`}${data.canCreate ? `<form class="marking-form" data-submit="markingAdd" data-category="${esc(cat.id)}"><label class="form-field">${phrase`New marking`}<input name="name" required maxlength="128" autocomplete="off" placeholder="${phrase`For example: Restricted`}"></label><label class="form-field">${phrase`Description`}<input name="description" maxlength="1000" autocomplete="off" placeholder="${phrase`Optional`}"></label><button type="submit" class="btn">${phrase`Create marking`}</button></form>` : ''}</section>`).join('');
+  return `<section><p class="ingestion-help">${phrase`Markings are mandatory controls. Only people who hold a marking can open data that carries it, even if they have permission on the data. A marking follows the data: tables built from marked data, and the objects created from them, carry it too. Removing it takes a person with the Remover role, and every removal is recorded.`}</p>${err}${create}${cats || `<p class="ingestion-help">${phrase`No markings yet. Create a category, then a marking inside it.`}</p>`}</section>`;
+}

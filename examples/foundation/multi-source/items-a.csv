@@ -1,0 +1,4 @@
+item_id,title,category,unit_id,condition,insured_value,is_example,sample_label
+EX-I001,Example brass water meter,Instrument,EX-U01,Stable,12500.00,true,Fictional foundation sample
+EX-I002,Example turbine model,Model,EX-U02,Stable,8000.00,true,Fictional foundation sample
+EX-I003,Example electrical control panel,Equipment,EX-U03,Needs inspection,23000.00,true,Fictional foundation sample

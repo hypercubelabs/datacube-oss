@@ -1,0 +1,136 @@
+{
+  "specVersion": 1,
+  "id": "databricks-confluence",
+  "version": "1.0.0",
+  "connector": "managed:databricks-confluence",
+  "title": "Confluence",
+  "vendor": "Atlassian",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "oauth-rest",
+  "preset": null,
+  "auth": {
+    "kind": "oauth_u2m",
+    "fields": [
+      {
+        "name": "base_url",
+        "label": "Site API base (https://api.atlassian.com/ex/confluence/<cloud id>)",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "token",
+        "label": "Access token (granted by the OAuth consent)",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null,
+    "oauth": {
+      "authorizeUrl": "https://auth.atlassian.com/authorize",
+      "tokenUrl": "https://auth.atlassian.com/oauth/token",
+      "revokeUrl": "https://auth.atlassian.com/oauth/revoke",
+      "scopes": [
+        "offline_access",
+        "read:confluence-content.all",
+        "read:confluence-space.summary"
+      ],
+      "scopeSeparator": "space",
+      "authorizeParams": [
+        {
+          "name": "audience",
+          "value": "api.atlassian.com"
+        },
+        {
+          "name": "prompt",
+          "value": "consent"
+        }
+      ],
+      "tokenBody": "json",
+      "revoke": "json"
+    }
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "auth.atlassian.com",
+      "api.atlassian.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "pages",
+      "path": "/wiki/api/v2/pages",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "results",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "space_id",
+          "type": "string",
+          "nullable": true,
+          "path": "spaceId"
+        },
+        {
+          "name": "created",
+          "type": "timestamp",
+          "nullable": true,
+          "path": "createdAt"
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily",
+    "weekly"
+  ],
+  "docs": "https://docs.databricks.com/ingestion/lakeflow-connect/confluence",
+  "baseUrl": null,
+  "headers": [
+    {
+      "name": "Accept",
+      "value": "application/json"
+    }
+  ]
+}

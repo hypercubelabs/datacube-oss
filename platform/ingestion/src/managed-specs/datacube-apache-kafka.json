@@ -1,0 +1,60 @@
+{
+  "specVersion": 1,
+  "id": "databricks-apache-kafka",
+  "version": "1.0.0",
+  "connector": "managed:databricks-apache-kafka",
+  "title": "Apache Kafka",
+  "vendor": "Apache",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": "kafka",
+  "auth": {
+    "kind": "basic",
+    "fields": [
+      {
+        "name": "topic",
+        "label": "Topic",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "username",
+        "label": "Username",
+        "secret": false,
+        "required": false,
+        "pattern": null
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "secret": true,
+        "required": false,
+        "pattern": null
+      },
+      {
+        "name": "sasl_mechanism",
+        "label": "SASL mechanism",
+        "secret": false,
+        "required": false,
+        "pattern": null
+      }
+    ]
+  },
+  "egress": {
+    "kind": "destination",
+    "domains": []
+  },
+  "outputDomains": [
+    "streaming",
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "continuous",
+    "15m",
+    "hourly"
+  ],
+  "docs": null
+}

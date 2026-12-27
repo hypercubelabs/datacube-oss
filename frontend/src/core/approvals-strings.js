@@ -1,0 +1,27 @@
+// DAT-136: texts (in English) of the Approvals inbox. Friendly sentences only; no technical codes.
+import {phrase} from './i18n.js';
+export const APR = Object.freeze({
+  title: phrase('Approvals'), sub: phrase('Everything that waits for your decision: Action proposals, including those an automation made, and memory suggestions from Tess.'),
+  refresh: phrase('Refresh'), retry: phrase('Try again'), loading: phrase('Loading approvals'), loadFail: phrase('Unable to load the approvals'), more: phrase('Show more'),
+  states: [['pending', phrase('To decide')], ['approved', phrase('Approved')], ['rejected', phrase('Rejected##approval')]],
+  origins: [['', phrase('All')], ['action', phrase('Action proposals')], ['memory', phrase('Tess memories')]],
+  originName: {action: phrase('Action proposal'), memory: phrase('Tess memory')},
+  emptyT: {pending: phrase('Nothing waits for you'), approved: phrase('No approved items yet'), rejected: phrase('No rejected items yet')},
+  emptyText: {pending: phrase('When someone, Tess or an automation proposes something you can decide, it appears here.'), approved: phrase('Decisions you can see will be listed here.'), rejected: phrase('Decisions you can see will be listed here.')},
+  partial: phrase('Only the most recent items are shown. Decide some of them to see the rest.'),
+  by: {person: phrase('Person'), tess: phrase('Tess'), automation: phrase('Automation')},
+  requestedBy: phrase('Requested by'), requestedAt: phrase('Requested'), expires: phrase('Expires'), affects: phrase('Affects'), changes: phrase('What changes'),
+  viaAutomation: name => phrase`Automation "${name}"`, newValue: phrase('new value'), memoryText: phrase('Memory text'),
+  approve: phrase('Approve'), reject: phrase('Reject'), cancel: phrase('Cancel'), details: phrase('Details'), hide: phrase('Hide details'), openProposal: phrase('Open proposal'),
+  reasonLabel: phrase('Reason (optional)'), reasonPh: phrase('Why are you approving or rejecting this?'), reasonHint: phrase('The reason stays with the decision.'),
+  approveAndApply: phrase('Approve and apply'),
+  applyHint: phrase('Confirming sends the entire proposal for immediate application.'),
+  reviewHint: phrase('Open the proposal to review all changes before confirming.'),
+  confirmApprove: phrase('Confirm approval'), confirmReject: phrase('Confirm rejection'),
+  decidedBy: (who, when) => phrase`Decided by ${who} · ${when}`, reasonShown: text => phrase`Reason: ${text}`,
+  done: {approve: phrase('Approved.'), reject: phrase('Rejected.')},
+  application: {applied: phrase('Applied: the change was written.'), applyDone: phrase('Approved and applied.'), failed: reason => phrase`Approved, but the change was not applied (${reason}). Open the proposal to try again.`, not_applied: phrase('Approved, not applied yet. Open the proposal to apply it.')},
+  fail: phrase('The decision was not saved. Refresh the list and try again.'),
+  changed: phrase('This item changed while you were looking at it. The list was refreshed.'),
+  noRights: phrase('You can no longer decide this item.'),
+});

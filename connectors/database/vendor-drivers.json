@@ -1,0 +1,27 @@
+{
+  "teradata": {
+    "package": "teradatasql",
+    "mountPoint": "/opt/datacube-database-vendor",
+    "license": {
+      "name": "Teradata License Agreement (proprietary)",
+      "file": "teradatasql/LICENSE",
+      "redistribution": "forbidden-without-written-consent",
+      "clause": "2(c): You will not sell, copy, rent, loan, modify, transfer, disclose, embed, sublicense, create derivative works of or distribute the Software, in whole or in part, without Teradata's prior written consent."
+    },
+    "wheels": [
+      {
+        "version": "20.0.0.75",
+        "file": "teradatasql-20.0.0.75-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/e1/4f/978d249052edaf23d43c5bc0ae2d03a8c2560f4487f7cee10b1ed31e5399/teradatasql-20.0.0.75-py3-none-any.whl",
+        "sha256": "3ebc30d317564a09702569869ecbf00872d12802a5c746c05e7937260f14ce01",
+        "files": [
+          { "from": "teradatasql/__init__.py", "to": "teradatasql/__init__.py", "sha256": "8af8446ccca72023885f4307fe8ecc656c8fe04e356af80a04ea46ae8834bc3c" },
+          { "from": "teradatasql/vernumber.py", "to": "teradatasql/vernumber.py", "sha256": "73f26a89a9d2aad5fe46e465dad5f3a1fb0fa0c7210dad826ca19834b74659ba" },
+          { "from": "teradatasql/py.typed", "to": "teradatasql/py.typed", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" },
+          { "from": "teradatasql/teradatasql.so", "to": "teradatasql/teradatasql.so", "sha256": "b5607e78a61401f1c0207658d41141916afd37d63a2ad919eef9c88586383d46" },
+          { "from": "teradatasql-20.0.0.75.data/data/teradatasql/LICENSE", "to": "teradatasql/LICENSE", "sha256": "acb13f80e7ecffa6c806343c0bd766d9a82bee959b5cd43154116141fa118159" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "specVersion": 1,
+  "id": "community-sap-successfactors",
+  "version": "1.0.0",
+  "connector": "managed:community-sap-successfactors",
+  "title": "SAP SuccessFactors",
+  "vendor": "SAP",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "basic",
+    "fields": [
+      {
+        "name": "username",
+        "label": "Username@company",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.successfactors.com",
+      "*.successfactors.eu",
+      "*.sapsf.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://api.sap.com/products/SAPSuccessFactors/apis/ODATA",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "OData v2 paging uses the __next link inside d.results, which the REST runtime cannot read."
+}

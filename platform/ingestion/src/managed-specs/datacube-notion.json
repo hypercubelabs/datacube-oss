@@ -1,0 +1,46 @@
+{
+  "specVersion": 1,
+  "id": "databricks-notion",
+  "version": "1.0.0",
+  "connector": "managed:databricks-notion",
+  "title": "Notion",
+  "vendor": "Notion",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Integration token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.notion.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developers.notion.com/reference/intro",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Pages and databases are read with POST search and query bodies that carry the page cursor, which the REST runtime does not send."
+}

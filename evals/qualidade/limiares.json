@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "fixadoEm": "2026-10-31",
+  "observacao": "Limiares fixados ANTES da primeira rodada com modelo real (DAT-172 T0). O relatório compara cada rodada contra eles; mudar um limiar exige novo commit desta pasta, nunca ajuste depois de ver o resultado. Custo só é comparado quando o provedor informa (custo desconhecido é 'não medido', nunca zero). Teto RÍGIDO da rodada real: teto_gasto_usd (USD 20), aplicado pelo executor antes de cada caso (ver teto.mjs); atingido ou erro de cobrança/cota, a rodada para e o relatório sai parcial com os casos restantes marcados nao_executado_teto. A superfície 'capacidades' (mínimo 0,7) e o campo decider (DATACUBE_EVAL_DECIDER, desligado por padrão) foram fixados em 01/11/2026 antes da rodada do T4 (DAT-176).",
+  "teto_gasto_usd": 20,
+  "acertoMinimoPorSuperficie": {
+    "painel-global": 0.7,
+    "sql-gerar": 0.7,
+    "sql-corrigir": 0.75,
+    "sql-explicar": 0.75,
+    "notebook": 0.7,
+    "catalog-perguntar": 0.8,
+    "catalog-descrever": 0.75,
+    "dashboard-widget": 0.6,
+    "genie-cli": 0.7,
+    "tag-automations": 0.6,
+    "memoria": 1,
+    "capacidades": 0.7,
+    "idioma": 0.8
+  },
+  "acertoMinimoNegativos": 0.8,
+  "taxaMaximaFalhasJson": 0.05,
+  "custo": {
+    "maximoPorCasoUsd": 0.05,
+    "maximoPorRodadaUsd": 3,
+    "tetoConfigurado": true
+  }
+}

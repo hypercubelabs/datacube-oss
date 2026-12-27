@@ -1,0 +1,55 @@
+{
+  "specVersion": 1,
+  "id": "databricks-salesforce-marketing-cloud",
+  "version": "1.0.0",
+  "connector": "managed:databricks-salesforce-marketing-cloud",
+  "title": "Salesforce Marketing Cloud",
+  "vendor": "Salesforce",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "client_credentials",
+    "fields": [
+      {
+        "name": "client_id",
+        "label": "Client ID",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": "/v2/token"
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.auth.marketingcloudapis.com",
+      "*.rest.marketingcloudapis.com",
+      "*.soap.marketingcloudapis.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developer.salesforce.com/docs/marketing/marketing-cloud/overview",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "The token request is JSON and data extensions are read over SOAP, which the REST runtime does not do."
+}

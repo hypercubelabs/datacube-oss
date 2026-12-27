@@ -1,0 +1,46 @@
+{
+  "specVersion": 1,
+  "id": "databricks-anysphere-organization",
+  "version": "1.0.0",
+  "connector": "managed:databricks-anysphere-organization",
+  "title": "Anysphere Organization",
+  "vendor": "Anysphere",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "api_key",
+    "fields": [
+      {
+        "name": "api_key",
+        "label": "Admin API key",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": "header",
+    "apiKeyName": "Authorization",
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.cursor.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://docs.cursor.com/account/teams/admin-api",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "The API key is the Basic-auth username, which the REST runtime would keep as a plain, non-secret field."
+}

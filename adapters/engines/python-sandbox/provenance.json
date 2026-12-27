@@ -1,0 +1,1 @@
+{"schema":1,"kind":"installation-runtime-reference","image":"docker.io/library/python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49","platform":"linux/amd64","evidence":"docs/stack/matriz-componentes.md; ADR-03","scope":"Referência versionada ao runtime aprovado. Assinatura local do digest pelo instalador; não é atestado de build do fornecedor."}

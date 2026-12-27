@@ -1,0 +1,25 @@
+/* Tree navigation and catalogue tabs. */
+.catalog-tree-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  padding-inline-end: var(--s-2);
+}
+.catalog-tree-row:is(:hover, :focus-within) { background: var(--hover-bg); }
+.tree-item-label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.tree-item-chevron, .tree-item-action {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: var(--text-2);
+}
+.catalog-tabs [data-state="active"] {
+  color: var(--text);
+  box-shadow: inset 0 -2px var(--active-bar);
+}
+.catalog-toolbar-group { display: flex; gap: var(--s-2); align-items: center; }
+.catalog-pills button:is([aria-checked="true"], [data-state="checked"]) {
+  border-color: var(--focus);
+  background: var(--surface-3);
+}
+.catalog-pills button:disabled { color: var(--text-3); cursor: not-allowed; }

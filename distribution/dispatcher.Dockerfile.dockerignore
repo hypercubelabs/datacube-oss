@@ -1,0 +1,15 @@
+# Specific closed list of this build: the dispatcher only copies platform/, adapters/ and workers/. Without this list Docker would send the entire
+# root of the repository (frontend, docs, exports...) to each `up`, just to find out that nothing has changed.
+**
+!platform/
+!platform/**
+!adapters/
+!adapters/**
+!workers/
+!workers/**
+**/node_modules
+**/.env*
+**/__pycache__
+adapters/engines/duckdb/libs
+adapters/engines/duckdb-preview/libs
+adapters/engines/media-extraction/libs

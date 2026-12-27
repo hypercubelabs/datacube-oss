@@ -1,0 +1,13 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {"component": {"type": "application", "name": "datacube-media-extraction", "version": "1"}, "properties": [{"name": "datacube:coverage", "value": "Referências fixas a imagem, rodas, modelo e arquivos nativos. O lock nativo relaciona pacotes e hashes; não inventaria licenças transitivas da imagem."}]},
+  "components": [
+    {"type": "library", "name": "whisper.cpp", "version": "d09f61a708f3487afa956ff578e60eae5e7a233c", "licenses": [{"license": {"id": "MIT"}}]},
+    {"type": "library", "name": "pypdfium2", "version": "4.30.0", "licenses": [{"expression": "(Apache-2.0 OR BSD-3-Clause) AND LicenseRef-PdfiumThirdParty"}]},
+    {"type": "library", "name": "Pillow", "version": "11.3.0", "licenses": [{"license": {"id": "MIT-CMU"}}]},
+    {"type": "application", "name": "Tesseract", "version": "4.1.1-2.1build1", "licenses": [{"license": {"id": "Apache-2.0"}}]},
+    {"type": "machine-learning-model", "name": "whisper-tiny-q5_1", "version": "fb5ed9369c26eaf08392504d8446da431e0fffb9"}
+  ]
+}

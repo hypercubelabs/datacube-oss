@@ -1,0 +1,47 @@
+# OpenTelemetry Collector (contributory distribution, required for the redaction processor and the file exporter).
+# Receives OTLP/HTTP from API on the internal network and saves trace files in local volume, with rotation. No output
+# to the internet: no external exporter. Writing takes place in API before uploading; here is a second barrier.
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib@sha256:39923a8e431bd1f57be82411999d389fcfe40857492e4365456d97a4c1f74be6
+    restart: unless-stopped
+    command: ["--config=/etc/otelcol/config.yaml"]
+    environment:
+      # Go respects the container limit: the collector returns memory before the kernel kills it.
+      GOMEMLIMIT: 96MiB
+    configs:
+      - source: otel_collector_config
+        target: /etc/otelcol/config.yaml
+    volumes:
+      - telemetry:/var/lib/datacube/telemetry
+    networks:
+      - internal
+    # The image has no shell or user with owner over the named volume; without any ability, rootfs read only.
+    user: "0:0"
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # No container healthcheck: the image only has the collector binary. Health exits by extension health_check (:13133),
+    # consulted by API (GET /v1/installation) and CLI (datacub status).
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+configs:
+  otel_collector_config:
+    file: ../config/otel-collector.yaml
+
+volumes:
+  telemetry: {}
+
+networks:
+  internal:
+    internal: true

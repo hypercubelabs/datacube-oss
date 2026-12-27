@@ -1,0 +1,4 @@
+// The round edge button that collapses or reopens a side column (same look and icon as the Workspace one).
+import {phrase} from '../core/i18n.js';
+import {esc} from '../core/utils.js';
+export const panelHandle=({key,collapsed=false,cls='',label='side panel'})=>`<button class="panel-handle ${esc(cls)}${collapsed?' collapsed':''}" data-a="panelCollapse" data-key="${esc(key)}" aria-label="${collapsed?phrase('Show'):phrase('Hide')} ${esc(label)}" aria-expanded="${!collapsed}"><span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="dc-ic" data-dc="chev-left" viewBox="0 0 16 16" fill="none" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M10 4L6 8l4 4" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/></svg></span></button>`;

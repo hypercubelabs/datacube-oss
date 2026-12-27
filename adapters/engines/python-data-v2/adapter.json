@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "engine": {
+    "id": "python-data-v2",
+    "methods": ["capabilities", "validate", "submit", "status", "cancel", "collect"],
+    "dialect": "python",
+    "types": ["string", "decimal", "integer", "boolean", "timestamp", "date", "binary", "geometry", "null"],
+    "tableOperations": ["read", "append", "replace_snapshot", "snapshot_cas"],
+    "streaming": false,
+    "gpu": false,
+    "udf": true,
+    "isolation": "sandbox",
+    "runtimeDigest": "sha256:ff71277d29c82702c4bf4277c5c745f60828bba008275c2a4293b1761596c720"
+  },
+  "runtime": {
+    "environment": "python-3.12-data@2",
+    "image": "python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+    "platform": "linux/amd64",
+    "workerDir": "workers/python",
+    "mountPoint": "/opt/datacube-worker",
+    "command": ["python", "-I", "-B", "/opt/datacube-worker/worker.py"],
+    "user": "10001:10001",
+    "libs": {
+      "package": "python-3.12-data",
+      "version": "2",
+      "dir": "adapters/runtimes/python-3.12-data-v2/libs",
+      "mountPoint": "/opt/datacube-libs",
+      "lock": "adapters/runtimes/python-3.12-data-v2/requirements.lock",
+      "treeDigest": "sha256:3d4af39927c727219ba740f78677501f37ecc45c224cb68c4c8672798da5bbf4"
+    }
+  },
+  "sandbox": {
+    "pidsLimit": 32,
+    "tmpfsBytes": 16777216,
+    "maxMemoryBytes": 2147483648,
+    "nanoCpus": 1000000000,
+    "stdinMaxBytes": 1048576,
+    "stderrTailBytes": 2048,
+    "minMemoryBytes": 134217728
+  }
+}

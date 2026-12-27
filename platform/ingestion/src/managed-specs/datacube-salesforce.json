@@ -1,0 +1,131 @@
+{
+  "specVersion": 1,
+  "id": "databricks-salesforce",
+  "version": "1.0.0",
+  "connector": "managed:databricks-salesforce",
+  "title": "Salesforce",
+  "vendor": "Salesforce",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "oauth-rest",
+  "preset": null,
+  "auth": {
+    "kind": "oauth_u2m",
+    "fields": [
+      {
+        "name": "base_url",
+        "label": "Instance URL (https://<org>.my.salesforce.com)",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "token",
+        "label": "Access token (granted by the OAuth consent)",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null,
+    "oauth": {
+      "authorizeUrl": "https://login.salesforce.com/services/oauth2/authorize",
+      "tokenUrl": "https://login.salesforce.com/services/oauth2/token",
+      "revokeUrl": "https://login.salesforce.com/services/oauth2/revoke",
+      "scopes": [
+        "api",
+        "refresh_token"
+      ],
+      "scopeSeparator": "space",
+      "authorizeParams": [],
+      "tokenBody": "form",
+      "revoke": "form"
+    }
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "login.salesforce.com",
+      "*.my.salesforce.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "accounts",
+      "path": "/services/data/v60.0/query",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "records",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "q",
+          "value": "SELECT Id,Name,Industry,CreatedDate,LastModifiedDate FROM Account"
+        }
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": "Id"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": "Name"
+        },
+        {
+          "name": "industry",
+          "type": "string",
+          "nullable": true,
+          "path": "Industry"
+        },
+        {
+          "name": "created",
+          "type": "timestamp",
+          "nullable": true,
+          "path": "CreatedDate"
+        },
+        {
+          "name": "last_modified",
+          "type": "timestamp",
+          "nullable": true,
+          "path": "LastModifiedDate"
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily",
+    "weekly"
+  ],
+  "docs": "https://docs.databricks.com/ingestion/lakeflow-connect/salesforce",
+  "baseUrl": null,
+  "headers": [
+    {
+      "name": "Accept",
+      "value": "application/json"
+    }
+  ]
+}

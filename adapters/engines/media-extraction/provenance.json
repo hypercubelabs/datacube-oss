@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "installation-runtime-reference",
+  "image": "ghcr.io/ggml-org/whisper.cpp@sha256:9aed528c9436a6bc1cf18d9656e06f1c710bc8b3b8ef00c365dc793166d6d5e7",
+  "sourceRevision": "d09f61a708f3487afa956ff578e60eae5e7a233c",
+  "portableWhisperSha256": "8362d9b1883d954445fac43d767571c64c2436441ce306e63ee73273cf731a89",
+  "modelRevision": "fb5ed9369c26eaf08392504d8446da431e0fffb9",
+  "modelSha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
+  "libsTreeDigest": "sha256:9be67ef3715ff110c865137518a15e758e439033d51304f989fe7e8aa3214658",
+  "platform": "linux/amd64",
+  "evidence": ["adapters/engines/media-extraction/wheels.lock.json", "adapters/engines/media-extraction/native-lock.json", "adapters/engines/media-extraction/compile-portable.sh"],
+  "scope": "Build local verificável; não é atestado upstream. O treeDigest inclui rodas, binário, modelo e arquivos nativos."
+}

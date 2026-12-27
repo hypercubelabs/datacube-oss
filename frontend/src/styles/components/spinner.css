@@ -1,0 +1,13 @@
+/* The one loading indicator: a still, faint hexagon (the Datacube mark) with a short stroke running along its outline, as light as the reference arc.
+   14px inside lists, trees and buttons; 24px for a page or the app entry. Static centre hexagon under reduced motion. */
+.loading-spinner{display:inline-flex;flex:none;align-items:center;justify-content:center;box-sizing:border-box;color:var(--text-2,currentColor)}
+.loading-spinner svg{display:block;width:100%;height:100%;overflow:visible}
+.loading-spinner .loading-track{opacity:.22}
+.loading-spinner .loading-hex{stroke-dasharray:5 19;stroke-linecap:round;animation:loading-run 1s linear infinite}
+.loading-spinner .loading-still{display:none}
+.loading-spinner-inline{width:14px;height:14px}
+.loading-spinner-large{width:24px;height:24px}
+.loading-state .loading-spinner,.async-loading-surface .loading-spinner{margin:auto}
+button>.loading-spinner{margin-right:8px;vertical-align:-2px}
+@keyframes loading-run{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.loading-spinner .loading-hex{animation:none;stroke-dasharray:none}.loading-spinner .loading-track{display:none}.loading-spinner .loading-still{display:block}}

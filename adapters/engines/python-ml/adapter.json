@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "engine": {
+    "id": "python-ml",
+    "methods": [
+      "capabilities",
+      "validate",
+      "submit",
+      "status",
+      "cancel",
+      "collect"
+    ],
+    "dialect": "python",
+    "types": [
+      "string",
+      "decimal",
+      "integer",
+      "boolean",
+      "timestamp",
+      "date",
+      "binary",
+      "geometry",
+      "null"
+    ],
+    "tableOperations": [
+      "read",
+      "append",
+      "replace_snapshot",
+      "snapshot_cas"
+    ],
+    "streaming": false,
+    "gpu": false,
+    "udf": true,
+    "isolation": "sandbox",
+    "runtimeDigest": "sha256:d17dea53cb87e966557fe11f511798ad958e047ce3a597f6682461dbc694704a"
+  },
+  "runtime": {
+    "environment": "python-3.12-ml@1",
+    "image": "python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+    "platform": "linux/amd64",
+    "workerDir": "workers/python",
+    "mountPoint": "/opt/datacube-worker",
+    "command": [
+      "python",
+      "-I",
+      "-B",
+      "/opt/datacube-worker/worker.py"
+    ],
+    "user": "10001:10001",
+    "libs": {
+      "package": "python-3.12-ml",
+      "version": "1",
+      "dir": "adapters/runtimes/python-3.12-ml/libs",
+      "mountPoint": "/opt/datacube-libs",
+      "lock": "adapters/runtimes/python-3.12-ml/requirements.lock",
+      "treeDigest": "sha256:fc77cbf0196658ca4976e71d04fca29905aca35eb9dc494c0159cbc7214e4d07"
+    }
+  },
+  "sandbox": {
+    "pidsLimit": 32,
+    "tmpfsBytes": 16777216,
+    "maxMemoryBytes": 2147483648,
+    "nanoCpus": 1000000000,
+    "stdinMaxBytes": 1048576,
+    "stderrTailBytes": 2048,
+    "minMemoryBytes": 268435456
+  }
+}

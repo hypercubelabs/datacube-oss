@@ -1,0 +1,3 @@
+# Linux amd64, CPython 3.12.11 (python@sha256:c00fc7b4... da matriz F0, ADR-03). DuckDB 1.5.6 (MIT), publicada em 28/09/2026 (24 dias antes da fixação, ver ADR-22).
+# O hash é o da roda manylinux_2_28_x86_64 (21 568 087 bytes) conferido no PyPI. Instalação (sem dependências): `python install_libs.py requirements.lock <destino>`.
+duckdb==1.5.6 --hash=sha256:bc9619ed7d4ffa117b5155d84b44794366bb6635178d78ed5e13a6024845c757

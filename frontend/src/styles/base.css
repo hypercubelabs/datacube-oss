@@ -1,0 +1,13 @@
+*{box-sizing:border-box}html,body,#app{width:100%;height:100%;margin:0}body{font:var(--fs)/var(--line) var(--font);color:var(--text);background:var(--bg);overflow:hidden}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}a{color:inherit;text-decoration:none}button{background:none;border:0}input,textarea{min-width:0}h2,h3,p{margin:0}ul{list-style:none;padding:0;margin:0}svg{display:block}a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}button:not(:where([role="tab"],[aria-selected="true"],[aria-pressed="true"],[aria-checked="true"],[aria-current="page"],[data-state="checked"],.active,.on,.selected,.is-active)):hover:not(:disabled),a.btn:not(:where([role="tab"],[aria-selected="true"],[aria-pressed="true"],[aria-checked="true"],[aria-current="page"],[data-state="checked"],.active,.on,.selected,.is-active)):hover{background-color:var(--surface-3)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.spacer{flex:1;min-width:0}.icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:none;color:var(--text-2)}.icon svg{width:100%;height:100%}.text-link{color:var(--accent);padding:0;display:inline-flex;align-items:center;gap:4px}.text-link:hover{text-decoration:underline;background:none}.text-link .icon{color:inherit;width:12px;height:12px}
+
+/* Selection lists in both themes: background and color come from tokens, including open items (option/optgroup). */
+select{background-color:var(--surface);color:var(--text);color-scheme:inherit}
+select:disabled{opacity:.6}
+option,optgroup{background-color:var(--surface);color:var(--text)}
+option:disabled{color:var(--text-3)}
+option:checked{background-color:var(--accent-soft);color:var(--text)}
+
+/* The native file selector follows the buttons and two product themes. */
+input[type=file]::file-selector-button{box-sizing:border-box;min-height:32px;margin-right:8px;padding:4px 12px;border:1px solid var(--border);border-radius:var(--r-xs);background:var(--surface);color:var(--text);font:inherit;line-height:20px;cursor:pointer}
+input[type=file]:not(:disabled)::file-selector-button:hover{background:var(--surface-3)}
+input[type=file]:disabled::file-selector-button{background:var(--surface-2);color:var(--text-2);cursor:default}

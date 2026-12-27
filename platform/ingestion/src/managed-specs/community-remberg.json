@@ -1,0 +1,46 @@
+{
+  "specVersion": 1,
+  "id": "community-remberg",
+  "version": "1.0.0",
+  "connector": "managed:community-remberg",
+  "title": "remberg",
+  "vendor": "remberg",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "api_key",
+    "fields": [
+      {
+        "name": "api_key",
+        "label": "API key",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": "header",
+    "apiKeyName": "Authorization",
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.remberg.de"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developer.remberg.de/",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "The public API response format was not confirmed against a test account, so no object is mapped yet."
+}

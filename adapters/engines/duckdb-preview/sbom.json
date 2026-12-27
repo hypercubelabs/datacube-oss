@@ -1,0 +1,1 @@
+{"bomFormat":"CycloneDX","specVersion":"1.6","version":1,"metadata":{"component":{"type":"application","name":"duckdb-preview-runtime","version":"2.0.0"},"properties":[{"name":"datacube:coverage","value":"Referência à imagem Python e à roda DuckDB fixadas."}]},"components":[{"type":"application","name":"DuckDB","version":"2.0.0","licenses":[{"license":{"id":"MIT"}}]}]}

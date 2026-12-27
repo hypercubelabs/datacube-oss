@@ -1,0 +1,207 @@
+{
+  "specVersion": 1,
+  "id": "databricks-amplitude",
+  "version": "1.0.0",
+  "connector": "managed:databricks-amplitude",
+  "title": "Amplitude",
+  "vendor": "Amplitude",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "basic",
+    "fields": [
+      {
+        "name": "username",
+        "label": "API key",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "password",
+        "label": "Secret key",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "amplitude.com",
+      "analytics.eu.amplitude.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "event_categories",
+      "path": "/api/2/taxonomy/category",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "data",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "path": "/api/2/taxonomy/event",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "event_type"
+      ],
+      "itemsPath": "data",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "event_type",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "nullable": true,
+          "path": "category.name"
+        }
+      ]
+    },
+    {
+      "name": "event_properties",
+      "path": "/api/2/taxonomy/event-property",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "event_type",
+        "event_property"
+      ],
+      "itemsPath": "data",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "event_property",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "user_properties",
+      "path": "/api/2/taxonomy/user-property",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "user_property"
+      ],
+      "itemsPath": "data",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "user_property",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://amplitude.com/docs/apis/analytics/taxonomy",
+  "baseUrl": "https://amplitude.com",
+  "headers": []
+}

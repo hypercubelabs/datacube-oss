@@ -1,0 +1,39 @@
+{
+  "name": "@datacube/cli",
+  "version": "0.5.6",
+  "description": "CLI do Datacube (binário datacube), com nomes e comportamento da CLI do Databricks. Sem argumentos, num terminal, abre o modo interativo.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "bin": {
+    "datacube": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "node --import ./bin/register-dev.mjs --test \"test/*.test.ts\"",
+    "test:e2e": "node --import ./bin/register-dev.mjs --test --test-concurrency=1 \"test/e2e/*.test.ts\""
+  },
+  "dependencies": {
+    "@datacube/sdk": "file:../sdk",
+    "@modelcontextprotocol/server": "2.4.0",
+    "ink": "7.1.1",
+    "react": "19.2.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "24.10.0",
+    "@types/react": "19.2.18",
+    "esbuild": "0.25.12",
+    "ink-testing-library": "4.0.0",
+    "typescript": "5.9.3"
+  }
+}

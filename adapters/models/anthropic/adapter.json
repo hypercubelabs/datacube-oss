@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "adapter": {
+    "id": "anthropic",
+    "providerKind": "hosted",
+    "protocol": "anthropic-messages",
+    "code": "platform/ai/router/src/anthropic.ts",
+    "supports": {
+      "tools": true,
+      "streaming": true,
+      "structuredOutput": false
+    },
+    "streaming": true,
+    "tools": true,
+    "vision": false
+  },
+  "egress": {
+    "schemes": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "hostKinds": [
+      "name"
+    ],
+    "addresses": "public",
+    "redirects": false,
+    "proxy": false,
+    "explicitProxy": "DATACUBE_MODEL_EGRESS_PROXY (CONNECT + TLS, sem fallback direto; proxy do ambiente ignorado)",
+    "operatorAllowList": "DATACUBE_MODEL_CLOUD_HOSTS",
+    "defaultHosts": [],
+    "listEmpty": "nenhum destino na nuvem (falha fechada)",
+    "note": "mesma política e mesma lista (DATACUBE_MODEL_CLOUD_HOSTS) do adaptador de nuvem; o protocolo é escolhido pelo destino registrado (api.anthropic.com)"
+  },
+  "request": {
+    "path": "/messages",
+    "fields": [
+      "model",
+      "max_tokens",
+      "stream",
+      "system",
+      "messages",
+      "temperature"
+    ],
+    "toolFields": [
+      "tools",
+      "tool_choice"
+    ],
+    "credentialHeader": "x-api-key (nunca Authorization, URL ou corpo)",
+    "versionHeader": "anthropic-version: 2023-06-01",
+    "seed": "a Messages API não tem seed; o campo não é enviado"
+  },
+  "limits": {
+    "maxResponseBytes": 1048576,
+    "maxAnswerChars": 200000,
+    "connectTimeoutMillis": 10000,
+    "attemptTimeoutMillis": 60000,
+    "maxAttempts": 3
+  },
+  "measured": {
+    "latency": "relógio do roteador",
+    "tokens": "usage.input_tokens (message_start) e usage.output_tokens (message_delta/resposta); ausente = não medido",
+    "cost": "preço do Model vezes os tokens informados; sem tokens = não medido"
+  },
+  "tested": "Só com servidores canário que imitam o formato. Não há chave da Anthropic nesta instalação: nenhuma chamada real foi feita."
+}

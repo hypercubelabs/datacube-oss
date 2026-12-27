@@ -1,0 +1,58 @@
+{
+  "name": "@datacube/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "node --test \"test/unit/*.test.ts\"",
+    "test:db": "node --test --test-concurrency=1 \"test/pg/*.test.ts\""
+  },
+  "dependencies": {
+    "@datacube/actions": "0.0.0",
+    "@datacube/ai-agents": "0.0.0",
+    "@datacube/ai-memory": "0.0.0",
+    "@datacube/ai-router": "0.0.0",
+    "@datacube/ai-studio": "0.0.0",
+    "@datacube/ai-tess": "0.0.0",
+    "@datacube/alerts": "0.0.0",
+    "@datacube/apps": "0.0.0",
+    "@datacube/audit": "0.0.0",
+    "@datacube/automate": "0.0.0",
+    "@datacube/backup": "0.0.0",
+    "@datacube/catalog": "0.0.0",
+    "@datacube/contracts-ts": "0.0.0",
+    "@datacube/dashboards": "0.0.0",
+    "@datacube/db": "0.0.0",
+    "@datacube/functions": "0.0.0",
+    "@datacube/identity": "0.0.0",
+    "@datacube/ingestion": "0.0.0",
+    "@datacube/installation": "0.0.0",
+    "@datacube/jobs": "0.0.0",
+    "@datacube/ml": "0.0.0",
+    "@datacube/notebooks": "0.0.0",
+    "@datacube/notifications": "0.0.0",
+    "@datacube/ontology": "0.0.0",
+    "@datacube/pipelines": "0.0.0",
+    "@datacube/policy": "0.0.0",
+    "@datacube/queries": "0.0.0",
+    "@datacube/queryhistory": "0.0.0",
+    "@datacube/runs": "0.0.0",
+    "@datacube/search": "0.0.0",
+    "@datacube/secrets": "0.0.0",
+    "@datacube/settings": "0.0.0",
+    "@datacube/storage": "0.0.0",
+    "@datacube/telemetry": "0.0.0",
+    "@datacube/volumes": "0.0.0",
+    "fastify": "5.12.7",
+    "thrift": "0.22.0",
+    "yaml": "2.9.1"
+  }
+}

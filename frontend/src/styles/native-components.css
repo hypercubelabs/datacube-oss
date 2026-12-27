@@ -1,0 +1,50 @@
+/* Navigation and action controls of the desktop. */
+:is(.nav-item, .new-button) {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  text-align: start;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  font: inherit;
+  user-select: none;
+}
+.nav-item { position: relative; width: calc(100% - 16px); }
+:is(.trial, .ws-share, .ws-create, .ws-filter, .home-categories .btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: 32px;
+  padding-inline: var(--s-3);
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font: inherit;
+  white-space: nowrap;
+}
+.trial { height: 24px; padding-inline: var(--s-2); background: var(--accent-soft); }
+:is(.trial, .ws-share, .ws-create).primary {
+  color: var(--on-signal);
+  background: var(--brand-signal);
+  border-color: transparent;
+}
+:is(.ws-filter[data-state="open"], .home-categories [aria-checked="true"]) {
+  border-color: var(--text);
+  background: var(--surface-3);
+}
+:is(.trial, .ws-share, .ws-create, .ws-filter, .home-categories .btn):enabled:hover {
+  border-color: var(--border-strong);
+  background: var(--hover-bg);
+}
+:is(.trial, .ws-share, .ws-create).primary:enabled:hover { background: var(--brand-signal-hover); }
+:is(.nav-item, .new-button, .trial, .ws-share, .ws-create, .ws-filter, .home-categories .btn):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+:is(.trial, .ws-share, .ws-create, .ws-filter, .home-categories .btn):disabled {
+  color: var(--text-3);
+  cursor: not-allowed;
+  background: var(--surface-2);
+}

@@ -1,0 +1,210 @@
+{
+  "specVersion": 1,
+  "id": "databricks-celigo",
+  "version": "1.0.0",
+  "connector": "managed:databricks-celigo",
+  "title": "Celigo",
+  "vendor": "Celigo",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "API token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.integrator.io"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "integrations",
+      "path": "/v1/integrations",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "_id"
+      ],
+      "itemsPath": null,
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "_id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "lastModified",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "flows",
+      "path": "/v1/flows",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "_id"
+      ],
+      "itemsPath": null,
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "_id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "lastModified",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "connections",
+      "path": "/v1/connections",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "_id"
+      ],
+      "itemsPath": null,
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "_id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "lastModified",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "exports",
+      "path": "/v1/exports",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "_id"
+      ],
+      "itemsPath": null,
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "_id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "lastModified",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://docs.celigo.com/hc/en-us/articles/115003875172-Celigo-integrator-io-API",
+  "baseUrl": "https://api.integrator.io",
+  "headers": []
+}

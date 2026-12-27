@@ -1,0 +1,41 @@
+/* First configuration: the card of the inbound screens (auth.css), wider, with the steps to the left. Only tokens. */
+.onb .onb-shell{flex:1 0 auto;width:100%;max-width:880px;display:flex;gap:var(--s-8);align-items:flex-start;padding:var(--s-12) var(--s-4) var(--s-6)}
+.onb-steps{flex:none;width:180px;padding-top:var(--s-2)}
+.onb-logo{display:block;margin:0 0 var(--s-8)}.onb-logo img{width:132px;height:auto}.onb-logo .on-dark{display:none}
+:root[data-theme=dark] .onb-logo .on-dark{display:block}:root[data-theme=dark] .onb-logo .on-light{display:none}
+.onb-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3)}
+.onb-steps li{display:flex;align-items:center;gap:var(--s-3);color:var(--text-2);font-size:var(--fs)}
+.onb-steps li.on{color:var(--text);font-weight:600}
+.onb-dot{flex:none;display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--border-strong);border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:600}
+.onb-steps li.on .onb-dot{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
+.onb-steps li.done .onb-dot{border-color:var(--primary);color:var(--primary)}
+.onb-dot svg,.onb-result svg{width:14px;height:14px}
+.onb .onb-card{flex:1 1 auto;min-width:0;max-width:600px}
+.onb .onb-card h1{margin-bottom:var(--s-2)}
+.onb-sub{margin:0 0 var(--s-4);color:var(--text-2)}
+.onb-row{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s-4)}
+.onb-field label{display:block;font-size:var(--fs);font-weight:600;margin:var(--s-4) 0 var(--s-1)}
+.onb .auth-card select{display:block;width:100%;height:32px;padding:0 var(--s-2);border:1px solid var(--border-strong);background:var(--surface);font:var(--fs) var(--font);color:var(--text);border-radius:var(--r-xs)}
+.onb .auth-card select:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}
+.onb-choices{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3);margin-top:var(--s-2)}
+.onb .auth-card .onb-choice{display:flex;flex-direction:column;gap:2px;margin:0;padding:var(--s-3);border:1px solid var(--border-strong);border-radius:var(--r-xs);font-weight:400;cursor:pointer}
+.onb .auth-card .onb-choice.sel{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.onb-choice input{position:absolute;opacity:0;pointer-events:none}
+.onb-choice:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.onb-choice span{color:var(--text-2);font-size:var(--fs-xs)}
+.onb .auth-card .onb-link{display:inline;width:auto;height:auto;margin:var(--s-3) 0 0;padding:0;border:0;background:none;color:var(--accent);font:var(--fs) var(--font);line-height:var(--line)}
+.onb .auth-card .onb-link:hover:not(:disabled){background:none;text-decoration:underline}
+.onb-result{display:flex;align-items:center;gap:var(--s-1);margin:var(--s-2) 0 0;color:var(--text-2)}
+.onb-result.ok{color:var(--primary)}.onb-result.fail{color:var(--red)}
+.onb-actions{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);margin-top:var(--s-6);padding-top:var(--s-4);border-top:1px solid var(--divider)}
+.onb-go{display:flex;gap:var(--s-2)}
+.onb .auth-card .onb-actions button{width:auto;margin:0;padding:0 var(--s-4)}
+.onb .auth-card .onb-actions .onb-skip{padding:0;border:0;background:none;color:var(--text-2);font-weight:400;text-decoration:underline}
+.onb .auth-card .onb-actions .onb-skip:hover:not(:disabled){background:none;color:var(--text)}
+.onb-summary{list-style:none;margin:var(--s-4) 0 0;padding:0;border:1px solid var(--border);border-radius:var(--r-xs)}
+.onb-summary li{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4)}
+.onb-summary li+li{border-top:1px solid var(--divider)}
+.onb-summary span{color:var(--text-2)}.onb-summary b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onb .auth-card .onb-summary .onb-link{margin:0}
+.onb-note{margin:var(--s-4) 0 0;color:var(--text-2)}
+@media(max-width:720px){.onb .onb-shell{flex-direction:column;gap:var(--s-4);padding-top:var(--s-6)}.onb-steps{width:100%}.onb-steps ol{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4)}.onb-steps li:not(.on){gap:0;font-size:0}.onb-logo{margin-bottom:var(--s-4)}.onb .onb-card{width:100%}.onb-row,.onb-choices{grid-template-columns:1fr}}

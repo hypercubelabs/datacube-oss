@@ -1,0 +1,37 @@
+{
+  "icons": {
+    "stopped": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"stop-slash\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 1.5L13.63 4.75V11.25L8 14.5L2.37 11.25V4.75ZM3.4 12.6l9.2-9.2\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "external": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"external\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7 3H2.5v10.5H13V9M9.5 2.5h4v4M13.5 2.5l-6 6\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "info": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"info\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 1.5L13.63 4.75V11.25L8 14.5L2.37 11.25V4.75ZM8 7v4.5M8 4.5V6\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "dynamic": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"bolt\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9.5 1.5L3.5 9H8l-1.5 5.5L12.5 7H8z\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "settings": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"gear\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 1.5L13.63 4.75V11.25L8 14.5L2.37 11.25V4.75ZM8 5.5L10.17 6.75V9.25L8 10.5L5.83 9.25V6.75Z\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "side": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"columns\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 2.5h12v11h-12zM6 2.5v11M10 2.5v11\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "full": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"columns\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" style=\"rotate: 90deg;\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 2.5h12v11h-12zM6 2.5v11M10 2.5v11\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "refresh": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"refresh\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 3l4.76 2.75v5.5L8 14l-4.76-2.75v-5.5M3.24 2.5v3.25H6.5\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "filter": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"funnel\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1.5 2.5h13L9.5 8.5v5l-3 1.5V8.5z\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "columns": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"columns\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 2.5h12v11h-12zM6 2.5v11M10 2.5v11\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "empty": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"search\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6.8 2L10.96 4.4V9.2L6.8 11.6L2.64 9.2V4.4ZM10.5 10.5l4 4\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  },
+  "charts": [
+    [
+      "<svg class=\"main-svg\"><g transform=\"translate(14 12)\"><path d=\"M0 0H403 M0 91.0H403 M0 182H403\" stroke=\"var(--border)\" fill=\"none\"/><g class=\"plot\"></g></g><g font-size=\"10\" fill=\"var(--text)\"><text x=\"0\" y=\"10\">1</text><text x=\"0\" y=\"194\">0</text></g><g class=\"xaxislayer-above\"></g></svg>"
+    ],
+    [
+      "<svg class=\"main-svg\"><g transform=\"translate(14 12)\"><path d=\"M0 0H403 M0 102.5H403 M0 205H403\" stroke=\"var(--border)\" fill=\"none\"/><g class=\"plot\"></g></g><g font-size=\"10\" fill=\"var(--text)\"><text x=\"0\" y=\"10\">1</text><text x=\"0\" y=\"217\">0</text></g><g class=\"xaxislayer-above\"></g></svg>"
+    ],
+    [
+      "<svg class=\"main-svg\"><g transform=\"translate(14 12)\"><path d=\"M0 0H403 M0 91.0H403 M0 182H403\" stroke=\"var(--border)\" fill=\"none\"/><g class=\"plot\"></g></g><g font-size=\"10\" fill=\"var(--text)\"><text x=\"0\" y=\"10\">1</text><text x=\"0\" y=\"194\">0</text></g><g class=\"xaxislayer-above\"></g></svg>"
+    ]
+  ],
+  "fullRow": [
+    [
+      "<svg class=\"main-svg\"><g transform=\"translate(14 12)\"><path d=\"M0 0H1269 M0 91.0H1269 M0 182H1269\" stroke=\"var(--border)\" fill=\"none\"/><g class=\"plot\"></g></g><g font-size=\"10\" fill=\"var(--text)\"><text x=\"0\" y=\"10\">1</text><text x=\"0\" y=\"194\">0</text></g><g class=\"xaxislayer-above\"></g></svg>"
+    ],
+    [
+      "<svg class=\"main-svg\"><g transform=\"translate(14 12)\"><path d=\"M0 0H1269 M0 102.0H1269 M0 204H1269\" stroke=\"var(--border)\" fill=\"none\"/><g class=\"plot\"></g></g><g font-size=\"10\" fill=\"var(--text)\"><text x=\"0\" y=\"10\">1</text><text x=\"0\" y=\"216\">0</text></g><g class=\"xaxislayer-above\"></g></svg>"
+    ],
+    [
+      "<svg class=\"main-svg\"><g transform=\"translate(14 12)\"><path d=\"M0 0H1269 M0 91.0H1269 M0 182H1269\" stroke=\"var(--border)\" fill=\"none\"/><g class=\"plot\"></g></g><g font-size=\"10\" fill=\"var(--text)\"><text x=\"0\" y=\"10\">1</text><text x=\"0\" y=\"194\">0</text></g><g class=\"xaxislayer-above\"></g></svg>"
+    ]
+  ]
+}

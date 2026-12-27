@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "engine": {
+    "id": "duckdb",
+    "methods": ["capabilities", "validate", "submit", "status", "cancel", "collect"],
+    "dialect": "duckdb",
+    "types": ["string", "decimal", "integer", "boolean", "timestamp", "date", "binary", "geometry", "null"],
+    "tableOperations": ["read"],
+    "streaming": false,
+    "gpu": false,
+    "udf": false,
+    "isolation": "sandbox",
+    "runtimeDigest": "sha256:03392ce913690622dbbe1d5c9de7a5fb005b988c4b6ee844f457061d408276d6"
+  },
+  "runtime": {
+    "prepareProtocol": "datacube.prepare.v1",
+    "image": "python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+    "platform": "linux/amd64",
+    "workerDir": "workers/python",
+    "mountPoint": "/opt/datacube-worker",
+    "command": ["python", "-I", "-B", "/opt/datacube-worker/duckdb_worker.py"],
+    "user": "10001:10001",
+    "libs": {
+      "package": "duckdb",
+      "version": "1.5.6",
+      "dir": "adapters/engines/duckdb/libs",
+      "mountPoint": "/opt/datacube-libs",
+      "lock": "adapters/engines/duckdb/requirements.lock",
+      "treeDigest": "sha256:e4e98150781955f9e6fa5a819f065555abaaadb6bc19459beee454fe674197fe"
+    }
+  },
+  "sandbox": {
+    "pidsLimit": 32,
+    "tmpfsBytes": 16777216,
+    "maxMemoryBytes": 536870912,
+    "nanoCpus": 1000000000,
+    "stdinMaxBytes": 16777216,
+    "stderrTailBytes": 2048,
+    "minMemoryBytes": 268435456
+  }
+}

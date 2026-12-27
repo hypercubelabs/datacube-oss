@@ -1,0 +1,287 @@
+{
+  "specVersion": 1,
+  "id": "databricks-netskope-logs",
+  "version": "1.0.0",
+  "connector": "managed:databricks-netskope-logs",
+  "title": "Netskope Logs",
+  "vendor": "Netskope",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "api_key",
+    "fields": [
+      {
+        "name": "base_url",
+        "label": "Tenant URL (https://<tenant>.goskope.com)",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "api_key",
+        "label": "REST API v2 token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": "header",
+    "apiKeyName": "Netskope-Api-Token",
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.goskope.com"
+    ]
+  },
+  "outputDomains": [
+    "logs",
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "audit_events",
+      "path": "/api/v2/events/data/audit",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "offset",
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 1000
+      },
+      "cursorField": "timestamp",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "_id"
+      ],
+      "itemsPath": "result",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "timeperiod",
+          "value": "86400"
+        }
+      ],
+      "columns": [
+        {
+          "name": "_id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "timestamp",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "user",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "alert_events",
+      "path": "/api/v2/events/data/alert",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "offset",
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 1000
+      },
+      "cursorField": "timestamp",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "_id"
+      ],
+      "itemsPath": "result",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "timeperiod",
+          "value": "86400"
+        }
+      ],
+      "columns": [
+        {
+          "name": "_id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "timestamp",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "user",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "application_events",
+      "path": "/api/v2/events/data/application",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "offset",
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 1000
+      },
+      "cursorField": "timestamp",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "_id"
+      ],
+      "itemsPath": "result",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "timeperiod",
+          "value": "86400"
+        }
+      ],
+      "columns": [
+        {
+          "name": "_id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "timestamp",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "user",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "network_events",
+      "path": "/api/v2/events/data/network",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "offset",
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 1000
+      },
+      "cursorField": "timestamp",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "_id"
+      ],
+      "itemsPath": "result",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "timeperiod",
+          "value": "86400"
+        }
+      ],
+      "columns": [
+        {
+          "name": "_id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "timestamp",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "user",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "15m",
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://docs.netskope.com/en/rest-api-v2-overview-312207/",
+  "baseUrl": null,
+  "headers": []
+}

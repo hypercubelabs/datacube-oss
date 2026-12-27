@@ -1,0 +1,214 @@
+# Persistent Opt-in of CLI. PostgreSQL of Datacube Database SEPARADO of core, only in the private network with no output.
+# The loopback port belongs to the forwarder, which reads the same restore gate of the API. The database does not publish port.
+services:
+  lakebase:
+    image: pgvector/pgvector@sha256:b7337db8fe39d12fe8ecb0003c72680f24479813a744b43154eee6f2eab5a5f3
+    profiles: [lakebase]
+    restart: unless-stopped
+    command: [postgres, -c, shared_buffers=32MB, -c, effective_cache_size=128MB, -c, maintenance_work_mem=32MB, -c, work_mem=2MB, -c, max_connections=40, -c, password_encryption=scram-sha-256, -c, log_min_messages=warning, -c, log_min_error_statement=panic, -c, log_statement=none, -c, client_connection_check_interval=10s, -c, temp_file_limit=1GB, -c, wal_level=logical, -c, max_wal_senders=10, -c, max_replication_slots=10, -c, 'max_slot_wal_keep_size=${DATACUBE_LAKEBASE_CDF_MAX_SLOT_WAL_GB:-1}GB', -c, archive_mode=on, -c, archive_timeout=300, -c, 'archive_command=bash /opt/lakebase-wal-archive.sh %p %f', -c, hba_file=/opt/lakebase-pg_hba.conf]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/lakebase_superuser_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [lakebase_superuser_password]
+    # PITR (DAT-248, CMP-05): WAL is archived continuously in volume lakebase_wal (recordable; the rest continues read_only).
+    # The volume does NOT enter the installation backup (lakebase-tool.sh only does pg_dump): after a restor of the installation the PITR history starts again.
+    volumes: [lakebase_data:/var/lib/postgresql, 'lakebase_wal:/wal-archive', 'lakebase_socket:/var/run/postgresql']
+    configs:
+      - {source: lakebase_wal_archive, target: /opt/lakebase-wal-archive.sh}
+      - {source: lakebase_hba, target: /opt/lakebase-pg_hba.conf}
+    depends_on:
+      # required: false (Compose 2.20, minimum profile): without sidecar Datacube Database rises equal; archive_command only fails and tries again.
+      lakebase-archiver: {condition: service_healthy, required: false}
+    networks: [lakebase_private]
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 1.0
+    pids_limit: 120
+    read_only: true
+    tmpfs: [/tmp:size=32m]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U postgres -d postgres -h 127.0.0.1]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: '2'}
+  # Base periodic backup (pg_basebackup by shared socket), retention of WAL by base and status.json. No network and no ports.
+  lakebase-archiver:
+    image: pgvector/pgvector@sha256:b7337db8fe39d12fe8ecb0003c72680f24479813a744b43154eee6f2eab5a5f3
+    profiles: [lakebase]
+    restart: unless-stopped
+    entrypoint: [/bin/bash, /opt/lakebase-archiver.sh]
+    environment:
+      DATACUBE_LAKEBASE_PITR_RETENTION_DAYS: ${DATACUBE_LAKEBASE_PITR_RETENTION_DAYS:-7}
+      DATACUBE_LAKEBASE_PITR_MAX_GB: ${DATACUBE_LAKEBASE_PITR_MAX_GB:-10}
+      DATACUBE_LAKEBASE_PITR_BASE_DAYS: ${DATACUBE_LAKEBASE_PITR_BASE_DAYS:-7}
+      # Long process: reads the mounted scripts only when starting. Their digest (calculated by CLI before compose up) changes the service and Compose recreates it.
+      DATACUBE_LAKEBASE_SCRIPTS_DIGEST: ${DATACUBE_LAKEBASE_SCRIPTS_DIGEST:-}
+    # PostgreSQL Unix Socket shared (no network): pg_hba only lets datacube_pitr (REPLICATION, no superuser) in with secret password.
+    secrets: [lakebase_pitr_password, lakebase_pitr_loader_password]
+    # Restoration in time: lakebase_pitr_jobs (shared only with API: jobs, results and window.json) and lakebase_pitr_scratch (temporary
+    # PostgreSQL and dumps sketch; only this service mounts it, never API or database).
+    volumes: ['lakebase_wal:/wal-archive', 'lakebase_socket:/var/run/postgresql', 'lakebase_pitr_jobs:/pitr-jobs', 'lakebase_pitr_scratch:/scratch']
+    configs:
+      - {source: lakebase_archiver, target: /opt/lakebase-archiver.sh}
+      - {source: lakebase_pitr_restore, target: /opt/lakebase-pitr-restore.sh}
+    network_mode: none
+    # 128 MiB: the temporary PostgreSQL of PITR (shared_buffers 16MB, 10 connections) plus pg_dump/pg_restore fit here; they only occupy memory during a job.
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    read_only: true
+    tmpfs: [/tmp:size=4m]
+    cap_drop: [ALL]
+    # SETUID/SETGID: Gosu lowers the temporary PostgreSQL and pg_dump/pg_restore to the postgres user (PostgreSQL refuses to run as root).
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD-SHELL, test -f /wal-archive/status.json]
+      interval: 5s
+      timeout: 2s
+      retries: 12
+      start_period: 5s
+    stop_grace_period: 5s
+    logging:
+      driver: json-file
+      options: {max-size: 1m, max-file: '2'}
+  lakebase-connect:
+    image: datacube-api:local
+    profiles: [lakebase]
+    restart: unless-stopped
+    user: '1000:1000'
+    entrypoint: [node, /app/installation/src/lakebase-connect.ts]
+    environment:
+      NODE_OPTIONS: --max-old-space-size=32
+      DATACUBE_LAKEBASE: ${DATACUBE_LAKEBASE:-off}
+      DATACUBE_RESTORE_GATE_FILE: ${DATACUBE_RESTORE_GATE_FILE:-}
+    ports: ['127.0.0.1:${DATACUBE_LAKEBASE_PORT:?execute pelo CLI datacube}:5432']
+    volumes: [restore_gate:/var/lib/datacube/restore:ro]
+    # Docker Desktop does not publish ports in a container connected only to internal networks.
+    # Only the gateway receives this interface; it does not receive configurable credentials or destinations.
+    networks: [lakebase_private, lakebase_ingress]
+    mem_limit: 64m
+    memswap_limit: 64m
+    cpus: 0.25
+    pids_limit: 32
+    read_only: true
+    tmpfs: [/tmp:size=4m]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      lakebase: {condition: service_healthy}
+    healthcheck:
+      test: [CMD-SHELL, kill -0 1]
+      interval: 5s
+      timeout: 2s
+      retries: 6
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options: {max-size: 1m, max-file: '2'}
+  api:
+    environment:
+      DATACUBE_LAKEBASE_ADMIN_URL_FILE: ${DATACUBE_LAKEBASE_ADMIN_URL_FILE:-}
+      DATACUBE_LAKEBASE_HOST: 127.0.0.1
+      DATACUBE_LAKEBASE_PORT: ${DATACUBE_LAKEBASE_PORT:?execute pelo CLI datacube}
+      DATACUBE_LAKEBASE_SSLMODE: disable
+      DATACUBE_LAKEBASE_PITR_JOBS_DIR: /var/lib/datacube/pitr-jobs
+      # CDF (DAT-248): datacube_cdf role (REPLICATION only TCP) for logical replication slots; the WAL limit retained is the same as the server.
+      DATACUBE_LAKEBASE_CDF_PASSWORD_FILE: /run/secrets/lakebase_cdf_password
+      DATACUBE_LAKEBASE_CDF_MAX_SLOT_WAL_GB: ${DATACUBE_LAKEBASE_CDF_MAX_SLOT_WAL_GB:-1}
+    secrets: [lakebase_admin_url, lakebase_cdf_password]
+    volumes: ['lakebase_pitr_jobs:/var/lib/datacube/pitr-jobs']
+    networks: [lakebase_private]
+  # Apps database feature (DAT-279): Dispatcher connects to the Datacube Database Postgres on behalf of the App, always with the role of the App itself.
+  # Only the network and server address: no URL or administrative secret (the API provides the role; its password comes from the vault).
+  dispatcher:
+    environment:
+      DATACUBE_LAKEBASE_APP_HOST: lakebase
+      DATACUBE_LAKEBASE_APP_PORT: '5432'
+      DATACUBE_LAKEBASE_APP_SSLMODE: disable
+    networks: [lakebase_private]
+  lakebase-bootstrap:
+    image: pgvector/pgvector@sha256:b7337db8fe39d12fe8ecb0003c72680f24479813a744b43154eee6f2eab5a5f3
+    profiles: [tools]
+    restart: 'no'
+    entrypoint: [/bin/bash, /opt/lakebase-tool.sh, bootstrap]
+    secrets: [lakebase_superuser_password, lakebase_admin_password, lakebase_pitr_password, lakebase_pitr_loader_password, lakebase_cdf_password]
+    configs:
+      - {source: lakebase_tool, target: /opt/lakebase-tool.sh}
+    networks: [lakebase_private]
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 1.0
+    pids_limit: 32
+    read_only: true
+    tmpfs: [/tmp:size=8m]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  backup:
+    environment:
+      DATACUBE_LAKEBASE: ${DATACUBE_LAKEBASE:-off}
+      DATACUBE_LAKEBASE_MANAGED: ${DATACUBE_LAKEBASE_MANAGED:-off}
+    secrets: [lakebase_superuser_password, lakebase_admin_password, lakebase_admin_url, lakebase_initialized]
+    configs:
+      - {source: lakebase_tool, target: /opt/lakebase-tool.sh}
+    networks: [lakebase_private]
+  restore:
+    environment:
+      DATACUBE_LAKEBASE: ${DATACUBE_LAKEBASE:-off}
+      DATACUBE_LAKEBASE_MANAGED: ${DATACUBE_LAKEBASE_MANAGED:-off}
+    secrets: [lakebase_superuser_password, lakebase_admin_password, lakebase_admin_url, lakebase_initialized]
+    configs:
+      - {source: lakebase_tool, target: /opt/lakebase-tool.sh}
+    networks: [lakebase_private]
+secrets:
+  lakebase_cdf_password:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/lakebase_cdf_password
+  lakebase_superuser_password:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/lakebase_superuser_password
+  lakebase_admin_password:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/lakebase_admin_password
+  lakebase_admin_url:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/lakebase_admin_url
+  lakebase_pitr_loader_password:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/lakebase_pitr_loader_password
+  lakebase_pitr_password:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/lakebase_pitr_password
+  lakebase_initialized:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/lakebase_initialized
+configs:
+  lakebase_tool:
+    file: ../config/lakebase-tool.sh
+  lakebase_hba:
+    file: ../config/lakebase-pg_hba.conf
+  lakebase_wal_archive:
+    file: ../config/lakebase-wal-archive.sh
+  lakebase_archiver:
+    file: ../config/lakebase-archiver.sh
+  lakebase_pitr_restore:
+    file: ../config/lakebase-pitr-restore.sh
+volumes:
+  lakebase_data: {}
+  lakebase_wal: {}
+  lakebase_socket: {}
+  lakebase_pitr_jobs: {}
+  lakebase_pitr_scratch: {}
+  restore_gate: {}
+networks:
+  lakebase_private:
+    internal: true
+  lakebase_ingress:
+    driver: bridge
+    internal: false
+    driver_opts:
+      com.docker.network.bridge.host_binding_ipv4: '127.0.0.1'

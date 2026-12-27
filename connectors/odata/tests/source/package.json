@@ -1,0 +1,9 @@
+{
+  "name": "dat286-odata-source",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "odata-v4-server": "0.2.13",
+    "odata-v4-inmemory": "0.1.7"
+  }
+}

@@ -1,0 +1,19 @@
+/* Visible but unavailable: attenuated, readable, no pointer affordance, no action. One rule for every control, both themes. */
+[aria-disabled="true"]{cursor:not-allowed;opacity:.5}
+[aria-disabled="true"] [aria-disabled="true"],[aria-disabled="true"] :disabled{opacity:1}
+[aria-disabled="true"],[aria-disabled="true"] *{cursor:not-allowed}
+:root .btn[aria-disabled="true"],:root .btn.primary[aria-disabled="true"],:root .btn[aria-disabled="true"]:hover{background:transparent!important;border-color:var(--border)!important;color:var(--text-2)!important;box-shadow:none!important}
+.btn.primary[aria-disabled="true"]{border-style:dashed}
+.sidebar .nav-item[aria-disabled="true"]:hover,.menu-item[aria-disabled="true"]:hover,.ingestion-source-pills button[aria-disabled="true"]:hover,.queries-pill[aria-disabled="true"]:hover{background:transparent;color:inherit}
+input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);border-color:var(--border);color:var(--text-2);cursor:not-allowed}
+.jobs-runs-type-filter[aria-disabled="true"]{border:0;padding:0;margin:0}
+.jobs-runs-type-filter[aria-disabled="true"] .jobs-filter-option{cursor:not-allowed}
+.jobs-runs-type-filter[aria-disabled="true"] .jobs-filter-option.selected{color:var(--text)}
+/* Selected "File upload" pill: the reference token pair is dark on dark in the dark theme. */
+:root[data-theme="dark"] .ingestion-source-pills button[aria-selected="true"]{background:var(--surface-3,var(--surface-2));color:var(--text)}
+:root[data-theme="dark"] .ingestion-source-pills [aria-selected="true"] .ingestion-pill-icon{color:var(--text)}
+.ingestion-file-select[aria-disabled="true"] select{pointer-events:none}
+.runs-status-wrap{position:relative;display:inline-flex}
+.runs-status-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:40;display:flex;flex-direction:column;min-width:220px;max-height:320px;overflow:auto;padding:4px;background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:var(--shadow-pop)}
+.runs-status-menu .menu-item{width:100%;text-align:left}
+.capability-state{max-width:720px;margin:64px auto;padding:24px}.capability-state h2{font-size:24px;margin-bottom:16px}.capability-state p{color:var(--text-2);margin:12px 0}

@@ -1,0 +1,36 @@
+{
+  "specVersion": 1,
+  "id": "databricks-sap-business-data-cloud",
+  "version": "1.0.0",
+  "connector": "managed:databricks-sap-business-data-cloud",
+  "title": "SAP Business Data Cloud",
+  "vendor": "SAP",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "none",
+    "fields": [],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "none",
+    "domains": []
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://help.sap.com/docs/sap-business-data-cloud",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Data arrives as a Delta Sharing share; waits for OpenSharing as a source (CON-06)."
+}

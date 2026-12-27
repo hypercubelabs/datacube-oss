@@ -1,0 +1,33 @@
+Datacube
+Copyright 2026 Hypercube Labs
+
+Original Datacube source code, contracts and documentation are distributed
+under the Apache License, Version 2.0. Third-party components retain their
+own licenses and notices. Names identifying compatible products or services
+belong to their respective owners. No endorsement is implied.
+
+Bundled components and data include the following materials.
+
+* Apache Hive definitions and generated bindings
+  platform/api/src/sql-gateway/LICENSE and NOTICE
+* Hyparquet decimal test data (hyparam/hyparquet, MIT)
+  platform/storage/test/fixtures/hyparquet.LICENSE
+* Monaco Editor and Hypercube UI
+  frontend/public/vendor/MONACO-LICENSE.txt and frontend/public/vendor/hypercube-ui/LICENSE
+* Instrument Sans, JetBrains Mono, DM Sans and Noto Sans
+  The SIL Open Font License notices accompany the fonts.
+* Offline map data © OpenStreetMap contributors, ODbL 1.0
+  https://www.openstreetmap.org/copyright
+  See frontend/public/maps/LICENSE.md and distribution/maps/world.json
+  for the data source, reproduction instructions and additional credits.
+
+Dependencies installed separately retain their respective terms. Check
+the package manifests, lock files and license files of those components
+when distributing binaries, container images or model files.
+
+Monaco third-party notices accompany the editor in
+frontend/public/vendor/MONACO-ThirdPartyNotices.txt.
+The Codicons font distributed with Monaco is by Microsoft Corporation.
+Source https://github.com/microsoft/vscode-codicons
+License https://creativecommons.org/licenses/by/4.0/
+See frontend/public/vendor/CODICONS-LICENSE.txt.

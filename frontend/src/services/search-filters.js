@@ -1,0 +1,4 @@
+export const SEARCH_TYPES=[['Notebooks','Notebook'],['Tables','Table'],['Jobs','Job'],['Dashboards','Dashboard']];
+// Types of the "More types" menu (label displayed, feature type)
+export const MORE_TYPES=[['Alerts','Alert'],['Apps','App'],['Connections','Connection'],['Endpoints','Endpoint'],['Files','File'],['Folders','Folder'],['Functions','Function'],['Tess Agents','Tess Agent'],['Git folders','Git folder'],['Libraries','Library'],['Marketplace','Marketplace'],['Metric views','Metric view'],['Migration Projects','Migration Project'],['Models','Model'],['Schemas','Schema'],['Catalogs','Catalog'],['Object types','Object type'],['Action types','Action type'],['Partners','Partner'],['Pipelines','Pipeline'],['Queries','Query'],['Services','Service'],['Skills','Skill'],['Visual data prep','Visual data prep'],['Volumes','Volume']];
+export const csv=value=>String(value||'').split(',').map(v=>v.trim()).filter(Boolean);

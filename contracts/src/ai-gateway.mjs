@@ -1,0 +1,11 @@
+import {obj,arr,str,id,int,bool,ref,time,nullable,decimal} from './common.mjs';
+export const aiGateway={
+ GatewayRegistry:obj({models:arr(ref('Model'),0,1000),providers:arr(ref('Provider'),0,1000),policies:arr(ref('RoutingPolicy'),0,1000),sources:arr(ref('PlaygroundModel'),0,1000),canCreateProvider:bool,canCreateModel:bool}),
+ GatewayModelRequest:obj({id:{...id,maxLength:110},sourceModel:ref('ResourceRef'),sourcePolicy:ref('ResourceRef')}),
+ GatewayModelCreated:obj({model:ref('Model'),policy:ref('RoutingPolicy')}),
+ GatewayUsage:obj({since:time,through:time,calls:int(0,1000),inputTokens:nullable(int(0,9007199254740991)),outputTokens:nullable(int(0,9007199254740991)),costUsd:nullable(decimal),unmeasuredCalls:int(0,1000),partial:bool}),
+ GatewayModelDetail:obj({model:ref('Model'),policies:arr(ref('RoutingPolicy'),0,1000),usage:ref('GatewayUsage')}),
+};
+export const gatewayExamples={GatewayRegistry:{models:[],providers:[],policies:[],sources:[],canCreateProvider:false,canCreateModel:false},GatewayModelRequest:{id:'example-service',sourceModel:{tenantId:'tenant',workspaceId:'workspace',kind:'model',id:'example-model',version:'v1'},sourcePolicy:{tenantId:'tenant',workspaceId:'workspace',kind:'routing-policy',id:'serving',version:'v1'}},GatewayUsage:{since:'2026-11-01T00:00:00Z',through:'2026-11-01T12:00:00Z',calls:0,inputTokens:0,outputTokens:0,costUsd:'0',unmeasuredCalls:0,partial:false}};
+export const gatewayRejected=[{schema:'GatewayRegistry',name:'no-keys',data:{...gatewayExamples.GatewayRegistry,apiKey:'never'}},{schema:'GatewayModelRequest',name:'no-forged-identity',data:{...gatewayExamples.GatewayModelRequest,tenantId:'other'}},{schema:'GatewayModelCreated',name:'model-policy-required',data:{}},{schema:'GatewayUsage',name:'no-fake-cost',data:{...gatewayExamples.GatewayUsage,costUsd:1.2}},{schema:'GatewayModelDetail',name:'detail-required',data:{}}];
+export const gatewayEndpoints=[['get','/v1/ai-gateway/registry','tess','GatewayRegistry'],['get','/v1/ai-gateway/models/{id}','tess','GatewayModelDetail'],['post','/v1/ai-gateway/models','tess','GatewayModelCreated','GatewayModelRequest'],['post','/v1/ai-gateway/external-models','tess','GatewayModelCreated','ModelRequest']];

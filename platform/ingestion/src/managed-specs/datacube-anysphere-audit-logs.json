@@ -1,0 +1,47 @@
+{
+  "specVersion": 1,
+  "id": "databricks-anysphere-audit-logs",
+  "version": "1.0.0",
+  "connector": "managed:databricks-anysphere-audit-logs",
+  "title": "Anysphere Audit Logs",
+  "vendor": "Anysphere",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "api_key",
+    "fields": [
+      {
+        "name": "api_key",
+        "label": "Admin API key",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": "header",
+    "apiKeyName": "Authorization",
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.cursor.com"
+    ]
+  },
+  "outputDomains": [
+    "logs",
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://docs.cursor.com/account/teams/admin-api",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "The API key is the Basic-auth username, and the audit log response was not confirmed against a test account."
+}

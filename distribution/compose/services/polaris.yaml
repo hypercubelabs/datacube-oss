@@ -1,0 +1,185 @@
+# Apache Polaris 1.2.0-incubating (Iceberg REST catalog), relational-jdbc persistence in the installation PostgreSQL, database
+# `polaris` and `polaris` role itself (created by bootstrap). Same images, digests and options of the F0 (ADR-03) test.
+# Three services in this file:
+#   The catalogue (port 8181 of the catalogue and administration, 8182 of health), is only available on the internal network;
+#   polaris-bootstrap (profile tools) prepares realm once and leaves a marker on volume `polaris_state`;
+#   storage-init (profile tools) creates the `datacube` catalog, the main `publisher` and its credentials (volume `storage_client`).
+# Polaris does not read secret file: the entry point below reads the /run/secrets files and exports the variables only to
+# the Polaris process (no secret `environment` Compose, which would appear in `docker inspect`).
+services:
+  polaris:
+    image: apache/polaris@sha256:c3a05b12a6088a332a4f101a73cbcc38d2c4833179ea2d53cfa58a4f796c8486
+    restart: unless-stopped
+    user: "10000:10001"
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        export QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://postgres:5432/polaris
+        export QUARKUS_DATASOURCE_PASSWORD="$$(cat /run/secrets/polaris_db_password)"
+        export AWS_ACCESS_KEY_ID="$$(cat /run/secrets/s3_polaris_access_key)"
+        export AWS_SECRET_ACCESS_KEY="$$(cat /run/secrets/s3_polaris_secret_key)"
+        exec /opt/jboss/container/java/run/run-java.sh
+    environment:
+      POLARIS_PERSISTENCE_TYPE: relational-jdbc
+      QUARKUS_DATASOURCE_USERNAME: polaris
+      # Heap of 384 MiB within the limit of 768 MiB: left over for metaspace, threads and native memory (the same ratio of F0).
+      JAVA_TOOL_OPTIONS: -Xmx384m
+      POLARIS_REALM_CONTEXT_REALMS: POLARIS
+      QUARKUS_OTEL_SDK_DISABLED: "true"
+      AWS_REGION: us-east-1
+      # SeaweedFS speaks S3 in plain HTTP on the internal network (own endpoint without TLS): F0 needed both options.
+      polaris.features."ALLOW_INSECURE_STORAGE_TYPES": "true"
+      polaris.features."ALLOW_S3_ENDPOINT_URL": "true"
+      polaris.readiness.ignore-severe-issues: "true"
+    secrets:
+      - polaris_db_password
+      - s3_polaris_access_key
+      - s3_polaris_secret_key
+    depends_on:
+      postgres:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+    # `internal` for PostgreSQL; `storage` for S3 and STS for SeaweedFS (own network, see seaweedfs.yaml).
+    networks:
+      - internal
+      - storage
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpus: 1.0
+    pids_limit: 256
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /deployments/data:size=16m,uid=10000,gid=10001,mode=0775
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8182/q/health/ready"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+      start_period: 30s
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  polaris-bootstrap:
+    image: apache/polaris-admin-tool@sha256:fd1075cf4b95d72d42540730eab083925f9df956e79920b2f24429c88054095e
+    profiles: ["tools"]
+    restart: "no"
+    user: "10000:10001"
+    # Impotent: the bookmark in volume says that the realm has already been prepared (the tool would refuse to repeat). If the tool
+    # fails with the already prepared realm message (lost marker), the marker is redone. Root credentials come from a YAML file created
+    # in /tmp (tmpfs) from the secret and removed shortly after.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        if [ -e /home/polaris/realm-preparado ]; then echo 'realm do Polaris já preparado'; exit 0; fi
+        export QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://postgres:5432/polaris
+        export QUARKUS_DATASOURCE_PASSWORD="$$(cat /run/secrets/polaris_db_password)"
+        umask 077
+        printf 'POLARIS:\n  client-id: datacube-root\n  client-secret: %s\n' "$$(cat /run/secrets/polaris_root_secret)" > /tmp/bootstrap.yaml
+        saida=$$(java -jar /deployments/polaris-admin-tool.jar bootstrap --credentials-file=/tmp/bootstrap.yaml 2>&1)
+        codigo=$$?
+        rm -f /tmp/bootstrap.yaml
+        if [ "$$codigo" -eq 0 ] || printf '%s' "$$saida" | grep -qi 'already'; then
+          touch /home/polaris/realm-preparado
+          echo 'realm do Polaris preparado'
+          exit 0
+        fi
+        printf '%s\n' "$$saida" >&2
+        exit "$$codigo"
+    environment:
+      POLARIS_PERSISTENCE_TYPE: relational-jdbc
+      QUARKUS_DATASOURCE_USERNAME: polaris
+      JAVA_TOOL_OPTIONS: -Xmx224m
+    secrets:
+      - polaris_db_password
+      - polaris_root_secret
+    volumes:
+      - polaris_state:/home/polaris
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - internal
+    mem_limit: 448m
+    memswap_limit: 448m
+    cpus: 1.0
+    pids_limit: 128
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  storage-init:
+    image: datacube-api:local
+    pull_policy: never
+    profiles: ["tools"]
+    restart: "no"
+    user: "1000:1000"
+    working_dir: /app/storage
+    command: ["node", "src/cli.ts", "init"]
+    environment:
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=64
+      DATACUBE_POLARIS_ENDPOINT: http://polaris:8181
+      DATACUBE_POLARIS_CATALOG: datacube
+      DATACUBE_POLARIS_ROOT_CLIENT_ID: datacube-root
+      DATACUBE_POLARIS_ROOT_SECRET_FILE: /run/secrets/polaris_root_secret
+      DATACUBE_POLARIS_CREDENTIAL_FILE: /var/lib/datacube/storage-client/publisher.json
+      DATACUBE_STORAGE_ENDPOINT: http://seaweedfs:8333
+      DATACUBE_STORAGE_BUCKET: datacube
+      DATACUBE_STORAGE_REGION: us-east-1
+      DATACUBE_STORAGE_WAREHOUSE_ROLE_ARN: arn:aws:iam::000000000000:role/DatacubeWarehouse
+    secrets:
+      - polaris_root_secret
+    volumes:
+      - storage_client:/var/lib/datacube/storage-client
+    depends_on:
+      polaris:
+        condition: service_healthy
+    networks:
+      - internal
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 1.0
+    pids_limit: 64
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+secrets:
+  polaris_db_password:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/polaris_db_password
+  polaris_root_secret:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/polaris_root_secret
+  s3_polaris_access_key:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/s3_polaris_access_key
+  s3_polaris_secret_key:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/s3_polaris_secret_key
+
+volumes:
+  polaris_state: {}
+  storage_client: {}
+
+networks:
+  internal:
+    internal: true
+  storage:
+    internal: true

@@ -1,0 +1,47 @@
+{
+  "specVersion": 1,
+  "id": "community-fhir-r4",
+  "version": "1.0.0",
+  "connector": "managed:community-fhir-r4",
+  "title": "FHIR R4",
+  "vendor": "HL7 FHIR",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": "fhir-r4",
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "base_url",
+        "label": "Base URL",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "bearer_token",
+        "label": "Bearer token",
+        "secret": true,
+        "required": false,
+        "pattern": null
+      }
+    ]
+  },
+  "egress": {
+    "kind": "destination",
+    "domains": []
+  },
+  "outputDomains": [
+    "health",
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "15m",
+    "hourly",
+    "daily",
+    "weekly"
+  ],
+  "docs": null
+}

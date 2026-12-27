@@ -1,0 +1,46 @@
+{
+  "specVersion": 1,
+  "id": "community-palantir-foundry",
+  "version": "1.0.0",
+  "connector": "managed:community-palantir-foundry",
+  "title": "Palantir Foundry",
+  "vendor": "Palantir",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.palantirfoundry.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://www.palantir.com/docs/foundry/api/general/overview/introduction/",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Listing needs folder or ontology resource ids in the path, which a fixed spec cannot carry."
+}

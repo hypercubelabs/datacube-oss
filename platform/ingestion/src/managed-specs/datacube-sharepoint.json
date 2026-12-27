@@ -1,0 +1,141 @@
+{
+  "specVersion": 1,
+  "id": "databricks-sharepoint",
+  "version": "1.0.0",
+  "connector": "managed:databricks-sharepoint",
+  "title": "SharePoint",
+  "vendor": "Microsoft",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "oauth-rest",
+  "preset": null,
+  "auth": {
+    "kind": "oauth_u2m",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token (granted by the OAuth consent)",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null,
+    "oauth": {
+      "authorizeUrl": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+      "tokenUrl": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+      "revokeUrl": null,
+      "scopes": [
+        "offline_access",
+        "User.Read",
+        "Sites.Read.All",
+        "Files.Read.All"
+      ],
+      "scopeSeparator": "space",
+      "authorizeParams": [
+        {
+          "name": "response_mode",
+          "value": "query"
+        },
+        {
+          "name": "prompt",
+          "value": "select_account"
+        }
+      ],
+      "tokenBody": "form",
+      "revoke": "none"
+    }
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "login.microsoftonline.com",
+      "graph.microsoft.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "sites",
+      "path": "/v1.0/sites",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "value",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "search",
+          "value": "*"
+        }
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "display_name",
+          "type": "string",
+          "nullable": true,
+          "path": "displayName"
+        },
+        {
+          "name": "web_url",
+          "type": "string",
+          "nullable": true,
+          "path": "webUrl"
+        },
+        {
+          "name": "created",
+          "type": "timestamp",
+          "nullable": true,
+          "path": "createdDateTime"
+        },
+        {
+          "name": "last_modified",
+          "type": "timestamp",
+          "nullable": true,
+          "path": "lastModifiedDateTime"
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily",
+    "weekly"
+  ],
+  "docs": "https://docs.databricks.com/ingestion/lakeflow-connect/sharepoint",
+  "baseUrl": "https://graph.microsoft.com",
+  "headers": [
+    {
+      "name": "Accept",
+      "value": "application/json"
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+# Three temporary tools under the tools profile handle backup and restore.
+# They run only when invoked by the host CLI, in order.
+#   backup the PostgreSQL image (which already brings pg_dump 18): pg_dump of the databases, FRIA copy of SeaweedFS, Polaris and map regions, ledger of
+#                   exported deletion to volume `ledger` (outside package), manifest with hashes and CHAVES file apart. Limit 512 MiB
+#                   (worker space: backup never runs next to it, and CLI to API and worker before). Volumes of data mounted only for reading.
+#   restore the same script in the RESTAURADA installation (Project Compose and own volumes): empty roles, databases and volumes, plus bridge between
+#                   the host and the volume of the gate (manifesto in, report out, copy of the ledger). Unique with volumes of data for writing,
+#                   and only those of the restored installation.
+#   restore-finish API image (without any bind mount): checks the database against the manifest, checks and reapplies the delete ledger, reconciles
+#                   the logical catalog with the physical and only then opens the traffic gate that the API of the restored installation reads (volume `restore_gate`).
+# Except for documented hardening: `backup` and `restore` run as root with only CHOWN, DAC_OVERRIDE and FOWNER (read volumes of other owners
+# and return to the host user what they create), without network beyond `internal` and without Docker socket. Backup and key folders are bind mounts
+# the host (backup needs to exit Docker); installation data continues in named volumes.
+services:
+  backup:
+    image: pgvector/pgvector@sha256:b7337db8fe39d12fe8ecb0003c72680f24479813a744b43154eee6f2eab5a5f3
+    profiles: ["tools"]
+    restart: "no"
+    user: "0:0"
+    entrypoint: ["/bin/bash", "/opt/backup-tool.sh"]
+    command: ["backup"]
+    environment:
+      DATACUBE_BACKUP_ID: ${DATACUBE_BACKUP_ID:-}
+      DATACUBE_BACKUP_RETENTION_DAYS: ${DATACUBE_BACKUP_RETENTION_DAYS:-30}
+      DATACUBE_BARRIER_TIMEOUT: ${DATACUBE_BARRIER_TIMEOUT:-60}
+      DATACUBE_HOST_UID: ${DATACUBE_HOST_UID:-}
+      DATACUBE_HOST_GID: ${DATACUBE_HOST_GID:-}
+      # ledger-export --out: filename that the tool leaves in the host folder /ledger-out (empty = volume only).
+      DATACUBE_LEDGER_OUT_NAME: ${DATACUBE_LEDGER_OUT_NAME:-}
+    secrets:
+      - pg_superuser_password
+      - app_password
+      - app_database_url
+      - admin_database_url
+      - cursor_key
+      - policy_key
+      - secret_key
+      - runtime_signing_key
+      - system_password
+      - system_database_url
+      - dex_config
+      - idp_ca
+      - idp_server_key
+      - idp_server_cert
+      - idp_client_key
+      - idp_client_cert
+      - idp_legacy_users
+      - browser_setup_ticket
+      - browser_identity_initialized
+      - f2_initialized
+      - polaris_db_password
+      - polaris_root_secret
+      - s3_polaris_access_key
+      - s3_polaris_secret_key
+      - s3_gateway_access_key
+      - s3_gateway_secret_key
+      - sts_signing_key
+      - source: s3_iam_config
+        target: s3_iam.json
+    configs:
+      - source: backup_tool
+        target: /opt/backup-tool.sh
+      - source: installation_info
+        target: /etc/datacube/installation.json
+      - source: images_lock
+        target: /etc/datacube/images.lock.json
+      - source: compact_profile
+        target: /etc/datacube/compact.json
+      - source: compute_config
+        target: /etc/datacube/compute-config.json
+    volumes:
+      - seaweedfs_data:/volumes/seaweedfs_data:ro
+      - polaris_state:/volumes/polaris_state:ro
+      - map_regions:/volumes/map_regions:ro
+      - idp_data:/volumes/idp_data:ro
+      - storage_client:/volumes/storage_client:ro
+      - ledger:/ledger
+      - type: bind
+        source: ${DATACUBE_BACKUP_DIR:-${DATACUBE_HOME}/backups}
+        target: /backup
+      - type: bind
+        source: ${DATACUBE_BACKUP_CHAVES_DIR:-${DATACUBE_HOME}/backup-keys}
+        target: /chaves
+      - type: bind
+        source: ${DATACUBE_LEDGER_OUT_DIR:-${DATACUBE_HOME}/ledger-export}
+        target: /ledger-out
+    networks:
+      - internal
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+    security_opt:
+      - no-new-privileges:true
+
+  restore:
+    image: pgvector/pgvector@sha256:b7337db8fe39d12fe8ecb0003c72680f24479813a744b43154eee6f2eab5a5f3
+    profiles: ["tools"]
+    restart: "no"
+    user: "0:0"
+    entrypoint: ["/bin/bash", "/opt/backup-tool.sh"]
+    command: ["verify"]
+    environment:
+      # restare --ledger: name of ledger file (exported by ledger-export --out) in folder /ledger-in; empty = ledger comes from the source volume.
+      DATACUBE_LEDGER_IN_NAME: ${DATACUBE_LEDGER_IN_NAME:-}
+    secrets:
+      - pg_superuser_password
+    configs:
+      - source: backup_tool
+        target: /opt/backup-tool.sh
+    volumes:
+      - restore_gate:/gate
+      - ledger_source:/ledger-source:ro
+      - ledger:/ledger
+      - type: bind
+        source: ${DATACUBE_RESTORE_REPORT_DIR:-${DATACUBE_HOME}/restore-report}
+        target: /report
+      - type: bind
+        source: ${DATACUBE_LEDGER_IN_DIR:-${DATACUBE_HOME}/ledger-export}
+        target: /ledger-in
+        read_only: true
+      # Only the volumes of the installation RESTAURADA (the Compose project is another, then the prefix also): never those of the installation in use.
+      - seaweedfs_data:/volumes/seaweedfs_data
+      - polaris_state:/volumes/polaris_state
+      - map_regions:/volumes/map_regions
+      - idp_data:/volumes/idp_data
+      - storage_client:/volumes/storage_client
+      - type: bind
+        source: ${DATACUBE_RESTORE_SOURCE:-${DATACUBE_HOME}/backups}
+        target: /backup
+        read_only: true
+      - type: bind
+        source: ${DATACUBE_BACKUP_KEYS_FILE:-/dev/null}
+        target: /keys-in/keys.tar
+        read_only: true
+    networks:
+      - internal
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 1.0
+    pids_limit: 64
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+    security_opt:
+      - no-new-privileges:true
+
+  restore-finish:
+    image: datacube-api:local
+    pull_policy: never
+    profiles: ["tools"]
+    restart: "no"
+    user: "1000:1000"
+    working_dir: /app/backup
+    entrypoint: ["node", "src/cli.ts"]
+    command: ["gate-show"]
+    environment:
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=96
+      DATACUBE_DATABASE_ADMIN_URL_FILE: /run/secrets/admin_database_url
+      DATACUBE_INSTALLATION_FILE: /etc/datacube/installation.json
+      DATACUBE_RESTORE_GATE_FILE: /var/lib/datacube/restore/gate.json
+      DATACUBE_POLARIS_ENDPOINT: http://polaris:8181
+      DATACUBE_POLARIS_CATALOG: datacube
+      DATACUBE_POLARIS_CREDENTIAL_FILE: /var/lib/datacube/storage-client/publisher.json
+      DATACUBE_STORAGE_ENDPOINT: http://seaweedfs:8333
+      DATACUBE_STORAGE_BUCKET: datacube
+      DATACUBE_STORAGE_REGION: us-east-1
+      DATACUBE_STORAGE_READER_ROLE_ARN: arn:aws:iam::000000000000:role/DatacubeReader
+      DATACUBE_STORAGE_ACCESS_KEY_FILE: /run/secrets/s3_gateway_access_key
+      DATACUBE_STORAGE_SECRET_KEY_FILE: /run/secrets/s3_gateway_secret_key
+    secrets:
+      - admin_database_url
+      - s3_gateway_access_key
+      - s3_gateway_secret_key
+    configs:
+      - source: installation_info
+        target: /etc/datacube/installation.json
+    volumes:
+      # The manifest arrives and the report comes out through this volume (the `restore` tool, root, bridge with the host folders).
+      - restore_gate:/var/lib/datacube/restore
+      - storage_client:/var/lib/datacube/storage-client:ro
+      - ledger_source:/ledger-source:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # `storage`: S3 of SeaweedFS (to delete from storage what the delete ledger commands); `internal`: PostgreSQL and Polaris.
+    networks:
+      - internal
+      - storage
+    mem_limit: 192m
+    memswap_limit: 192m
+    cpus: 1.0
+    pids_limit: 64
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+secrets:
+  pg_superuser_password:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/pg_superuser_password
+  app_password:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/app_password
+  app_database_url:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/app_database_url
+  admin_database_url:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/admin_database_url
+  cursor_key:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/cursor_key
+  policy_key:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/policy_key
+  polaris_db_password:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/polaris_db_password
+  polaris_root_secret:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/polaris_root_secret
+  s3_polaris_access_key:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/s3_polaris_access_key
+  s3_polaris_secret_key:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/s3_polaris_secret_key
+  s3_gateway_access_key:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/s3_gateway_access_key
+  s3_gateway_secret_key:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/s3_gateway_secret_key
+  sts_signing_key:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/sts_signing_key
+  s3_iam_config:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/s3_iam.json
+
+configs:
+  backup_tool:
+    file: ../config/backup-tool.sh
+  installation_info:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/installation.json
+  images_lock:
+    file: ../../lock/images.lock.json
+  compact_profile:
+    file: ../../profiles/compact.json
+  compute_config:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/compute-config.json
+
+volumes:
+  idp_data: {}
+  seaweedfs_data: {}
+  polaris_state: {}
+  map_regions: {}
+  storage_client: {}
+  restore_gate: {}
+  # The exclusion ledger lives off the backup and survives the `purge`: it is an external volume, created by the CLI. `ledger_source` is that of the
+  # installation of ORIGEM (read only in the restoration); outside a restoration is the same volume.
+  ledger:
+    external: true
+    name: ${DATACUBE_LEDGER_VOLUME:-datacube_ledger}
+  ledger_source:
+    external: true
+    name: ${DATACUBE_LEDGER_SOURCE_VOLUME:-${DATACUBE_LEDGER_VOLUME:-datacube_ledger}}
+
+networks:
+  internal:
+    internal: true
+  storage:
+    internal: true

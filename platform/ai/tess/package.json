@@ -1,0 +1,38 @@
+{
+  "name": "@datacube/ai-tess",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./logic": "./src/logic.ts",
+    "./evaluation-target": "./src/evaluation-target.ts",
+    "./evaluations": "./src/evaluations.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "node --test test/unit/*.test.ts",
+    "test:db": "node --test --test-concurrency=1 test/pg/*.test.ts"
+  },
+  "dependencies": {
+    "@datacube/actions": "0.0.0",
+    "@datacube/ai-capabilities": "0.0.0",
+    "@datacube/ai-memory": "0.0.0",
+    "@datacube/ai-prompts": "0.0.0",
+    "@datacube/ai-router": "0.0.0",
+    "@datacube/audit": "0.0.0",
+    "@datacube/catalog": "0.0.0",
+    "@datacube/contracts-ts": "0.0.0",
+    "@datacube/db": "0.0.0",
+    "@datacube/identity": "0.0.0",
+    "@datacube/ontology": "0.0.0",
+    "@datacube/policy": "0.0.0",
+    "@datacube/secrets": "0.0.0",
+    "@datacube/queries": "0.0.0",
+    "@datacube/search": "0.0.0",
+    "@datacube/telemetry": "0.0.0"
+  }
+}

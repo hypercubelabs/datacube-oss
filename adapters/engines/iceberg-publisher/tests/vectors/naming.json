@@ -1,0 +1,208 @@
+{
+  "safe": [
+    {
+      "input": "tenant-a",
+      "expected": "tenant_2da"
+    },
+    {
+      "input": "ws",
+      "expected": "ws"
+    },
+    {
+      "input": "Dataset.X:1",
+      "expected": "_44ataset_2e_58_3a1"
+    },
+    {
+      "input": "ação",
+      "expected": "a_c3_a7_c3_a3o"
+    },
+    {
+      "input": "a_b",
+      "expected": "a_5fb"
+    },
+    {
+      "input": "run-1",
+      "expected": "run_2d1"
+    },
+    {
+      "input": "a1",
+      "expected": "a1"
+    },
+    {
+      "input": "ABC",
+      "expected": "_41_42_43"
+    },
+    {
+      "input": "xxxxx",
+      "expected": "xxxxx"
+    }
+  ],
+  "tableIdentifier": [
+    {
+      "input": {
+        "tenantId": "tenant-a",
+        "workspaceId": "ws",
+        "id": "sales"
+      },
+      "expected": {
+        "namespace": [
+          "t-tenant_2da-w-ws"
+        ],
+        "name": "d-sales"
+      }
+    },
+    {
+      "input": {
+        "tenantId": "Tenant.B",
+        "workspaceId": "w-1",
+        "id": "Dataset:1_x"
+      },
+      "expected": {
+        "namespace": [
+          "t-_54enant_2e_42-w-w_2d1"
+        ],
+        "name": "d-_44ataset_3a1_5fx"
+      }
+    },
+    {
+      "input": {
+        "tenantId": "ação",
+        "workspaceId": "ws",
+        "id": "d"
+      },
+      "expected": {
+        "namespace": [
+          "t-a_c3_a7_c3_a3o-w-ws"
+        ],
+        "name": "d-d"
+      }
+    }
+  ],
+  "icebergSnapshotId": [
+    {
+      "input": "1",
+      "expected": "1"
+    },
+    {
+      "input": "9007199254740991",
+      "expected": "9007199254740991"
+    },
+    {
+      "input": "9007199254740992",
+      "expected": "2723689363217594"
+    },
+    {
+      "input": "0",
+      "expected": "2392570590419117"
+    },
+    {
+      "input": "01",
+      "expected": "3813257338322128"
+    },
+    {
+      "input": "-5",
+      "expected": "3545962788301133"
+    },
+    {
+      "input": "12345678901234567",
+      "expected": "2978829390245048"
+    },
+    {
+      "input": "snap-primeiro",
+      "expected": "271823325201133"
+    },
+    {
+      "input": "ação",
+      "expected": "2336630864455972"
+    },
+    {
+      "input": "sales-1",
+      "expected": "4406740431834581"
+    },
+    {
+      "input": "123abc",
+      "expected": "559625660782186"
+    },
+    {
+      "input": "a",
+      "expected": "638135522844654"
+    },
+    {
+      "input": "run:1/att.2",
+      "expected": "404473528611778"
+    }
+  ],
+  "attemptPaths": [
+    {
+      "input": {
+        "tableKey": "warehouse/t-tenant_2da-w-ws/d-sales",
+        "runId": "run-1",
+        "attemptId": "a1"
+      },
+      "expected": {
+        "data": "warehouse/t-tenant_2da-w-ws/d-sales/data/runs/run_2d1/a1/",
+        "metadata": "warehouse/t-tenant_2da-w-ws/d-sales/metadata/runs/run_2d1/a1/",
+        "descriptor": "warehouse/t-tenant_2da-w-ws/d-sales/metadata/runs/run_2d1/a1/stage.json"
+      }
+    },
+    {
+      "input": {
+        "tableKey": "warehouse/x/y",
+        "runId": "Run:1",
+        "attemptId": "att/2"
+      },
+      "expected": {
+        "data": "warehouse/x/y/data/runs/_52un_3a1/att_2f2/",
+        "metadata": "warehouse/x/y/metadata/runs/_52un_3a1/att_2f2/",
+        "descriptor": "warehouse/x/y/metadata/runs/_52un_3a1/att_2f2/stage.json"
+      }
+    }
+  ],
+  "digest": [
+    {
+      "input": {
+        "version": 1,
+        "dataset": {
+          "tenantId": "tenant-a",
+          "workspaceId": "ws",
+          "id": "sales"
+        },
+        "table": {
+          "namespace": [
+            "t-tenant_2da-w-ws"
+          ],
+          "name": "d-sales",
+          "uuid": "11111111-2222-4333-8444-555555555555",
+          "location": "s3://datacube/warehouse/t-tenant_2da-w-ws/d-sales"
+        },
+        "runId": "run-1",
+        "attemptId": "a1",
+        "snapshotId": "sales-1",
+        "expectedSnapshotId": null,
+        "snapshot": {
+          "id": "4406740431834581",
+          "parentId": null,
+          "sequenceNumber": 1,
+          "timestampMs": 1761000000000,
+          "manifestList": "s3://datacube/warehouse/t-tenant_2da-w-ws/d-sales/metadata/runs/run_2d1/a1/snap-1.avro",
+          "summary": {
+            "operation": "append",
+            "datacube.snapshot-id": "sales-1",
+            "added-records": "3",
+            "acentuação": "ç"
+          },
+          "schemaId": 0
+        },
+        "schemaUpdate": null,
+        "files": [
+          {
+            "path": "s3://datacube/x",
+            "size": 10,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      },
+      "expected": "sha256:b5d3a9d2b10fb82da057e91a246511fc6d816a30824e589b75b5abaf25abed0f"
+    }
+  ]
+}

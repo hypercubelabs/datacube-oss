@@ -1,0 +1,20 @@
+.ws-dialog{width:min(520px,calc(100vw - 32px))}
+.ws-dialog-form{display:flex;flex-direction:column;gap:16px;padding:16px 24px 0}
+.ws-dialog-form .form-field{display:flex;flex-direction:column;gap:4px;margin:0}
+.ws-dialog-form input:not([type=checkbox]):not([type=radio]){width:100%;box-sizing:border-box}
+.ws-dialog-row{display:flex;gap:8px;align-items:center}
+.ws-dialog-row input{flex:1;min-width:0;color:var(--text-2)}
+.ws-dialog-check{display:flex;align-items:center;gap:8px}
+.ws-dialog-hint,.ws-dialog-target{margin:0;color:var(--text-2);font-size:13px;line-height:18px}
+.ws-dialog-target b{color:inherit;font-weight:600;overflow-wrap:anywhere}
+.ws-import-from{display:flex;align-items:center;gap:16px;border:0;margin:0;padding:0}
+.ws-import-from legend{float:left;padding:0 8px 0 0}
+.ws-import-from label{display:flex;align-items:center;gap:6px}
+.ws-import-drop{display:flex;align-items:center;justify-content:center;min-height:96px;padding:16px;border:1px dashed var(--border-strong);border-radius:4px;color:var(--text-2);text-align:center}
+.ws-import-drop[data-over=true]{border-color:var(--accent);background:var(--accent-soft)}
+.ws-import-file{display:inline-flex;align-items:center;gap:8px;color:var(--text-1,inherit);overflow-wrap:anywhere}
+.ws-dialog-form footer{padding:0 0 16px}
+.metadata-description{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.metadata-description-edit{display:flex;flex-direction:column;gap:8px}
+.metadata-description-edit textarea{width:100%;box-sizing:border-box;min-height:88px;resize:vertical;font:inherit}
+.metadata-description-actions{display:flex;gap:8px}

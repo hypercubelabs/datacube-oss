@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "engine": {
+    "id": "node-22",
+    "methods": ["capabilities", "validate", "submit", "status", "cancel", "collect"],
+    "dialect": "typescript",
+    "types": ["string", "decimal", "integer", "boolean", "timestamp", "date", "null"],
+    "tableOperations": [],
+    "streaming": false,
+    "gpu": false,
+    "udf": true,
+    "isolation": "sandbox",
+    "runtimeDigest": "sha256:48e4b67d85f87bd551df43704e24d252f56cc5f8e9718841aace50f19948f0f9"
+  },
+  "runtime": {
+    "image": "node@sha256:48e4b67d85f87bd551df43704e24d252f56cc5f8e9718841aace50f19948f0f9",
+    "platform": "linux/amd64",
+    "workerDir": "workers/python",
+    "mountPoint": "/opt/datacube-worker",
+    "command": ["node", "/opt/datacube-worker/node_function_worker.mjs"],
+    "user": "10001:10001"
+  },
+  "sandbox": {
+    "pidsLimit": 64,
+    "tmpfsBytes": 16777216,
+    "maxMemoryBytes": 1073741824,
+    "nanoCpus": 1000000000,
+    "stdinMaxBytes": 1048576,
+    "stderrTailBytes": 2048,
+    "minMemoryBytes": 134217728
+  }
+}

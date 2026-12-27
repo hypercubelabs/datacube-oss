@@ -1,0 +1,24 @@
+/* DAT-179 T7: Platform configuration . Colors only by var(--token): light and dark come from the tokens. Classes prefixed .pc- */
+.pc{display:flex;flex-direction:column;gap:20px;padding:0 0 24px;color:var(--text)}
+.pc h2{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.pc h3,.pc h4{margin:0;font-size:14px;line-height:20px;font-weight:600}
+.pc-notice{margin:0;padding:8px 12px;border:1px solid var(--border);border-left:3px solid var(--brand-signal);background:var(--surface)}
+.pc-pending{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 12px;border:1px solid var(--border);border-left:3px solid var(--brand-signal);background:var(--surface-2)}
+.pc-pending-actions{display:flex;gap:8px;margin-left:auto}
+.pc-group{display:flex;flex-direction:column;gap:8px}
+.pc-group .ac-table th[scope="row"]{font-weight:600;text-align:left;white-space:nowrap}
+.pc-secret{letter-spacing:2px}
+.pc-env{border-color:var(--brand-signal)}
+.pc-restart{border-style:dashed}
+.pc-env-name,.pc-who,.pc-wait{display:block;color:var(--text-2);font-size:11px;line-height:16px}
+.pc-actions{display:flex;gap:6px;flex-wrap:wrap}
+.pc-envnote{margin:0;padding:6px 10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-2)}
+.pc-dialog-body{display:flex;flex-direction:column;gap:12px;padding:16px 24px}
+.pc-error{margin:0;padding:8px 12px;border:1px solid var(--border);border-left:3px solid var(--red);color:var(--red)}
+.pc-version{margin:0;color:var(--text-2);font-size:11px}
+.pc-blocked{padding:16px;border:1px solid var(--border);background:var(--surface-2)}
+.pc-default{color:var(--text-muted,#6b7280);margin-left:6px}
+/* History: the shared wide dialog fixes the first column at 32px; here Version needs its own width and the table lays out by content. */
+.ac-dialog-wide .pc-history{table-layout:auto}
+.ac-dialog-wide .pc-history th:first-child{width:auto}
+.pc-history td:first-child{white-space:nowrap}

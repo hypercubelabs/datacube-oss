@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "adapter": {
+    "id": "nuvem",
+    "providerKind": "hosted",
+    "protocol": "chat-completions",
+    "code": "platform/ai/router/src/cloud.ts",
+    "supports": {
+      "tools": true,
+      "streaming": true,
+      "structuredOutput": true
+    },
+    "streaming": true,
+    "tools": true,
+    "vision": false
+  },
+  "egress": {
+    "schemes": [
+      "https"
+    ],
+    "ports": [
+      443
+    ],
+    "hostKinds": [
+      "name"
+    ],
+    "addresses": "public",
+    "redirects": false,
+    "proxy": false,
+    "explicitProxy": "DATACUBE_MODEL_EGRESS_PROXY (CONNECT + TLS, sem fallback direto; proxy do ambiente ignorado)",
+    "operatorAllowList": "DATACUBE_MODEL_CLOUD_HOSTS",
+    "defaultHosts": [],
+    "listEmpty": "nenhum destino na nuvem (falha fechada)"
+  },
+  "request": {
+    "path": "/chat/completions",
+    "fields": [
+      "model",
+      "messages",
+      "max_tokens",
+      "stream",
+      "temperature",
+      "seed"
+    ],
+    "tokensFieldOpenAI": "max_completion_tokens (só api.openai.com; os demais recebem max_tokens)",
+    "credentialHeader": "authorization: Bearer",
+    "toolFieldsOpenAI": "reasoning_effort=none e parallel_tool_calls=false (só api.openai.com: a API recusa ferramentas de função com raciocínio em /chat/completions)",
+    "toolFields": [
+      "tools",
+      "tool_choice"
+    ]
+  },
+  "limits": {
+    "maxResponseBytes": 1048576,
+    "maxAnswerChars": 200000,
+    "connectTimeoutMillis": 10000,
+    "attemptTimeoutMillis": 60000,
+    "maxAttempts": 3
+  },
+  "measured": {
+    "latency": "relógio do roteador",
+    "tokens": "usage.prompt_tokens e usage.completion_tokens da resposta; ausente = não medido",
+    "cost": "preço do Model vezes os tokens informados; sem tokens = não medido"
+  }
+}

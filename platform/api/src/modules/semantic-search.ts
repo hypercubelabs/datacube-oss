@@ -1,0 +1,24 @@
+import {Refusal} from '@datacube/contracts-ts';
+import {assertIdempotencyKey} from '@datacube/catalog';
+import {authenticate,sessionRequirement,withIdentity} from '../auth.ts';
+import {semanticFor} from '../semantic-runtime.ts';
+import {aiSearchEndpoints} from '../ai-search-endpoints.ts';
+import {digest} from '@datacube/contracts-ts';
+import type {ApiModule} from '../module.ts';
+type Params={id:string};type Query={limit?:string;cursor?:string};
+const module:ApiModule={name:'semantic-search',register(app,context){
+ const auth={onRequest:authenticate(context)};
+ app.post('/v1/semantic-indexes',auth,async(r,reply)=>{const key=assertIdempotencyKey(r.headers['idempotency-key']);const {endpointId,...body}=(r.body&&typeof r.body==='object'?r.body:{}) as {endpointId?:unknown;[k:string]:unknown};if(endpointId!==undefined&&(typeof endpointId!=='string'||!endpointId))throw new Refusal(400,'invalid_schema');
+  // With endpointId the index and its place in the endpoint are one transaction: a refusal leaves in the orphan index.
+  const result=await withIdentity(context,r,sessionRequirement,async({session,identity})=>{const semantic=semanticFor(context),ctx={requestId:r.id};if(endpointId!==undefined&&!context.security)throw new Refusal(503,'dependency_unavailable');const index=await semantic.createIndex(session,identity,endpointId===undefined?r.body:body,key,ctx);if(endpointId!==undefined){const endpoints=aiSearchEndpoints(context.security!.policy,semantic),endpoint=await endpoints.get(session,identity,endpointId as string,ctx);if(!endpoint.indexes.some(x=>x.ref.id===index.ref.id))await endpoints.change(session,identity,endpointId as string,{indexIds:[...endpoint.indexes.map(x=>x.ref.id),index.ref.id]},endpoint.revision,'index-endpoint-'+digest({key,endpointId}).slice(7,39),ctx);}return index;});return reply.code(202).header('location',`/v1/semantic-indexes/${encodeURIComponent(result.ref.id)}`).send(result);});
+ app.get<{Querystring:Query}>('/v1/semantic-indexes',auth,async r=>withIdentity(context,r,sessionRequirement,({session,identity})=>semanticFor(context).listIndexes(session,identity,{...r.query.cursor?{cursor:r.query.cursor}:{},...r.query.limit?{limit:Number(r.query.limit)}:{}},{requestId:r.id})));
+ app.get<{Params:Params}>('/v1/semantic-indexes/:id',auth,async r=>withIdentity(context,r,sessionRequirement,({session,identity})=>semanticFor(context).getIndex(session,identity,r.params.id,{requestId:r.id})));
+ app.delete<{Params:Params}>('/v1/semantic-indexes/:id',auth,async(r,reply)=>{const match=typeof r.headers['if-match']==='string'?/^"([1-9][0-9]{0,8})"$/.exec(r.headers['if-match']):null;if(!match)throw new Refusal(400,'invalid_schema');const key=assertIdempotencyKey(r.headers['idempotency-key']);
+  await withIdentity(context,r,sessionRequirement,async({session,identity})=>{
+   return semanticFor(context).removeIndex(session,identity,r.params.id,Number(match[1]),key,{requestId:r.id});});
+  return reply.code(204).send();});
+ app.post<{Params:Params}>('/v1/semantic-indexes/:id/rebuild',auth,async(r,reply)=>{const match=typeof r.headers['if-match']==='string'?/^"([1-9][0-9]{0,8})"$/.exec(r.headers['if-match']):null;if(!match)throw new Refusal(400,'invalid_schema');const key=assertIdempotencyKey(r.headers['idempotency-key']);const result=await withIdentity(context,r,sessionRequirement,({session,identity})=>semanticFor(context).rebuild(session,identity,r.params.id,Number(match[1]),key,{requestId:r.id}));return reply.code(202).header('location',`/v1/semantic-indexes/${encodeURIComponent(result.ref.id)}`).send(result);});
+ app.post('/v1/semantic-searches',auth,async(r,reply)=>{const key=assertIdempotencyKey(r.headers['idempotency-key']);const result=await withIdentity(context,r,sessionRequirement,({session,identity})=>semanticFor(context).createSearch(session,identity,r.body,key,{requestId:r.id}));return reply.code(202).header('etag',JSON.stringify(result.updatedAt)).header('location',`/v1/semantic-searches/${encodeURIComponent(result.id)}`).send(result);});
+ app.get<{Params:Params}>('/v1/semantic-searches/:id',auth,async(r,reply)=>{const result=await withIdentity(context,r,sessionRequirement,({session,identity})=>semanticFor(context).getSearch(session,identity,r.params.id,{requestId:r.id}));return reply.header('etag',JSON.stringify(result.updatedAt)).send(result);});
+ app.post<{Params:Params}>('/v1/semantic-searches/:id/cancel',auth,async(r,reply)=>{const match=typeof r.headers['if-match']==='string'?/^"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z)"$/.exec(r.headers['if-match']):null;if(!match)throw new Refusal(400,'invalid_schema');const key=assertIdempotencyKey(r.headers['idempotency-key']);const result=await withIdentity(context,r,sessionRequirement,({session,identity})=>semanticFor(context).cancel(session,identity,r.params.id,match[1]!,key,{requestId:r.id}));return reply.header('etag',JSON.stringify(result.updatedAt)).send(result);});
+}};export default module;

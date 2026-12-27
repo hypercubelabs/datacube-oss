@@ -1,0 +1,49 @@
+{
+  "specVersion": 1,
+  "id": "databricks-verkada",
+  "version": "1.0.0",
+  "connector": "managed:databricks-verkada",
+  "title": "Verkada",
+  "vendor": "Verkada",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "api_key",
+    "fields": [
+      {
+        "name": "api_key",
+        "label": "API key",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": "header",
+    "apiKeyName": "x-api-key",
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.verkada.com",
+      "api.eu.verkada.com",
+      "api.au.verkada.com"
+    ]
+  },
+  "outputDomains": [
+    "logs",
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://apidocs.verkada.com/",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "The API key must first be exchanged for a short-lived token with a POST login call, which the REST runtime does not do."
+}

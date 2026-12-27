@@ -1,0 +1,91 @@
+#!/bin/sh
+# Docker test double for the CLI. Record calls in $FAKE_DOCKER_LOG.
+# FAKE_VOLUME_EXISTS=1 makes every volume inspection succeed.
+# FAKE_VOLUME_NAMES lists existing volumes separated by spaces.
+# FAKE_EXEC_EXIT=1 simulates an unavailable API.
+# FAKE_EXEC_STDOUT sets compose exec output, such as true for setupRequired.
+# FAKE_DOWN_EXIT=1 simulates a failed shutdown.
+# FAKE_PS_RUNNING lists running services separated by spaces.
+# FAKE_INSPECT_CODES sets container exit codes (id-api=137 id-worker=1). Default is zero.
+# FAKE_COMPOSE_FAIL matches failing Compose calls with grep -E.
+# FAKE_CONTAINERS sets docker ps -aq output.
+# FAKE_STOP_NO_EFFECT lists services that keep running after a successful stop.
+# FAKE_IMAGE_MISSING=1 simulates a missing pinned image.
+# FAKE_IMAGE_LABEL=match returns the current DATACUBE_DEV_DEPS label.
+# FAKE_PS_CREATED sets the list of containers left in Created after startup.
+# FAKE_GATEWAY_LEGACY_PORT=1 simulates a port conflict until the old gateway is updated separately.
+# $FAKE_DOCKER_LOG.ledger records export and load calls with input and output directories and filenames.
+# Stopped services disappear from ps -q until the next up.
+echo "$*" >> "${FAKE_DOCKER_LOG:?}"
+case "$1" in
+  run)
+    case "$*" in *setup.ts\ relocate*) port=""; for arg in "$@"; do port=$arg; done; sed "s/127.0.0.1:8470/127.0.0.1:$port/g" ;; esac
+    exit 0
+    ;;
+  info)
+    case "$*" in
+      *MemTotal*) echo 8000000000 ;;
+      *Architecture*) echo x86_64 ;;
+    esac
+    exit 0 ;;
+  compose)
+    if [ "$2" = version ]; then echo 2.38.2; exit 0; fi
+    if [ -n "${FAKE_COMPOSE_FAIL:-}" ] && printf '%s' "$*" | grep -Eq "$FAKE_COMPOSE_FAIL"; then exit 1; fi
+    sub=''
+    for arg in "$@"; do
+      case $arg in build|up|run|exec|down|ps|logs|stop) sub=$arg; break ;; esac
+    done
+    if [ "$sub" = run ]; then
+      kind=''
+      case "$*" in *ledger-export*) kind=ledger-export ;; *ledger-load*) kind=ledger-load ;; esac
+      if [ -n "$kind" ]; then printf '%s|%s|%s|%s|%s\n' "$kind" "${DATACUBE_LEDGER_OUT_DIR:-}" "${DATACUBE_LEDGER_OUT_NAME:-}" "${DATACUBE_LEDGER_IN_DIR:-}" "${DATACUBE_LEDGER_IN_NAME:-}" >> "${FAKE_DOCKER_LOG}.ledger"; fi
+    fi
+    if [ "$sub" = exec ]; then [ -z "${FAKE_EXEC_STDOUT:-}" ] || printf '%s' "$FAKE_EXEC_STDOUT"; exit "${FAKE_EXEC_EXIT:-0}"; fi
+    if [ "$sub" = down ]; then exit "${FAKE_DOWN_EXIT:-0}"; fi
+    stopped="${FAKE_DOCKER_LOG}.stopped"
+    last=''
+    for arg in "$@"; do last=$arg; done
+    if [ "$sub" = up ] && [ "${FAKE_GATEWAY_LEGACY_PORT:-0}" = 1 ]; then
+      case " $* " in
+        *" --no-deps gateway "*) echo released > "${FAKE_DOCKER_LOG}.gateway-migrated" ;;
+        *) if [ "$last" = 300 ] && [ ! -f "${FAKE_DOCKER_LOG}.gateway-migrated" ]; then echo legacy_port_in_use >&2; exit 1; fi ;;
+      esac
+    fi
+    if [ "$sub" = stop ]; then
+      case " ${FAKE_STOP_NO_EFFECT:-} " in *" $last "*) ;; *) echo "$last" >> "$stopped" ;; esac
+    fi
+    if [ "$sub" = up ]; then rm -f "$stopped"; fi
+    if [ "$sub" = ps ]; then
+      case " $* " in *" --status created "*) [ -z "${FAKE_PS_CREATED:-}" ] || echo "$FAKE_PS_CREATED"; exit 0 ;; esac
+      with_all=0
+      for arg in "$@"; do if [ "$arg" = -a ]; then with_all=1; fi; done
+      case " ${FAKE_PS_RUNNING:-} " in
+        *" $last "*)
+          if [ "$with_all" = 1 ] || ! grep -qx "$last" "$stopped" 2>/dev/null; then echo "id-$last"; fi ;;
+      esac
+    fi
+    exit 0 ;;
+  image)
+    # The pinned release image has not been downloaded yet.
+    case "$*" in *inspect*@sha256:*) if [ "${FAKE_IMAGE_MISSING:-0}" = 1 ]; then exit 1; fi ;; esac
+    case "$*" in *datacube.dev-deps*) if [ "${FAKE_IMAGE_LABEL:-}" = match ]; then echo "${DATACUBE_DEV_DEPS:-}"; else echo ''; fi; exit 0 ;; esac
+    echo sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    exit 0 ;;
+  inspect)
+    last=''
+    for arg in "$@"; do last=$arg; done
+    for item in ${FAKE_INSPECT_CODES:-}; do
+      if [ "${item%%=*}" = "$last" ]; then echo "${item#*=}"; exit 0; fi
+    done
+    echo 0
+    exit 0 ;;
+  ps)
+    [ -z "${FAKE_CONTAINERS:-}" ] || echo "$FAKE_CONTAINERS"
+    exit 0 ;;
+  volume)
+    if [ "$2" = create ]; then echo "$3"; exit 0; fi
+    if [ "${FAKE_VOLUME_EXISTS:-0}" = 1 ]; then exit 0; fi
+    case " ${FAKE_VOLUME_NAMES:-} " in *" $3 "*) exit 0 ;; esac
+    exit 1 ;;
+esac
+exit 0

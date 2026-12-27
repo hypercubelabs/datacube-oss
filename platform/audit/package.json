@@ -1,0 +1,16 @@
+{
+  "name": "@datacube/audit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test:db": "node --test --test-concurrency=1 \"test/pg/*.test.ts\""
+  },
+  "dependencies": {
+    "@datacube/contracts-ts": "0.0.0",
+    "@datacube/db": "0.0.0"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "purpose": "Closed product helper, bundled locked model, sequential processes, fictional texts",
+  "image": "python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+  "modelDigest": "sha256:a52437252fba15673d92085276554d23b4c95638fbb8b97dca83236ac03123a1",
+  "bundleTreeDigest": "sha256:8ca6c63e34cffd5ff933a122d22212d31c25f9aa963a3bdaad2693e20b4305d7",
+  "memoryLimit": 536870912,
+  "cpu": 1,
+  "offline": true,
+  "readonly": true,
+  "inputSha256": "e248adb7f196a611fecf95bd0480cd46702364955a144202c448d5275fbc56e4",
+  "workers": {
+    "semantic_worker.py": "851bce90b9406d47f9b385b5d56e9eab68bc49026e85922102705aa994b3310c",
+    "semantic_tokenizer.py": "791acf02140a1635508bfe2a406e774b2184cf6305e4dc85a2af7d4bd492a8b9",
+    "semantic_onnx.py": "ff90da2d1c379e2efc5b4d9298241483b69a244d640581fb491f90e9bde4317b"
+  },
+  "result": {
+    "vectors": 6,
+    "dimensions": 384,
+    "finite": true,
+    "normalized": true,
+    "tops": [
+      0,
+      1,
+      2
+    ],
+    "scores": [
+      [
+        0.5050799462665798,
+        -0.021275471327350585,
+        0.023461743920095594
+      ],
+      [
+        0.05993864410444927,
+        0.6514945177704847,
+        0.05828995323037109
+      ],
+      [
+        -0.11941441592961005,
+        0.08841511111564539,
+        0.6687420008267679
+      ]
+    ],
+    "scoreReferenceMaxDelta": 1.1102230246251565e-16,
+    "modelDigest": "sha256:a52437252fba15673d92085276554d23b4c95638fbb8b97dca83236ac03123a1",
+    "vectorSha256": "a4e8efec8daaffc6e1d3c5f5ac15183846b6c8f8565b50f89b2eb864fdb70a23",
+    "cgroupPeakBytes": 346968064
+  },
+  "wallSeconds": 16.668,
+  "exitCode": 0,
+  "oom": false,
+  "note": "Inference proof predates addition of the model license notice; model, tokenizer, pipeline and worker hashes are identical. Final bundle includes LICENSE-model.txt and is checked by the installer tree digest."
+}

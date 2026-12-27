@@ -1,0 +1,66 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildWorld, A, B, WS1 } from '../../../../api/test/pg/world.ts';
+import type { World } from '../../../../api/test/pg/world.ts';
+import { isValid } from '@datacube/contracts-ts';
+import type { Memory } from '@datacube/contracts-ts';
+let w: World;
+before(async () => { w = await buildWorld(); });
+after(async () => { if (w) {
+    assert.deepEqual(w.unexpected, []);
+    await w.close();
+} });
+const request = (scope = 'personal') => ({ scope, binding: null, text: 'Prefiro explicações em tabelas', reason: 'Preferência pedida pela pessoa', kind: 'preference', sources: [{ tenantId: A, workspaceId: WS1, kind: 'workspace', id: WS1, version: 'r1' }], explicitRequest: true });
+async function call(method: 'GET' | 'POST', url: string, body?: unknown, who = 'ana', headers: Record<string, string> = {}) {
+    const token = await w.token({ sub: who, tenant: who === 'zed' ? B : A, workspace: WS1 });
+    const response = await w.fastify.inject({ method, url, headers: { authorization: `Bearer ${token}`, ...(body !== undefined ? { 'content-type': 'application/json' } : {}), ...headers }, ...(body !== undefined ? { payload: JSON.stringify(body) } : {}) });
+    return { status: response.statusCode, body: JSON.parse(response.body), headers: response.headers };
+}
+test('public routes: identity before body, contract, personal scope, review, history, recall and forgetfulness', async () => {
+    const unauthenticated = await w.fastify.inject({ method: 'POST', url: '/v1/memories', headers: { 'content-type': 'application/json' }, payload: '{quebrado' });
+    assert.equal(unauthenticated.statusCode, 401);
+    assert.equal((await call('POST', '/v1/memories', request())).status, 400, 'mandatory idempotent key');
+    const created = await call('POST', '/v1/memories', request(), 'ana', { 'idempotency-key': 'api-memory-one' });
+    assert.equal(created.status, 201, JSON.stringify(created.body));
+    assert(isValid('Memory', created.body));
+    const memory = created.body as Memory, url = `/v1/memories/${memory.ref.id}`;
+    assert.equal(created.headers.etag, '"1"');
+    assert.equal((await call('GET', url)).status, 200);
+    assert.equal((await call('GET', url, undefined, 'bob')).status, 404);
+    assert.equal((await call('GET', url, undefined, 'zed')).status, 404);
+    assert.equal((await call('GET', '/v1/memories?scope=personal&limit=1')).body.items.length, 1);
+    assert.equal((await call('GET', '/v1/memories?tenant=tenant-b')).status, 400);
+    const history = await call('GET', `${url}/history`);
+    assert(isValid('MemoryHistory', history.body));
+    const recalled = await call('POST', '/v1/memories:recall', { query: 'explicações', scope: 'personal', binding: null, limit: 10 });
+    assert.equal(recalled.status, 200);
+    assert.equal(recalled.body.items[0]?.ref.id, memory.ref.id);
+    assert.equal((await call('POST', '/v1/memories:unknown', { query: 'explicações', scope: 'personal', binding: null, limit: 10 })).status, 404);
+    const command = { resources: [memory.ref], reason: 'user_request' };
+    assert.equal((await call('POST', `${url}/forget`, command, 'ana', { 'idempotency-key': 'api-forget' })).status, 400);
+    assert.equal((await call('POST', `${url}/forget`, command, 'ana', { 'idempotency-key': 'api-forget', 'if-match': '"2"' })).status, 409);
+    const forgotten = await call('POST', `${url}/forget`, command, 'ana', { 'idempotency-key': 'api-forget', 'if-match': '"1"' });
+    assert.equal(forgotten.status, 200);
+    assert(isValid('MemoryForgetReceipt', forgotten.body));
+    assert.equal((await call('GET', url)).status, 404);
+    assert.equal((await call('GET', `${url}/history`)).status, 404);
+    assert.equal((await call('POST', '/v1/memories', request(), 'ana', { 'idempotency-key': 'api-memory-one' })).status, 404);
+});
+test('Approve/reject only human dono/admin; no state or approval is accepted in the body', async () => {
+    const shared = { ...request('workspace'), text: 'Sempre explicar as decisões com contexto', kind: 'decision' };
+    const created = await call('POST', '/v1/memories', shared, 'ana', { 'idempotency-key': 'api-shared' });
+    assert.equal(created.status, 201);
+    assert.equal(created.body.state, 'pending');
+    const url = `/v1/memories/${created.body.ref.id}`;
+    assert.equal((await call('POST', `${url}/approve`, {}, 'ana', { 'idempotency-key': 'self-approve', 'if-match': '"1"' })).status, 403);
+    const approved = await call('POST', `${url}/approve`, {}, 'carol', { 'idempotency-key': 'admin-approve', 'if-match': '"1"' });
+    assert.equal(approved.status, 201, JSON.stringify(approved.body));
+    assert.equal(approved.body.state, 'active');
+    assert.equal((await call('POST', `${url}/reject`, { approved: true }, 'carol', { 'idempotency-key': 'bad-approve', 'if-match': '"1"' })).status, 400);
+    assert.equal((await call('POST', '/v1/memories', { ...shared, state: 'active' }, 'ana', { 'idempotency-key': 'overpost' })).status, 400);
+    const pending = await call('POST', '/v1/memories', { ...shared, text: 'Nunca esconder as fontes utilizadas' }, 'ana', { 'idempotency-key': 'api-reject' });
+    const rejected = await call('POST', `/v1/memories/${pending.body.ref.id}/reject`, {}, 'carol', { 'idempotency-key': 'admin-reject', 'if-match': '"1"' });
+    assert.equal(rejected.status, 201);
+    assert.equal(rejected.body.state, 'superseded');
+    assert.equal((await call('POST', '/v1/memories:recall', { query: 'esconder', scope: 'workspace', binding: null, limit: 10 })).body.items.length, 0);
+});

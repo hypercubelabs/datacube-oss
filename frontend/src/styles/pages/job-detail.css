@@ -1,0 +1,221 @@
+/* Documented Job details structure; responsive geometry is a local adaptation.
+   Reuses shared btn/text-link/icon-btn and theme tokens; no clairvoyant screenshot parity. */
+.job-detail-page{height:100%;min-width:0;overflow:auto;background:var(--surface);color:var(--text);padding:var(--s-6)}
+.job-detail-breadcrumb{display:flex;gap:var(--s-2);align-items:center;color:var(--text-2);margin-bottom:var(--s-3)}
+.job-detail-breadcrumb a{color:var(--accent)}
+.job-detail-header,.job-detail-title-form,.job-detail-title-form h1{display:flex;align-items:center;gap:var(--s-3)}
+.job-detail-title-form{width:100%;justify-content:space-between}.job-detail-title-form h1{margin:0;flex:1;min-width:0;font-size:var(--fs-2xl)}
+.job-detail-title-form h1 input{font:inherit;font-weight:600;border:1px solid transparent;background:transparent;color:inherit;min-width:0;width:100%;padding:var(--s-1)}
+.job-detail-title-form h1 input:hover{border-color:var(--border)}
+.job-detail-tabs{display:flex;border-bottom:1px solid var(--border);gap:var(--s-6);margin-top:var(--s-4)}
+.job-detail-tabs button{padding:var(--s-3) 0;border:0;border-bottom:2px solid transparent;color:var(--text-2);background:transparent;cursor:pointer}
+.job-detail-tabs button[aria-selected=true]{border-bottom-color:var(--primary);color:var(--text);font-weight:600}
+.job-detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 288px;min-height:480px}.job-detail-layout>[role=tabpanel]{min-width:0;padding:var(--s-6) var(--s-6) var(--s-6) 0}
+.job-detail-sidebar{padding:var(--s-6) 0 var(--s-6) var(--s-6);border-left:1px solid var(--border)}
+.job-detail-page h2{font-size:var(--fs-lg);margin:0 0 var(--s-4)}.job-detail-page h3{font-size:var(--fs);margin:0 0 var(--s-3)}
+.job-detail-sidebar dl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--s-3);margin:0}.job-detail-sidebar dt{color:var(--text-2)}.job-detail-sidebar dd{margin:0;overflow-wrap:anywhere}
+.job-detail-sidebar section{border-top:1px solid var(--divider);padding-top:var(--s-4);margin-top:var(--s-4)}
+.job-detail-section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s-4)}.job-detail-section-heading h2{margin:0}
+.job-detail-task-canvas{display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:flex-start;min-height:220px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-sm);padding:var(--s-6)}
+.job-detail-task-node{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--s-2);text-align:left;max-width:320px;min-width:160px;padding:var(--s-4);border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text);cursor:pointer}.job-detail-task-node span,.job-detail-task-node small{grid-column:2;color:var(--text-2);overflow-wrap:anywhere}.job-detail-task-node.selected{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.job-detail-empty{padding:var(--s-6);text-align:center;color:var(--text-2);width:100%}.job-detail-empty .job-detail-task-node{margin:var(--s-4) auto}
+.job-detail-card{border:1px solid var(--border);border-radius:var(--r-sm);padding:var(--s-4);margin-top:var(--s-6)}.job-detail-card footer{display:flex;justify-content:flex-end;gap:var(--s-2);margin-top:var(--s-4)}
+.job-detail-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4);margin-bottom:var(--s-4)}.job-detail-field{display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
+/* Fields use .form-control, shared with the website forms. */
+.job-detail-page :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.job-detail-pairs{display:grid;gap:var(--s-2)}.job-detail-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;gap:var(--s-2)}.job-detail-pair label{min-width:0}.job-detail-pairs>.text-link{justify-self:start}
+.job-detail-note{color:var(--text-2);font-size:var(--fs-xs);line-height:1.5}.job-detail-error{color:var(--red);overflow-wrap:anywhere}
+.job-detail-table-scroll{overflow:auto}.job-detail-runs{width:100%;border-collapse:collapse;white-space:nowrap}.job-detail-runs th,.job-detail-runs td{border-bottom:1px solid var(--divider);text-align:left;padding:var(--s-3);font-size:var(--fs)}.job-detail-runs th{font-weight:600;background:var(--surface-2)}
+@media(max-width:900px){.job-detail-layout{grid-template-columns:minmax(0,1fr)}.job-detail-layout>[role=tabpanel]{padding-right:0}.job-detail-sidebar{border-left:0;border-top:1px solid var(--border);padding-left:0}.job-detail-fields{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.job-detail-page{padding:var(--s-4)}.job-detail-title-form{align-items:flex-start;flex-direction:column}.job-detail-title-form h1{width:100%}.job-detail-task-canvas{padding:var(--s-3)}.job-detail-task-node{max-width:100%;width:100%}.job-detail-pair{grid-template-columns:minmax(0,1fr) 32px}.job-detail-pair label:first-child{grid-column:1}.job-detail-pair label:nth-child(2){grid-column:1}.job-detail-pair button{grid-column:2;grid-row:1/3;align-self:center}}
+
+main:has(>.job-detail-page){padding:0;}
+.job-detail-header{flex-wrap:wrap}.job-detail-title-form{flex:1}.job-detail-run-actions{display:flex;gap:8px}.job-detail-run-actions .btn{white-space:nowrap}
+
+.job-detail-task-node>.icon{grid-column:1;grid-row:1/3}.job-detail-task-node>strong{grid-column:2;min-width:0;overflow-wrap:anywhere}.job-detail-task-node>span:not(.icon),.job-detail-task-node>small{grid-column:2}
+/* Lot 8 (rule): Job (detail) with real structure: breadcrumb, title, tabs, canvas and side panel */
+.job-detail-page{display:flex;flex-direction:column;padding:0;overflow:hidden;background:var(--surface)}
+.job-detail-page>.job-detail-breadcrumb,.job-detail-page>.job-detail-header,.job-detail-page>.job-detail-error{margin-left:16px;margin-right:16px}
+.job-detail-breadcrumb{height:20px;margin:16px 16px 4px;gap:4px;line-height:20px}
+.job-detail-crumb-sep{display:inline-flex;color:var(--text-2)}.job-detail-crumb-sep .icon{width:13px;height:13px;transform:rotate(-90deg)}
+.job-detail-header{flex-wrap:nowrap;gap:8px;align-items:flex-start;min-height:34px;padding-bottom:16px}
+.job-detail-title-form{flex:1;min-width:0;justify-content:flex-start;gap:8px;align-items:center}
+.job-detail-title-form h1{flex:none;gap:8px;margin:2px 0 0;font-size:22px;line-height:28px;font-weight:600;align-items:center;width:auto}
+.job-detail-title-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:4px;background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--text-2)}
+.job-detail-title-icon .icon,.job-detail-title-icon .resource-type-icon{width:16px;height:16px}
+.job-detail-title-form h1 input{width:281px;height:28px;min-height:28px;padding:0;border:0;font-size:22px;line-height:28px;font-weight:600;border-radius:0}
+.job-detail-title-form h1 input:hover{border:0;background:transparent}
+.job-detail-title-form>.btn{margin-left:4px}
+.job-detail-feedback{display:inline-flex;align-items:center;gap:4px;line-height:20px}.job-detail-feedback .icon{width:16px;height:16px}
+.job-detail-run-actions{display:flex;align-items:center;gap:8px;margin-left:8px}
+.job-detail-run-actions>.icon-btn{width:32px;height:32px;color:var(--text-2)}
+.job-detail-split{display:inline-flex;gap:1px}.job-detail-split .btn:first-child{border-radius:4px 0 0 4px}.job-detail-split .btn:last-child{border-radius:0 4px 4px 0;width:32px;padding:4px 0;margin-left:-1px}
+.job-detail-tabs{margin:0 16px 16px;padding:0;border-bottom:1px solid var(--divider);gap:0;height:32px;box-sizing:border-box;align-items:flex-start;flex:none}
+.job-detail-tabs button{height:31px;padding:4px 0 7px;margin:0 16px 0 0;border:0;font-weight:600;line-height:20px;box-shadow:inset 0 -3px 0 transparent;color:var(--text-2)}
+.job-detail-tabs button[aria-selected=true]{box-shadow:inset 0 -3px 0 var(--accent);color:var(--text)}
+.job-detail-layout{flex:1;min-height:0;margin:0 16px 16px;gap:16px;grid-template-columns:minmax(0,1fr) clamp(320px,28vw,400px)}
+.job-detail-layout>[role=tabpanel]{padding:0;min-height:0;overflow:auto}
+.job-detail-tasks{position:relative;height:auto;min-height:100%;border:1px solid var(--divider);border-radius:8px;overflow:visible;display:flex;flex-direction:column}
+.job-detail-section-heading{margin:0}
+.job-detail-task-canvas{position:relative;flex:1 0 auto;min-height:220px;overflow:auto;border:0;border-radius:0;padding:16px;background-color:var(--surface);background-image:radial-gradient(circle,var(--divider) 1px,transparent 1px);background-size:20px 20px;display:flex;align-items:center;justify-content:center}
+.job-detail-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;width:auto;padding:16px;color:var(--text)}
+.job-detail-empty h2{font-size:22px;line-height:28px;font-weight:600;margin:0}
+.job-detail-empty-body{display:flex;flex-direction:column;align-items:stretch;margin-top:24px;width:350px;max-width:100%}
+.job-detail-task-card{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--divider);border-radius:8px;background:var(--surface);box-shadow:0 2px 3px -1px var(--ink-0000000d),0 1px 0 0 var(--ink-00000005);color:var(--text-2);text-align:left;margin-bottom:16px;box-sizing:border-box;height:50px}
+.job-detail-task-icon{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:4px;background:var(--surface-2,var(--ink-f4f4f1));flex:none}
+.job-detail-task-icon .icon,.job-detail-task-icon .resource-type-icon{width:16px;height:16px}
+.job-detail-task-text{display:flex;flex-direction:column;line-height:16px;min-width:0}.job-detail-task-text strong{color:var(--text);font-weight:600}
+.job-detail-or{display:flex;align-items:center;gap:16px;margin-bottom:16px;color:var(--text-2);height:18px}.job-detail-or i{flex:1;border-top:1px solid var(--divider)}
+.job-detail-empty-actions{display:flex;gap:8px;justify-content:center;margin:0 -14px}
+.job-detail-empty-actions .btn{gap:4px;white-space:nowrap}.job-detail-empty-actions .btn .icon{width:16px;height:16px}
+.job-detail-zoom{position:absolute;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:4px;padding:8px}
+.job-detail-zoom .icon-btn{width:32px;height:32px;border:1px solid var(--divider);border-radius:4px;background:var(--surface);color:var(--text-2);font-size:16px;line-height:1}
+.job-detail-sidebar{padding:0;border-left:0;overflow:auto;min-width:0}
+.job-detail-section{border-bottom:1px solid var(--divider);margin:0;padding:0}
+.job-detail-section-head{display:flex;align-items:center;gap:12px;margin:0;padding:6px 0;font-size:13px;line-height:20px;font-weight:600;min-height:32px;box-sizing:border-box}
+.job-detail-section-head .icon:last-child:not(:first-child){width:16px;height:16px;color:var(--text-2);margin-left:-4px}
+.job-detail-collapse{display:inline-flex;width:16px;height:16px;color:var(--text-2)}.job-detail-collapse .icon{width:16px;height:16px;transform:rotate(180deg)}
+.job-detail-section-body{padding:8px 16px 16px 28px}
+.job-detail-section-body p{margin:0 0 8px;line-height:20px}
+.job-detail-section-body dl{display:grid;grid-template-columns:138px minmax(0,1fr);gap:8px 0;align-items:center;margin:0}
+.job-detail-section-body dt{color:var(--text-2);display:flex;align-items:center;gap:4px;line-height:20px}.job-detail-section-body dt .icon{width:16px;height:16px}
+.job-detail-person{display:inline-flex;margin-right:4px;vertical-align:middle}.job-detail-person .icon{width:16px;height:16px;color:var(--text-2)}
+.job-detail-toggle{display:inline-flex;align-items:center;gap:8px}.job-detail-toggle i{display:inline-block;width:30px;height:18px;border-radius:9px;border:1px solid var(--border);position:relative}.job-detail-toggle i::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--text-2)}
+.job-detail-section-body .btn{min-height:24px;height:24px;padding:0 8px;line-height:20px}
+.job-detail-section-body .btn .icon{width:16px;height:16px;margin-right:4px}
+@media(max-width:900px){.job-detail-layout{grid-template-columns:44px minmax(0,1fr);gap:24px}.job-detail-empty-body{width:auto}.job-detail-empty-actions{flex-direction:column;margin:0}}
+.job-detail-section{border-top:0;padding-top:0;margin-top:0}
+.job-detail-section-body dt{flex-wrap:wrap;align-content:center}
+.job-detail-title-form{flex:1 1 0;overflow:hidden}
+.job-detail-title-form h1 input{flex:0 1 281px;min-width:11px}
+.job-detail-run-actions{flex:none}
+@media(max-width:900px){.job-detail-layout{grid-template-columns:32px minmax(0,1fr)}}
+@media(max-width:540px){.job-detail-title-form{flex-direction:row;align-items:center}.job-detail-title-form h1{width:auto;min-width:0}.job-detail-page{padding:0}}
+.job-detail-sidebar .job-detail-section{border-top:0;padding-top:0;margin-top:0}
+
+.job-detail-feedback{height:20px;padding:0}
+.job-detail-title-form{align-items:flex-start}.job-detail-title-form>.btn,.job-detail-title-form>.job-detail-feedback{margin-top:2px}
+.job-detail-section-body dl{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.job-detail-section-body{padding-bottom:24px}
+.job-detail-section-body p:empty{min-height:8px;margin:0 0 8px}
+.job-detail-section-body{padding:10px 16px 36px 28px}
+.job-detail-sidebar{position:relative}.job-detail-collapse-sidebar{position:absolute;top:4px;right:16px;width:24px;height:24px;color:var(--text-2)}
+.job-detail-section-body dd .icon-btn{width:24px;height:24px;margin-left:4px;vertical-align:middle}
+.job-detail-split .btn:disabled{background:var(--border);border-color:transparent;color:var(--tone-ffffff-6e7075);opacity:1}
+:root[data-theme="dark"] .job-detail-split .btn:disabled{background:var(--border);color:var(--tone-ffffff-6e7075)}
+@media(max-width:900px){.job-detail-task-canvas{align-items:flex-start;justify-content:flex-start;padding:0}.job-detail-empty{align-items:flex-start;padding:0;height:100%;justify-content:center}.job-detail-empty h2{width:0;text-align:left;overflow:visible}.job-detail-empty-body{width:350px}}
+.job-detail-section-body{padding-bottom:24px}
+.job-detail-section-body dd p{margin:-4px 0 8px}
+
+/* Lot 21: Jobs, create job: white background, favorite, empty panel and column details as in real. */
+.job-detail-task-canvas{background-image:radial-gradient(circle at 1.25px 1.25px,var(--divider) 1.25px,transparent 1.6px);background-size:8px 8px;background-position:-5px -5px}
+.job-detail-favorite{width:24px;height:24px;color:var(--text-2);flex:none}.job-detail-favorite .icon,.job-detail-favorite svg{width:16px;height:16px}.job-detail-favorite[aria-pressed=true]{color:var(--primary)}
+.job-detail-title-form h1 .job-detail-feedback{font-size:13px;font-weight:400}.job-detail-name-save{margin-left:4px}
+.job-detail-empty-sub{margin:0;font-size:12px;line-height:16px;color:var(--text-2)}.job-detail-empty-sub+.job-detail-empty-body{margin-top:24px}
+.job-detail-genie{border-color:var(--primary)}
+.job-detail-section-body dd .text-link .icon{width:12px;height:12px;margin-left:4px;vertical-align:-1px}
+.job-detail-toggle i{width:31px;height:18px;border-radius:999px;background:var(--divider);border-color:var(--border)}.job-detail-toggle i::after{left:0;top:-1px;width:18px;height:18px;background:var(--surface);border:1px solid var(--border);box-sizing:border-box}
+@media(max-width:900px){
+.job-detail-layout{grid-template-columns:33px minmax(0,1fr)}
+}
+@media(max-width:900px){
+}
+@media(max-width:900px){
+.job-detail-collapse-sidebar:disabled{opacity:1}
+.job-detail-task-canvas{align-items:center;justify-content:center;padding:0}
+.job-detail-empty{align-items:center;justify-content:center;padding:16px;height:100%;text-align:center}
+.job-detail-empty h2{width:auto;text-align:center;overflow:visible}
+.job-detail-empty-body{width:auto;max-width:none;align-items:center}
+.job-detail-empty-actions{flex-direction:column;margin:0;align-items:center}
+}
+@media(max-width:900px){.job-detail-empty{width:100%;min-width:0}}
+@media(max-width:900px){
+}
+.job-detail-field select:disabled,.job-detail-field input[readonly]{cursor:not-allowed;}
+
+/* DAT-101: parity with reference. Content ends at 21px of the right border (J1). */
+.job-detail-page>.job-detail-breadcrumb,.job-detail-page>.job-detail-header,.job-detail-page>.job-detail-error{margin-right:21px}
+.job-detail-tabs{margin-right:21px}.job-detail-layout{margin-right:21px}
+/* Simple title that turns field on click (J7). */
+.job-detail-title-text{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:transparent;padding:0;color:var(--text);font:inherit;font-size:22px;line-height:28px;font-weight:600;text-align:left;cursor:text}
+.job-detail-title-text:hover{text-decoration:underline dotted;text-underline-offset:4px}
+.job-detail-title-form h1 .job-detail-favorite:disabled{opacity:.5}
+/* Side panel: colletable sections, 28px lines, 28px indentation (J8). */
+.job-detail-section-head{padding:0}.job-detail-section-toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:32px;box-sizing:border-box;border:0;background:transparent;padding:6px 0;color:var(--text);font:inherit;font-weight:600;line-height:20px;text-align:left;cursor:pointer}
+.job-detail-section-toggle[aria-expanded="false"] .job-detail-collapse .icon{transform:rotate(0)}.job-detail-section-toggle .icon:last-child:not(:first-child){width:16px;height:16px;color:var(--text-2);margin-left:-4px}
+.job-detail-section-body[hidden]{display:none}
+.job-detail-sidebar .job-detail-section-body{padding:4px 16px 16px 28px}
+.job-detail-sidebar .job-detail-section-body dl{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;grid-auto-rows:minmax(28px,auto);align-items:center}
+.job-detail-sidebar .job-detail-section-body dt,.job-detail-sidebar .job-detail-section-body dd{min-height:28px;display:flex;align-items:center}.job-detail-sidebar .job-detail-section-body dd{flex-wrap:wrap;gap:0 4px}.job-detail-sidebar .job-detail-section-body dd p{margin:0}
+.job-detail-sidebar .job-detail-section-body .btn:disabled{cursor:not-allowed}
+.job-detail-toggle[aria-disabled="true"]{opacity:.6;cursor:not-allowed}
+/* Graph: Taskbar, Add task under graph, controls (J9). */
+.job-detail-task-bar{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px;border-bottom:1px solid var(--divider)}.job-detail-task-action{gap:4px;white-space:nowrap}.job-detail-task-action .icon{width:16px;height:16px}
+.job-detail-task-graph{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:center;max-width:100%;padding:16px 56px 56px 16px;box-sizing:border-box;transform:scale(var(--job-zoom,1));transform-origin:left top}
+.job-detail-canvas-actions{display:flex;gap:8px;padding:8px 16px;border-top:1px solid var(--divider)}.job-detail-canvas-actions .btn{gap:4px;white-space:nowrap}.job-detail-canvas-actions .icon{width:16px;height:16px}
+.job-detail-zoom .icon-btn .icon{width:16px;height:16px}.job-detail-zoom .icon-btn:disabled{opacity:.5;cursor:not-allowed}
+/* Task form in a column of 560px (J10). */
+.job-detail-task-editor{max-width:560px;margin:16px}.job-detail-task-editor .job-detail-fields{grid-template-columns:minmax(0,1fr)}
+.job-detail-task-editor .job-detail-field>span,.job-detail-task-editor h3{font-weight:600}.job-detail-required{color:inherit}
+.job-detail-form-section{margin-bottom:16px}.job-detail-segmented{display:inline-flex;margin-bottom:8px}.job-detail-segmented .jobs-filter-option{min-width:0;padding:0 16px;font:inherit;font-size:13px;cursor:pointer;background:transparent;color:var(--text)}.job-detail-segmented .jobs-filter-option:first-child{border-radius:4px 0 0 4px}.job-detail-segmented .jobs-filter-option:last-child{border-radius:0 4px 4px 0;margin-left:-1px}.job-detail-segmented .jobs-filter-option:disabled{opacity:.5;cursor:not-allowed}
+.job-detail-form-rows{display:grid;gap:12px;margin-bottom:8px}.job-detail-form-rows>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+/* Job Runs Tab (J11). */
+.job-detail-runs-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}.job-detail-runs-head h2{margin:0;font-size:22px;line-height:28px;font-weight:600}
+.job-detail-runs-before{display:flex;align-items:center;gap:8px;margin-left:auto}.job-detail-runs-before input{width:auto;min-width:200px}
+.job-detail-runs-head .runs-pagination{height:32px;padding:0}
+.job-detail-runs-empty{display:flex;flex-direction:column;align-items:center;gap:16px;padding:48px 16px;text-align:center}.job-detail-runs-empty h3{margin:0;font-size:18px;line-height:24px;font-weight:600}
+
+/* DAT-101: dialogs of the job settings, task states and the shared pieces they use. */
+.job-dlg{width:min(560px,calc(100vw - 32px));max-width:100%;max-height:calc(100dvh - 48px);overflow:auto;padding:0}.job-dlg .job-detail-card{border:0;margin:0;padding:var(--s-4)}.job-dlg h2{margin:0 0 var(--s-3);font-size:18px}.job-dlg h3{margin:var(--s-3) 0 var(--s-2);font-size:14px}.job-dlg .job-detail-note{color:var(--text-2);margin:0 0 var(--s-3)}.job-dlg small.job-detail-note{display:block;margin:var(--s-1) 0 0}
+.job-detail-check{display:flex;align-items:center;gap:var(--s-2);line-height:20px}.job-detail-check input{margin:0}.job-detail-radios{display:flex;flex-direction:column;gap:var(--s-2);margin-bottom:var(--s-3)}.job-detail-run-tasks{display:grid;gap:var(--s-2);margin-bottom:var(--s-3)}
+.job-detail-thresholds{display:grid;gap:var(--s-3);margin-bottom:var(--s-3)}.job-detail-threshold{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 32px;gap:var(--s-2);align-items:end}.job-detail-threshold .job-detail-field{margin:0}
+.job-detail-notify-row{border:1px solid var(--border);border-radius:var(--r-sm);padding:var(--s-3);margin:0 0 var(--s-3);min-width:0}.job-detail-notify-head{display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:var(--s-2);margin-bottom:var(--s-2)}.job-detail-notify-events{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4)}.job-detail-notify-mute{display:grid;gap:var(--s-2);margin-top:var(--s-3)}
+.job-detail-task-node.is-disabled{opacity:.6;border-style:dashed}.job-detail-task-node.is-dim{opacity:.3}.job-detail-task-search{display:block;padding:8px 16px}.job-detail-task-search input{width:240px;max-width:100%;height:32px;box-sizing:border-box;border:1px solid var(--border);border-radius:4px;padding:4px 8px;background:var(--surface);color:var(--text)}
+.job-detail-form-rows>div{display:flex;flex-direction:row;align-items:center;gap:var(--s-3)}.job-detail-form-rows>div>strong{flex:0 0 140px}.job-detail-form-rows>div>span{flex:1;color:var(--text-2);min-width:0}.job-detail-form-rows>div>.btn{margin-left:auto}
+.job-detail-runs-repair{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-2) 0}.job-detail-split .btn[data-a=jobDetailRunMenu]:not(:disabled){cursor:pointer}
+@media(max-width:540px){.job-detail-threshold{grid-template-columns:minmax(0,1fr) 32px}.job-detail-threshold .job-detail-field{grid-column:1}}
+.job-detail-pair-head{font-weight:600;color:var(--text-secondary,inherit)}.job-detail-pair-head span{min-width:0}
+@media(max-width:540px){.job-detail-pair-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px}}
+/* DAT-278 (JOB-08): Collected panel turns a narrow column with the button that reopens; JOB-02: parameters in JSON. */
+.job-detail-layout.is-sidebar-collapsed{grid-template-columns:minmax(0,1fr) 32px}
+.job-detail-sidebar.is-collapsed{overflow:visible;min-height:32px}.job-detail-sidebar.is-collapsed .job-detail-collapse-sidebar{right:4px}.job-detail-sidebar.is-collapsed .job-detail-collapse-sidebar .icon{transform:scaleX(-1)}
+@media(max-width:900px){.job-detail-layout.is-sidebar-collapsed{grid-template-columns:minmax(0,1fr)}.job-detail-sidebar.is-collapsed{min-height:32px}}
+.job-detail-json textarea{width:100%;box-sizing:border-box;font-family:var(--mono);font-size:12px;line-height:18px;resize:vertical}
+/* DAT-278 (JOB-03): loop fields in the task editor. */
+.job-detail-loop textarea{width:100%;font:inherit;font-family:var(--mono)}
+.job-detail-task-action[aria-pressed="true"]{background:var(--hover-bg)}
+/* Job deployed by a bundle (DAT-248 WSP-02): warning above the tabs, such as the reference. */
+.job-detail-bundle{display:flex;gap:var(--s-3);align-items:center;flex-wrap:wrap;margin:0 0 var(--s-3);padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--accent-soft);color:var(--text)}
+.job-detail-bundle p{margin:0;flex:1;min-width:240px;line-height:1.5}
+.job-detail-bundle a{color:var(--accent)}
+.job-detail-bundle.is-editable{background:var(--warning-soft);color:var(--warning)}
+.job-detail-task-bundle{margin:0 0 var(--s-3)}
+
+/* The task panel is the desktop scroll owner. In a narrow window, the entire
+   stack rolls in the layout without reducing the editor to a 33px column. */
+@media(max-width:900px){
+ .job-detail-layout,.job-detail-layout.is-sidebar-collapsed{grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;overflow:auto}
+ .job-detail-layout>[role=tabpanel],.job-detail-sidebar{overflow:visible}
+ .job-detail-tasks{min-height:0}
+}
+
+/* Property panel: contained width, partitions and breath with site tokens. */
+.job-detail-sidebar{border-left:1px solid var(--border)}
+.job-detail-sidebar .job-detail-section{border-bottom:1px solid var(--border)}
+.job-detail-sidebar .job-detail-section-head{background:var(--surface-2);border-bottom:1px solid var(--divider)}
+.job-detail-sidebar .job-detail-section-toggle{padding:8px 12px;gap:8px;min-height:36px}
+.job-detail-sidebar .job-detail-section:first-of-type .job-detail-section-toggle{padding-right:40px}
+.job-detail-sidebar .job-detail-section-body{padding:12px 16px}
+.job-detail-sidebar .job-detail-section-body dl{grid-template-columns:112px minmax(0,1fr);gap:8px 12px;align-items:start}
+.job-detail-sidebar .job-detail-section-body dt,.job-detail-sidebar .job-detail-section-body dd{min-width:0;min-height:24px;line-height:20px;overflow-wrap:anywhere}
+.job-detail-sidebar .job-detail-section-body dd{display:block}
+.job-detail-sidebar .job-detail-section-body>.btn{margin:4px 4px 0 0}
+.job-detail-collapse-sidebar{top:6px;right:8px}
+.job-detail-runs-head{flex-wrap:wrap}
+.job-detail-runs-before{flex-wrap:wrap;min-width:0}
+.job-detail-runs-before input{min-width:0;max-width:100%}
+@media(max-width:900px){.job-detail-sidebar{border-left:0}.job-detail-sidebar .job-detail-section-body dl{grid-template-columns:112px minmax(0,1fr)}}
+@media(max-width:540px){.job-detail-runs-before{margin-left:0;width:100%}.job-detail-runs-before input{width:100%}.job-detail-runs-head .runs-pagination{margin-left:auto}}
+
+/* Extensive values of properties (e.g., the trigger path) break on the side. */
+.job-detail-sidebar .job-detail-section-body{overflow-wrap:anywhere}

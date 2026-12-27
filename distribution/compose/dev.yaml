@@ -1,0 +1,56 @@
+# Dev mode (opt-in): Checkout code is connected to containers, read only, instead of copied to images. An update turns `git
+# pull` + `datacube up` without mounting image; images are only remade when changing dependencies (DATACUBE_DEV_DEPS, calculated
+# by CLI from package.json, package-lock.json, Dockerfiles and Adapters/). Connected by $DATACUBE_HOME/modo-dev
+# (`datacube dev on`); is an override on the explicit list of service/ files, never used alone.
+#
+# - node_modules does not come from checkout: it is in a volume per version of dependencies, filled by Docker himself from the image in
+#   first mount. New dependencies => new DATACUBE_DEV_DEPS => new volume, already with the contents of the new image.
+# - DATACUBE_DEV_COMMIT changes the configuration of services with each new commit, so Compose them and they read the new code.
+# - Data volumes, secrets, networks and limits are the same as normal installation.
+x-dev-env: &dev-env
+  DATACUBE_DEV_COMMIT: ${DATACUBE_DEV_COMMIT:?execute pelo CLI datacube}
+
+services:
+  api:
+    build:
+      labels:
+        datacube.dev-deps: ${DATACUBE_DEV_DEPS:?execute pelo CLI datacube}
+    environment: *dev-env
+    volumes:
+      - ${DATACUBE_SOURCE_ROOT:?execute pelo CLI datacube}/platform:/app:ro
+      - dev_api_modules:/app/node_modules:ro
+  bootstrap:
+    volumes:
+      - ${DATACUBE_SOURCE_ROOT:?execute pelo CLI datacube}/platform:/app:ro
+      - dev_api_modules:/app/node_modules:ro
+  dispatcher:
+    build:
+      labels:
+        datacube.dev-deps: ${DATACUBE_DEV_DEPS:?execute pelo CLI datacube}
+    environment: *dev-env
+    volumes: &dispatcher-code
+      - ${DATACUBE_SOURCE_ROOT:?execute pelo CLI datacube}/platform:/repo/platform:ro
+      - dev_dispatcher_modules:/repo/platform/node_modules:ro
+      - ${DATACUBE_SOURCE_ROOT:?execute pelo CLI datacube}/workers:/repo/workers:ro
+      - ${DATACUBE_SOURCE_ROOT:?execute pelo CLI datacube}/adapters:/repo/adapters:ro
+  socket-proxy:
+    # Only the hash of the code it loads (do not commit it): the proxy takes minutes to start and should not be recreated at each commit.
+    environment:
+      DATACUBE_DEV_PROXY_CODE: ${DATACUBE_DEV_PROXY_CODE:?execute pelo CLI datacube}
+    volumes: *dispatcher-code
+  # The screen comes from the built made on the computer (cli/tela.mjs), published in $DATACUBE_HOME/tela; /maps/ is copied from the image there by CLI.
+  gateway:
+    build:
+      target: gateway-dev
+    volumes:
+      - ${DATACUBE_HOME:?execute pelo CLI datacube}/tela:/usr/share/nginx/html:ro
+  runtime-init:
+    volumes: *dispatcher-code
+  runtime-register:
+    volumes: *dispatcher-code
+
+volumes:
+  dev_api_modules:
+    name: ${DATACUBE_PROJECT:-datacube}_dev_api_modules_${DATACUBE_DEV_DEPS:?execute pelo CLI datacube}
+  dev_dispatcher_modules:
+    name: ${DATACUBE_PROJECT:-datacube}_dev_dispatcher_modules_${DATACUBE_DEV_DEPS:?execute pelo CLI datacube}

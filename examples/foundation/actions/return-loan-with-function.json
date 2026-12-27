@@ -1,0 +1,24 @@
+{
+  "actionId": "example-return-loan-with-function",
+  "parameters": [
+    { "name": "loan", "kind": "object", "typeId": "example-loan", "required": true }
+  ],
+  "rules": [
+    {
+      "kind": "function",
+      "functionId": "ofn-exampleReturnLoan",
+      "version": "1.0.0",
+      "arguments": { "loan": { "parameter": "loan" } }
+    }
+  ],
+  "submissionCriteria": [
+    {
+      "condition": { "left": { "parameter": "loan", "property": "loan_status" }, "operator": "is not", "right": { "static": { "type": "string", "value": "Returned" } } },
+      "failureMessage": "This example loan was already returned."
+    }
+  ],
+  "separationOfDuties": false,
+  "proposalTtlSeconds": 900,
+  "approvalTtlSeconds": 300,
+  "timeoutSeconds": 30
+}

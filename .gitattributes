@@ -1,0 +1,14 @@
+# Migration checksums and locks depend on stable bytes: always LF, even in Windows checkout.
+platform/** text eol=lf
+# contracts-ts copies contracts/v1 byte a byte and contracts:check compares bytes: no conversion to CRLF.
+contracts/v1/** text eol=lf
+*.sql text eol=lf
+# Iceberg's requirements.lock has hashes per line and Python runs on Linux: always LF.
+adapters/** text eol=lf
+# The distribution test compares the adapter lock line to the F0 line line: both always in LF, also in Windows checkout.
+spikes/data/requirements.lock text eol=lf
+# F1 Gate (DAT-37): The suite runs on Linux (container) and the IC scripts are sh; always LF, also on Windows checkout.
+tests/** text eol=lf
+distribution/ci/portao/** text eol=lf
+distribution/compose/gate/** text eol=lf
+contracts/duplicate-limits.json text eol=lf

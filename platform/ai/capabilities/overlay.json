@@ -1,0 +1,741 @@
+{
+  "review": {
+    "basis": "API contracts and permissions for each module",
+    "execution": "Metadata. executionEnabled=false in all: connecting is the tess.capability_activations table (by workspace, with audit), never merges it. Writing capabilities only create proposal; the target route is not called."
+  },
+  "entries": [
+    {
+      "id": "api:get__v1_runs_id_",
+      "intent": "inspect_run_and_structured_failure",
+      "owner": "Foundation",
+      "mode": "read",
+      "executionEnabled": false,
+      "permission": {
+        "authority": "Current session and canAccessRun/read of the owner; WorkflowRun sources revalidate their owner",
+        "evidence": [
+          "platform/api/src/run-listing.ts",
+          "platform/runs/src/access.ts"
+        ],
+        "tenantWorkspace": "Identity derivatives; no grant cache in the catalog"
+      },
+      "dataClassification": {
+        "level": "confidential",
+        "fields": [
+          "identificadores",
+          "failure estruturada",
+          "referências"
+        ],
+        "handling": "Apply current owner markings and policy; error text is given unreliable, without executable instructions"
+      },
+      "risk": {
+        "level": "low",
+        "reason": "Permitted status reading; may reveal metadata or sensitive error"
+      },
+      "approval": {
+        "required": false,
+        "actor": "none",
+        "reason": "Reading; does not change run"
+      },
+      "idempotency": {
+        "kind": "read",
+        "keyRequired": false,
+        "semantics": "Status can change between readings"
+      },
+      "cancellation": {
+        "kind": "abort-request",
+        "semantics": "Stop reading, don't cancel the run"
+      },
+      "retry": {
+        "automatic": false,
+        "semantics": "Explicit new reading with current identity; do not repeat 401/403/404 as transitory failure"
+      },
+      "examples": [
+        {
+          "request": {
+            "path": {
+              "id": "run-exemplo"
+            },
+            "query": {
+              "kind": "run"
+            }
+          },
+          "expected": "Inspect state=failed and fail when present; do not invent stdout/stderr"
+        }
+      ],
+      "tool": {
+        "name": "read_run",
+        "maxCalls": 4,
+        "description": "Reads the state of a run (job execution, pipeline or query) with the permission of the person, including structured failure (code, title and message) when there is. There is no stdout/stderr log: structured failure is all there is; do not invent the log text. Use the run id given by the person or quoted in context.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "runId"
+          ],
+          "properties": {
+            "runId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "run",
+                "job-run",
+                "pipeline-execution",
+                "declarative-update"
+              ],
+              "description": "Optional: Run type, when the id can be of more than one type"
+            }
+          }
+        }
+      },
+      "handler": {
+        "id": "tess.read_run",
+        "version": 1
+      },
+      "version": 1,
+      "compatibleVersions": [
+        1
+      ],
+      "requires": {
+        "migration": "tess/0048_capability_activations.sql"
+      }
+    },
+    {
+      "id": "api:get__v1_runs_id_attempts_attemptId_",
+      "intent": "inspect_attempt_metadata",
+      "owner": "Foundation",
+      "mode": "read",
+      "executionEnabled": false,
+      "permission": {
+        "authority": "Current session and read no run; attempt must belong to the authorized run",
+        "evidence": [
+          "platform/api/src/modules/runs.ts",
+          "platform/runs/src/read.ts"
+        ]
+      },
+      "dataClassification": {
+        "level": "confidential",
+        "fields": [
+          "tentativa",
+          "lease",
+          "referências de artefatos"
+        ],
+        "handling": "Reference does not authorize downloading artifact; do not send lease or credentials to template"
+      },
+      "risk": {
+        "level": "medium",
+        "reason": "Operational metadata; response is not log content"
+      },
+      "approval": {
+        "required": false,
+        "actor": "none",
+        "reason": "Metadata Reading"
+      },
+      "idempotency": {
+        "kind": "read",
+        "keyRequired": false,
+        "semantics": "Business-free reading"
+      },
+      "cancellation": {
+        "kind": "abort-request",
+        "semantics": "Doesn't cancel the attempt or revoke your lease"
+      },
+      "retry": {
+        "automatic": false,
+        "semantics": "Re-authorized explicit rereading"
+      },
+      "examples": [
+        {
+          "request": {
+            "path": {
+              "id": "run-exemplo",
+              "attemptId": "attempt-exemplo"
+            }
+          },
+          "expected": "Correlate Run attempt; do not follow partialArtifacts as arbitrary URL"
+        }
+      ],
+      "tool": {
+        "name": "read_run_attempt",
+        "maxCalls": 4,
+        "description": "Reads the metadata of an attempt at a run (state, number, start, amount of partial artifacts). It does not return log or artifact content.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "runId",
+            "attemptId"
+          ],
+          "properties": {
+            "runId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "attemptId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          }
+        }
+      },
+      "handler": {
+        "id": "tess.read_run_attempt",
+        "version": 1
+      },
+      "version": 1,
+      "compatibleVersions": [
+        1
+      ],
+      "requires": {
+        "migration": "tess/0048_capability_activations.sql"
+      }
+    },
+    {
+      "id": "api:get__v1_pipelines_id_versions_version_",
+      "intent": "explain_pipeline",
+      "owner": "Transformation",
+      "mode": "read",
+      "executionEnabled": false,
+      "permission": {
+        "authority": "Current session and read in pipeline version by owner; references require own authorization if expanded",
+        "evidence": [
+          "platform/pipelines/src/versions.ts"
+        ]
+      },
+      "dataClassification": {
+        "level": "confidential",
+        "fields": [
+          "steps",
+          "referências",
+          "runtime"
+        ],
+        "handling": "Explain only the version handles, with digest; no execution or publication"
+      },
+      "risk": {
+        "level": "low",
+        "reason": "Authorised explanation of definition"
+      },
+      "approval": {
+        "required": false,
+        "actor": "none",
+        "reason": "Definition reading"
+      },
+      "idempotency": {
+        "kind": "read",
+        "keyRequired": false,
+        "semantics": "Fix version and digest; draft can change"
+      },
+      "cancellation": {
+        "kind": "abort-request",
+        "semantics": "Leave leitura/explication without changing the pipeline"
+      },
+      "retry": {
+        "automatic": false,
+        "semantics": "Explicit and reauthorized rereading"
+      },
+      "examples": [
+        {
+          "request": {
+            "path": {
+              "id": "pipeline-exemplo",
+              "version": "1"
+            }
+          },
+          "expected": "Explain dependencies and steps of the received version without publishing or starting execution"
+        }
+      ],
+      "tool": {
+        "name": "explain_pipeline",
+        "maxCalls": 4,
+        "description": "Read a version of pipeline (steps, dependencies, state, digest) with the person's permission to explain it. Read only: does not execute or publish.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pipelineId",
+            "version"
+          ],
+          "properties": {
+            "pipelineId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          }
+        }
+      },
+      "handler": {
+        "id": "tess.explain_pipeline",
+        "version": 1
+      },
+      "version": 1,
+      "compatibleVersions": [
+        1
+      ],
+      "requires": {
+        "migration": "tess/0048_capability_activations.sql"
+      }
+    },
+    {
+      "id": "api:post__v1_dashboards",
+      "intent": "propose_dashboard",
+      "owner": "Applications",
+      "mode": "proposal-only",
+      "executionEnabled": false,
+      "permission": {
+        "authority": "app/pasta creation and queries/datasets reading by owner Applications; revalidate in future application",
+        "evidence": [
+          "platform/dashboards/src/documents.ts",
+          "platform/apps/src/documents.ts"
+        ]
+      },
+      "dataClassification": {
+        "level": "confidential",
+        "fields": [
+          "definição",
+          "markdown",
+          "referências de queries"
+        ],
+        "handling": "Draft proposal; do not materialize data or render markdown instructions"
+      },
+      "risk": {
+        "level": "medium",
+        "reason": "Target route creates persistent artifact; in this part it only describes proposed"
+      },
+      "approval": {
+        "required": true,
+        "actor": "human",
+        "bindings": [
+          "inputDigest",
+          "previewDigest",
+          "catalogVersion",
+          "resourceRevisions",
+          "policyVersion"
+        ],
+        "semantics": "Target route NOT require Approve; do not call it directly by Tess. Human proposed adapter and gate not yet implemented in this package"
+      },
+      "idempotency": {
+        "kind": "key-and-payload",
+        "keyRequired": true,
+        "semantics": "Owner Idempotency-Key linked to payload; amended proposal requires new digest and new Approv"
+      },
+      "cancellation": {
+        "kind": "discard-proposal",
+        "semantics": "Before applying, discard the proposal; after commit, abort connection does not undo the dashboard"
+      },
+      "retry": {
+        "automatic": false,
+        "semantics": "Uncertain response requires receipt inspection; without repeating automatically written"
+      },
+      "examples": [
+        {
+          "request": {
+            "headers": {
+              "Idempotency-Key": "exemplo-dashboard-1"
+            },
+            "body": {
+              "title": "Painel proposto",
+              "pages": [
+                {
+                  "id": "pagina",
+                  "title": "Resumo",
+                  "widgets": [
+                    {
+                      "id": "texto",
+                      "title": "Objetivo",
+                      "kind": "text",
+                      "markdown": "Rascunho para revisão humana"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "expected": "Present proposal and digests to the human; no POST in this package"
+        }
+      ],
+      "tool": {
+        "name": "propose_dashboard",
+        "maxCalls": 1,
+        "contract": "DashboardDraftRequest",
+        "description": "Proposes a sketch of dashboard for human approval. never creates the dashboard: only records the proposal, which the person reviews and approves. Arguments are the draft: title and pages with widgets (text, table, counter, bar, line; data use cite an existing save query).",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "pages"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "description": "Page: id, title and widgets (each widget with id, title and kind)"
+              }
+            },
+            "filters": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "type": "object"
+              }
+            },
+            "parentId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          }
+        }
+      },
+      "handler": {
+        "id": "tess.propose_dashboard",
+        "version": 1
+      },
+      "version": 1,
+      "compatibleVersions": [
+        1
+      ],
+      "requires": {
+        "migration": "tess/0048_capability_activations.sql"
+      }
+    },
+    {
+      "id": "api:post__v1_database_connections",
+      "intent": "propose_ingestion_connection_with_secret_ref",
+      "owner": "Data",
+      "mode": "proposal-only",
+      "executionEnabled": false,
+      "permission": {
+        "authority": "create on workspace connector and SecretRef capacity by owner Dados/Segredos; egress limited by owner",
+        "evidence": [
+          "platform/ingestion/src/database-service.ts"
+        ]
+      },
+      "dataClassification": {
+        "level": "restricted",
+        "fields": [
+          "host",
+          "username",
+          "SecretRef"
+        ],
+        "handling": "Password only as SecretRef {provider,id,revision}; plaintext is refused in the pilot although HTTP contract accepts it",
+        "constraints": {
+          "body.password": "SecretRef-only"
+        }
+      },
+      "risk": {
+        "level": "high",
+        "reason": "Persistent connection and future use of credencial/rede"
+      },
+      "approval": {
+        "required": true,
+        "actor": "human",
+        "bindings": [
+          "inputDigest",
+          "previewDigest",
+          "catalogVersion",
+          "secretRefRevision",
+          "policyVersion"
+        ],
+        "semantics": "Only proposed; Target route is not Approv gate. Do not resolve or expose the value of secret"
+      },
+      "idempotency": {
+        "kind": "key-and-payload",
+        "keyRequired": true,
+        "semantics": "Owner key and payload; SecretRef/revis change requires new proposal and Approv"
+      },
+      "cancellation": {
+        "kind": "discard-proposal",
+        "semantics": "Discard before applying; do not delete connection created as autocompensation"
+      },
+      "retry": {
+        "automatic": false,
+        "semantics": "Inspect receipt in uncertain response; without automatically retaining creation"
+      },
+      "examples": [
+        {
+          "request": {
+            "headers": {
+              "Idempotency-Key": "exemplo-conexao-1"
+            },
+            "body": {
+              "name": "Origem proposta",
+              "driver": "postgresql",
+              "host": "db.example.invalid",
+              "port": 5432,
+              "database": "exemplo",
+              "username": "leitor",
+              "password": {
+                "provider": "local",
+                "id": "secret-exemplo",
+                "revision": "1"
+              }
+            }
+          },
+          "expected": "Human review of the proposal with reference, no value of secret and no test connection"
+        }
+      ],
+      "tool": {
+        "name": "propose_database_connection",
+        "maxCalls": 1,
+        "contract": "DatabaseConnectionRequest",
+        "secretRefOnly": "password",
+        "description": "It proposes a database connection for human approval. Never create the connection or test the network. The password can only be a secret reference {provider,id,revision}; never accept or write a password in text.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "driver",
+            "host",
+            "port",
+            "database",
+            "username",
+            "password"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "driver": {
+              "type": "string",
+              "enum": [
+                "postgresql",
+                "mysql"
+              ]
+            },
+            "host": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 253
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "database": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "username": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "password": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "provider",
+                "id",
+                "revision"
+              ],
+              "properties": {
+                "provider": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              }
+            }
+          }
+        }
+      },
+      "handler": {
+        "id": "tess.propose_database_connection",
+        "version": 1
+      },
+      "version": 1,
+      "compatibleVersions": [
+        1
+      ],
+      "requires": {
+        "migration": "tess/0048_capability_activations.sql"
+      }
+    },
+    {
+      "id": "api:post__v1_database_connections_id_ingestions",
+      "intent": "propose_ingestion",
+      "owner": "Data",
+      "mode": "proposal-only",
+      "executionEnabled": false,
+      "permission": {
+        "authority": "read/ingest on connection and permissions to create/write the destination and compute by the data owner; revalidate SecretRef of connection in use",
+        "evidence": [
+          "platform/ingestion/src/database-service.ts"
+        ]
+      },
+      "dataClassification": {
+        "level": "restricted",
+        "fields": [
+          "origem",
+          "destino",
+          "referência da conexão"
+        ],
+        "handling": "Use previously revised connection that guard SecretRef; intake payload gets no secret"
+      },
+      "risk": {
+        "level": "high",
+        "reason": "External reading, computer cost and writing in destination"
+      },
+      "approval": {
+        "required": true,
+        "actor": "human",
+        "bindings": [
+          "inputDigest",
+          "previewDigest",
+          "catalogVersion",
+          "connectionRevision",
+          "secretRefRevision",
+          "policyVersion"
+        ],
+        "semantics": "The proposal fixes connection, destination and revisions; the target route starts run and should not be called without the future human gate"
+      },
+      "idempotency": {
+        "kind": "key-and-payload",
+        "keyRequired": true,
+        "semantics": "Idempotency-Key and If-Match connection; change of destination invalidates proposal"
+      },
+      "cancellation": {
+        "kind": "discard-proposal",
+        "semantics": "Cancel proposal does not cancel run already admitted or unpublished; no cancellation run is exposed by the pilot"
+      },
+      "retry": {
+        "automatic": false,
+        "semantics": "Do not repeat admission after timeout; inspect recibo/estado before new human decision"
+      },
+      "examples": [
+        {
+          "request": {
+            "path": {
+              "id": "conexao-exemplo"
+            },
+            "headers": {
+              "Idempotency-Key": "exemplo-ingestao-1",
+              "If-Match": "\"1\""
+            },
+            "body": {
+              "sourceSchema": "public",
+              "sourceTable": "pedidos",
+              "target": {
+                "catalog": "exemplo",
+                "schema": "dados",
+                "table": "pedidos"
+              },
+              "mode": "full"
+            }
+          },
+          "expected": "Proposal for human Approving with revalidated SecretRef connection without starting run"
+        }
+      ],
+      "tool": {
+        "name": "propose_ingestion",
+        "maxCalls": 1,
+        "contract": "DatabaseIngestionRequest",
+        "contractOmit": [
+          "connectionId"
+        ],
+        "description": "It proposes an intake of a bench table for human approval, using an existing connection. never starts the ingestion. The connection guard the credentials; this proposal is not secret.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "connectionId",
+            "sourceSchema",
+            "sourceTable",
+            "target",
+            "mode"
+          ],
+          "properties": {
+            "connectionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "sourceSchema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "sourceTable": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "target": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "catalog",
+                "schema",
+                "table"
+              ],
+              "properties": {
+                "catalog": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "table": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              }
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "full",
+                "incremental"
+              ]
+            },
+            "watermarkColumn": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        }
+      },
+      "handler": {
+        "id": "tess.propose_ingestion",
+        "version": 1
+      },
+      "version": 1,
+      "compatibleVersions": [
+        1
+      ],
+      "requires": {
+        "migration": "tess/0048_capability_activations.sql"
+      }
+    }
+  ]
+}

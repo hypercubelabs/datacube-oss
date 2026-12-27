@@ -1,0 +1,30 @@
+services:
+  dashboard-renderer:
+    build:
+      context: ../../..
+      dockerfile: distribution/dashboard-renderer.Dockerfile
+    image: datacube-dashboard-renderer:local
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    network_mode: none
+    read_only: true
+    tmpfs: ["/tmp:size=128m,mode=1777"]
+    volumes: [dashboard_renderer:/renderer]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 384m
+    memswap_limit: 384m
+    pids_limit: 192
+    cpus: 1.0
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: "2"}
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('node:http').get({socketPath:'/renderer/dashboard.sock',path:'/ready'},r=>process.exit(r.statusCode===204?0:1)).on('error',()=>process.exit(1))"]
+      interval: 20s
+      timeout: 3s
+      retries: 3
+volumes:
+  dashboard_renderer:
+networks: {}

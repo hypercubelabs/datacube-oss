@@ -1,0 +1,71 @@
+import {phrase} from '../core/i18n.js';
+const TYPES=new Set(['source','filter','select','rename','sort','limit','aggregate','output','join','combine','sql']);
+// DAT-281 (VDP-03/04): Join (two entries), Combine (2 to 8) and Code (1 to 8, SELECT on the entries by name). The server compiles and rechecks.
+export const MULTI_INPUT=Object.freeze({join:2,combine:8,sql:8});
+const CODE_TYPES=['integer','decimal','double','boolean','string','date','timestamp','binary'];
+/** Table name of a Code entry, equal to that of the server: Aggregate 2 -> aggregate_2. */
+export const codeAlias=name=>{const v=String(name??'').trim().toLowerCase().replace(/[^a-z0-9_]+/g,'_').replace(/^_+|_+$/g,'').slice(0,64);return /^[a-z_][a-z0-9_]*$/.test(v)?v:'';};
+const codeColumn=value=>plain(value)&&Object.keys(value).every(key=>['name','type','precision','scale','timezone'].includes(key))&&typeof value.name==='string'&&/^[A-Za-z_][A-Za-z0-9_]{0,63}$/.test(value.name)&&CODE_TYPES.includes(value.type)&&(value.type!=='decimal'||Number.isInteger(value.precision)&&Number.isInteger(value.scale)&&value.precision>=1&&value.precision<=38&&value.scale>=0&&value.scale<=value.precision);
+/** Columns that the Code Preview returned in document format; null with the reason when one does not fit. */
+export function codeColumns(schema){const out=[];for(const c of schema||[]){if(typeof c?.name!=='string'||!/^[A-Za-z_][A-Za-z0-9_]{0,63}$/.test(c.name))return {error:'name',column:String(c?.name??'')};if(!CODE_TYPES.includes(c.type))return {error:'type',column:c.name};out.push({name:c.name,type:c.type,...(c.type==='decimal'?{precision:c.precision,scale:c.scale}:{}),...(c.type==='timestamp'&&c.timezone?{timezone:c.timezone}:{})});}if(!out.length||out.length>64||new Set(out.map(c=>c.name)).size!==out.length)return {error:'name',column:''};return {columns:out};}
+const plain=value=>!!value&&typeof value==='object'&&!Array.isArray(value)&&Object.getPrototypeOf(value)===Object.prototype;
+const identifier=value=>typeof value==='string'&&/^[A-Za-z_][A-Za-z0-9_]{0,63}$/.test(value)&&!['__proto__','constructor','prototype'].includes(value);
+const opaqueId=value=>typeof value==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(value)&&!['__proto__','constructor','prototype'].includes(value);
+const finite=value=>typeof value==='number'&&Number.isFinite(value);
+const clone=value=>structuredClone(value);
+const safeArray=(value,limit=64)=>Array.isArray(value)&&value.length<=limit;
+const safeJson=value=>{
+ const active=new Set(),bad=new Set(['__proto__','constructor','prototype']);let visited=0;
+ function check(v,depth){if(depth>20||++visited>10000)return false;if(v===null||typeof v==='string'||typeof v==='boolean')return true;if(typeof v==='number')return Number.isFinite(v);if(typeof v!=='object'||active.has(v)||!Array.isArray(v)&&!plain(v))return false;active.add(v);const keys=Reflect.ownKeys(v);if(keys.some(k=>typeof k!=='string'||bad.has(k)))return false;if(Array.isArray(v)&&v.length>10000)return false;const expected=Array.isArray(v)?Array.from({length:v.length},(_,i)=>String(i)):keys;if(Array.isArray(v)&&(keys.length!==v.length+1||expected.some(k=>!Object.hasOwn(v,k))))return false;for(const k of expected){const d=Object.getOwnPropertyDescriptor(v,k);if(!d||!d.enumerable||!Object.hasOwn(d,'value')||!check(d.value,depth+1))return false;}active.delete(v);return true;}
+ try{return check(value,0)&&JSON.stringify(value).length<=50000;}catch{return false;}
+};
+const freeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.freeze(value);for(const child of Object.values(value))freeze(child);}return value;};
+export const VISUAL_PREP_SAMPLE=freeze(Array.from({length:12},(_,index)=>({id:index+1,region:['North','South','East'][index%3],category:['A','B'][index%2],amount:(index+1)*10,active:index%2===0})));
+const baseSchema=Object.freeze([{name:'id',type:'number'},{name:'region',type:'string'},{name:'category',type:'string'},{name:'amount',type:'number'},{name:'active',type:'boolean'}]);
+const fail=message=>{throw Error(message||phrase('Invalid visual preparation document.'));};
+const unique=values=>new Set(values).size===values.length;
+/** Operator that has not yet chosen table or column: valid in draft, does not rotate (DAT-344). */
+export function unfinishedNode(value){const c=value?.config||{};switch(value?.type){case 'source':return !c.sample;case 'filter':case 'sort':return !c.column;case 'select':return !c.columns?.length;case 'rename':return !c.from||!c.to;case 'aggregate':return !c.column||!c.as;case 'join':return !c.leftKeys?.length||!c.rightKeys?.length;default:return false;}}
+function node(value,draft=false){
+ if(!plain(value)||!opaqueId(value.id)||!TYPES.has(value.type)||typeof value.name!=='string'||value.name.length>128||!plain(value.config)||!plain(value.position)||!finite(value.position.x)||!finite(value.position.y)||Math.abs(value.position.x)>100000||Math.abs(value.position.y)>100000)fail();
+ const allowed={source:['sample'],filter:['column','operator','value'],select:['columns'],rename:['from','to'],sort:['column','direction'],limit:['count'],aggregate:['groupBy','column','operation','as'],output:['destination'],join:['joinType','leftKeys','rightKeys','matchCase'],combine:['operation','strategy','byName','allowMissing'],sql:['sql','columns']}[value.type];if(Object.keys(value.config).some(key=>!allowed.includes(key)))fail();
+ const c=value.config,named=v=>identifier(v)||draft&&v==='';if(value.type==='source'&&c.sample!=='local-sample'&&!(draft&&c.sample==='')&&!(typeof c.sample==='string'&&/^[a-z0-9][a-z0-9_]{0,62}\.[a-z0-9][a-z0-9_]{0,62}\.[a-z0-9][a-z0-9_]{0,62}$/.test(c.sample)))fail();
+ if(value.type==='filter'&&(!named(c.column)||!['equals','notEquals','gt','lt','contains'].includes(c.operator)||!['string','number','boolean'].includes(typeof c.value)||typeof c.value==='number'&&!finite(c.value)||['gt','lt'].includes(c.operator)&&(!finite(c.value))))fail();
+ if(value.type==='select'&&(!safeArray(c.columns)||!draft&&!c.columns.length||c.columns.some(column=>!identifier(column))||!unique(c.columns)))fail();
+ if(value.type==='rename'&&(!named(c.from)||!named(c.to)||c.from===c.to&&c.from!==''))fail();
+ if(value.type==='sort'&&(!named(c.column)||!['asc','desc'].includes(c.direction)))fail();
+ if(value.type==='limit'&&(!Number.isInteger(c.count)||c.count<0||c.count>10000))fail();
+ if(value.type==='aggregate'&&(!safeArray(c.groupBy)||c.groupBy.some(column=>!identifier(column))||!unique(c.groupBy)||!named(c.column)||!['sum','count','average'].includes(c.operation)||!named(c.as)||c.groupBy.includes(c.as)||c.column===c.as&&c.as!==''))fail();
+ if(value.type==='output'&&c.destination!==undefined&&(typeof c.destination!=='string'||c.destination.length>128||/[\u0000-\u001f]/.test(c.destination)))fail();
+ if(value.type==='join'&&(!['inner','left','right','full'].includes(c.joinType)||[c.leftKeys,c.rightKeys].some(keys=>!safeArray(keys,16)||!draft&&!keys.length||keys.some(column=>!identifier(column))||!unique(keys))||c.leftKeys.length!==c.rightKeys.length||c.matchCase!==undefined&&typeof c.matchCase!=='boolean'))fail();
+ if(value.type==='combine'&&(!['union','intersect','except'].includes(c.operation)||!['distinct','all'].includes(c.strategy)||typeof c.byName!=='boolean'||typeof c.allowMissing!=='boolean'||c.operation!=='union'&&(c.byName||c.allowMissing)||c.allowMissing&&!c.byName))fail();
+ if(value.type==='sql'&&(typeof c.sql!=='string'||!c.sql.trim()||c.sql.length>8000||c.columns!==undefined&&(!safeArray(c.columns)||!c.columns.length||!c.columns.every(codeColumn)||!unique(c.columns.map(column=>column.name)))))fail();
+ return value;
+}
+export function validateVisualDocument(document,{draft=true}={}){
+ if(!plain(document)||!safeJson(document)||!safeArray(document.nodes,40)||!safeArray(document.edges,64))fail();const ids=new Set();for(const value of document.nodes){node(value,draft);if(ids.has(value.id))fail(phrase('Visual preparation node identity is ambiguous.'));ids.add(value.id);}
+ const edges=new Set(),incoming=new Map(document.nodes.map(value=>[value.id,0])),outgoing=new Map(document.nodes.map(value=>[value.id,[]]));for(const edge of document.edges){if(!plain(edge)||!opaqueId(edge.id)||typeof edge.source!=='string'||typeof edge.target!=='string'||!ids.has(edge.source)||!ids.has(edge.target)||edge.source===edge.target||edges.has(edge.id))fail();edges.add(edge.id);incoming.set(edge.target,incoming.get(edge.target)+1);outgoing.get(edge.source).push(edge.target);}
+ for(const value of document.nodes){const count=incoming.get(value.id),most=value.type==='source'?0:MULTI_INPUT[value.type]??1,least=value.type==='source'?0:value.type==='join'||value.type==='combine'?2:1;if(count>most||!draft&&count<least)fail(phrase('Visual preparation inputs are invalid.'));}
+ const visiting=new Set(),visited=new Set();function walk(id){if(visiting.has(id))fail(phrase('Visual preparation graph contains a cycle.'));if(visited.has(id))return;visiting.add(id);for(const target of outgoing.get(id))walk(target);visiting.delete(id);visited.add(id);}for(const id of ids)walk(id);return clone(document);
+}
+function schema(rows,prior=baseSchema){return rows.length?Object.keys(rows[0]).map(name=>({name,type:typeof rows[0][name]==='number'?'number':typeof rows[0][name]==='boolean'?'boolean':'string'})):clone(prior);}
+function assertColumn(columns,column){if(!columns.some(value=>value.name===column))fail(phrase('Visual preparation references an unavailable column.'));}
+function apply(value,input){const prior=input?.columns||baseSchema,rows=clone(input?.rows??VISUAL_PREP_SAMPLE),c=value.config;if(value.type==='source'&&value.config.sample!=='local-sample'||MULTI_INPUT[value.type])fail(phrase('Catalog sources require server execution.'));if(value.type==='source')return {rows:clone(VISUAL_PREP_SAMPLE),columns:clone(baseSchema)};
+ if(value.type==='filter'){assertColumn(prior,c.column);const type=prior.find(v=>v.name===c.column).type;if(['gt','lt'].includes(c.operator)&&type!=='number')fail(phrase('Visual preparation comparison requires a numeric column.'));return {rows:rows.filter(row=>c.operator==='equals'?row[c.column]===c.value:c.operator==='notEquals'?row[c.column]!==c.value:c.operator==='gt'?row[c.column]>c.value:c.operator==='lt'?row[c.column]<c.value:String(row[c.column]).toLowerCase().includes(String(c.value).toLowerCase())),columns:clone(prior)};}
+ if(value.type==='select'){c.columns.forEach(column=>assertColumn(prior,column));return {rows:rows.map(row=>Object.fromEntries(c.columns.map(column=>[column,row[column]]))),columns:prior.filter(column=>c.columns.includes(column.name))};}
+ if(value.type==='rename'){assertColumn(prior,c.from);if(prior.some(column=>column.name===c.to))fail(phrase('Visual preparation cannot overwrite an existing column.'));return {rows:rows.map(row=>{const next={...row,[c.to]:row[c.from]};delete next[c.from];return next;}),columns:prior.map(column=>column.name===c.from?{...column,name:c.to}:column)};}
+ if(value.type==='sort'){assertColumn(prior,c.column);return {rows:rows.sort((a,b)=>String(a[c.column]).localeCompare(String(b[c.column]),undefined,{numeric:true})*(c.direction==='asc'?1:-1)),columns:clone(prior)};}
+ if(value.type==='limit')return {rows:rows.slice(0,c.count),columns:clone(prior)};
+ if(value.type==='aggregate'){assertColumn(prior,c.column);c.groupBy.forEach(column=>assertColumn(prior,column));const numeric=prior.find(column=>column.name===c.column)?.type==='number';if(['sum','average'].includes(c.operation)&&!numeric)fail(phrase('Visual preparation aggregation requires a numeric column.'));const groups=new Map();for(const row of rows){const key=JSON.stringify(c.groupBy.map(column=>row[column]));if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);}const output=[...groups.values()].map(group=>{const values=group.map(row=>row[c.column]);const total=values.reduce((sum,current)=>sum+Number(current),0);const result=c.operation==='count'?group.length:c.operation==='sum'?total:total/group.length;if(!finite(result))fail(phrase('Visual preparation aggregation overflow.'));return {...Object.fromEntries(c.groupBy.map(column=>[column,group[0][column]])),[c.as]:result};});return {rows:output,columns:[...prior.filter(column=>c.groupBy.includes(column.name)),{name:c.as,type:'number'}]};}
+ return {rows,columns:clone(prior)};
+}
+export function executeVisualDocument(document){const valid=validateVisualDocument(document,{draft:false}),byId=new Map(valid.nodes.map(value=>[value.id,value])),parents=new Map(valid.nodes.map(value=>[value.id,[]]));for(const edge of valid.edges)parents.get(edge.target).push(edge.source);const memo=new Map();function run(id){if(memo.has(id))return memo.get(id);const parent=parents.get(id)[0],result=apply(byId.get(id),parent?run(parent):undefined);memo.set(id,result);return result;}return {nodes:valid.nodes.map(value=>{const result=run(value.id);return {id:value.id,columns:result.columns.map(column=>column.name),rows:clone(result.rows),rowCount:result.rows.length};}),document:valid};}
+/** R4D (VDP): Codes without detected columns that feed an operator who needs them (the same rule as the server) in the order of the graph. With
+ * target, only those that come before it. The preview of each one, in this order, detects the columns without manual step. */
+export function pendingCodes(document,target){
+ const nodes=document?.nodes||[],edges=document?.edges||[],byId=new Map(nodes.map(n=>[n.id,n]));
+ let scope=null;if(target){scope=new Set();const queue=[target];while(queue.length){const id=queue.shift();for(const e of edges)if(e.target===id&&!scope.has(e.source)){scope.add(e.source);queue.push(e.source);}}}
+ const incoming=new Map(nodes.map(n=>[n.id,edges.filter(e=>e.target===n.id).length])),ready=nodes.filter(n=>!incoming.get(n.id)),order=[];
+ while(ready.length){const n=ready.shift();order.push(n);for(const e of edges)if(e.source===n.id&&incoming.has(e.target)){incoming.set(e.target,incoming.get(e.target)-1);if(!incoming.get(e.target))ready.push(byId.get(e.target));}}
+ return order.filter(n=>n.type==='sql'&&!Array.isArray(n.config?.columns)&&(!scope||scope.has(n.id))&&edges.some(e=>e.source===n.id&&byId.get(e.target)&&byId.get(e.target).type!=='sql')).map(n=>n.id);
+}

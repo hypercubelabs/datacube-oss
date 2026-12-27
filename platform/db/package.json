@@ -1,0 +1,20 @@
+{
+  "name": "@datacube/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "exports": { ".": "./src/index.ts", "./testing": "./src/testing.ts", "./pg-helpers": "./test/pg/helpers.ts" },
+  "scripts": {
+    "migrate": "node src/cli.ts migrate",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "node --test \"test/unit/*.test.ts\"",
+    "test:db": "node --test --test-concurrency=1 \"test/pg/*.test.ts\""
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1"
+  }
+}

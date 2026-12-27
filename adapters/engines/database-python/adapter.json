@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "engine": {
+    "id": "database-python",
+    "methods": [
+      "capabilities",
+      "validate",
+      "submit",
+      "status",
+      "cancel",
+      "collect"
+    ],
+    "dialect": "python",
+    "types": [
+      "string",
+      "decimal",
+      "integer",
+      "boolean",
+      "timestamp",
+      "date",
+      "binary",
+      "geometry",
+      "null"
+    ],
+    "tableOperations": [
+      "read",
+      "append",
+      "replace_snapshot",
+      "snapshot_cas"
+    ],
+    "streaming": false,
+    "gpu": false,
+    "udf": true,
+    "isolation": "sandbox",
+    "runtimeDigest": "sha256:a174b16c2ec317c832cbe2ccac80ac433434bb43c436bc0533d92ec357f4ec15"
+  },
+  "runtime": {
+    "image": "python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+    "platform": "linux/amd64",
+    "workerDir": "workers/python",
+    "mountPoint": "/opt/datacube-worker",
+    "command": [
+      "python",
+      "-I",
+      "-B",
+      "/opt/datacube-worker/worker.py"
+    ],
+    "user": "10001:10001",
+    "libs": {
+      "package": "pg8000+pymysql+python-tds+oracledb+snowflake-connector-python+google-cloud-bigquery",
+      "version": "1.31.5+1.1.2+1.17.1+3.4.1+5.2.0+3.47.0",
+      "dir": "adapters/engines/database-python/libs",
+      "mountPoint": "/opt/datacube-database-libs",
+      "treeDigest": "sha256:f22f9858d11527e1a55cf595b27ade4cc22367216a8cd26eb1babf6997a406ca"
+    }
+  },
+  "sandbox": {
+    "pidsLimit": 32,
+    "tmpfsBytes": 16777216,
+    "maxMemoryBytes": 268435456,
+    "nanoCpus": 1000000000,
+    "stdinMaxBytes": 1048576,
+    "stderrTailBytes": 2048
+  }
+}

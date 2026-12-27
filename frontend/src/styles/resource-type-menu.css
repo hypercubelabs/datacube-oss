@@ -1,0 +1,8 @@
+/* Shared type filter panel: native Recents listbox geometry. */
+.popover.resource-type-menu{width:240px;min-width:240px;max-height:208px;padding:0;overflow-y:auto;scrollbar-width:auto;scrollbar-gutter:stable;border-radius:4px;border-color:var(--border)}
+.resource-type-menu .menu-item{height:32px;min-height:32px;gap:8px;padding:6px 8px;border-radius:0;white-space:nowrap}
+.type-checkbox{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);font-size:12px;line-height:1;color:transparent}
+.resource-type-menu [aria-checked="true"] .type-checkbox{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.popover.workspace-type-menu{max-height:min(418px,calc(100vh - 176px))}
+.workspace-type-menu .type-checkbox{border-color:transparent;background:transparent}
+.workspace-type-menu [aria-checked="true"] .type-checkbox{border-color:transparent;background:transparent;color:var(--accent)}

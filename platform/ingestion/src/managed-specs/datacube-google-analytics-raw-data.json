@@ -1,0 +1,47 @@
+{
+  "specVersion": 1,
+  "id": "databricks-google-analytics-raw-data",
+  "version": "1.0.0",
+  "connector": "managed:databricks-google-analytics-raw-data",
+  "title": "Google Analytics Raw Data",
+  "vendor": "Google",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "service_account_json",
+    "fields": [
+      {
+        "name": "service_account_json",
+        "label": "Service account key (JSON)",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "bigquery.googleapis.com",
+      "oauth2.googleapis.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://support.google.com/analytics/answer/9358801",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Raw events live in a BigQuery export; read them through the BigQuery Foreign Catalog, not a REST source."
+}

@@ -1,0 +1,181 @@
+{
+  "specVersion": 1,
+  "id": "databricks-anthropic",
+  "version": "1.0.0",
+  "connector": "managed:databricks-anthropic",
+  "title": "Anthropic",
+  "vendor": "Anthropic",
+  "group": "databricks",
+  "mode": "usage",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "api_key",
+    "fields": [
+      {
+        "name": "api_key",
+        "label": "Admin API key",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": "header",
+    "apiKeyName": "x-api-key",
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.anthropic.com"
+    ]
+  },
+  "outputDomains": [
+    "usage",
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "usage_report_messages",
+      "path": "/v1/organizations/usage_report/messages",
+      "method": "GET",
+      "pagination": {
+        "kind": "next_token",
+        "param": "page",
+        "limitParam": "limit",
+        "nextPath": "next_page",
+        "pageSize": 31
+      },
+      "cursorField": "starting_at",
+      "ingestionType": "append",
+      "primaryKeys": [],
+      "itemsPath": "data",
+      "cursorParam": "starting_at",
+      "cursorStart": "2025-01-01T00:00:00Z",
+      "query": [
+        {
+          "name": "bucket_width",
+          "value": "1d"
+        }
+      ],
+      "columns": [
+        {
+          "name": "starting_at",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "ending_at",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "results",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "cost_report",
+      "path": "/v1/organizations/cost_report",
+      "method": "GET",
+      "pagination": {
+        "kind": "next_token",
+        "param": "page",
+        "limitParam": "limit",
+        "nextPath": "next_page",
+        "pageSize": 31
+      },
+      "cursorField": "starting_at",
+      "ingestionType": "append",
+      "primaryKeys": [],
+      "itemsPath": "data",
+      "cursorParam": "starting_at",
+      "cursorStart": "2025-01-01T00:00:00Z",
+      "query": [],
+      "columns": [
+        {
+          "name": "starting_at",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "ending_at",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "results",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "models",
+      "path": "/v1/models",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "after_id",
+        "limitParam": "limit",
+        "nextPath": "last_id",
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "data",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "display_name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "daily"
+  ],
+  "docs": "https://docs.anthropic.com/en/api/administration-api",
+  "baseUrl": "https://api.anthropic.com",
+  "headers": [
+    {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+    }
+  ]
+}

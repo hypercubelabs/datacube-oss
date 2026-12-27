@@ -1,0 +1,8 @@
+import {phrase} from '../core/i18n.js';
+import {esc} from '../core/utils.js';
+import {ic} from '../core/icons.js';
+
+export function queryTagsForm(o){
+ const disabled=o.canEdit===false;
+ return `<div class="modal-wrap query-tags-modal-wrap" data-modal-root><section class="query-tags-dialog" role="dialog" aria-modal="true" aria-labelledby="query-tags-title"><header><h2 id="query-tags-title">${phrase`Query tags`}</h2><button type="button" class="icon-btn" aria-label="${phrase`Close`}" data-a="queryTagsClose">${ic('close')}</button></header><form data-submit="queryTagsSave"><div class="query-tags-body"><div class="query-tags-selector${disabled?' disabled':''}">${o.tags.map((tag,index)=>`<span class="query-tag-chip"><span>${esc(tag)}</span><button type="button" data-a="queryTagRemove" data-index="${index}" aria-label="${phrase`Remove tag ${esc(tag)}`}"${disabled?' disabled':''}>${ic('close')}</button></span>`).join('')}<input aria-label="${phrase`Query tags`}" role="combobox" aria-expanded="false" aria-autocomplete="none" data-in="queryTagInput" data-query-tag-input data-focus="query-tags-input" placeholder="${o.tags.length?'':phrase('Add some tags...')}" value="${esc(o.tagInput||'')}" autocomplete="off"${disabled?' disabled':''}></div>${o.error?`<p role="alert" class="form-error">${esc(o.error)}</p>`:''}${disabled?`<p class="query-tags-readonly">${phrase`This query is read-only.`}</p>`:''}</div><footer><button class="btn" type="button" data-a="queryTagsClose">${phrase`Cancel`}</button><button class="btn primary" type="submit"${disabled?' disabled':''}>${phrase`Save`}</button></footer></form></section></div>`;
+}

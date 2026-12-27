@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "kind": "installation-runtime-reference",
+  "image": "docker.io/library/python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+  "libsTreeDigest": "sha256:fc77cbf0196658ca4976e71d04fca29905aca35eb9dc494c0159cbc7214e4d07",
+  "environment": "python-3.12-ml@1",
+  "platform": "linux/amd64",
+  "evidence": "adapters/runtimes/python-3.12-ml/requirements.lock; DAT-248 SET-21",
+  "scope": "Imagem e rodas fixadas por SHA256 e verificadas em Linux amd64. A assinatura local do digest composto é da instalação."
+}

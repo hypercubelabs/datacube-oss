@@ -1,0 +1,19 @@
+{
+  "format": "datacube-sbom-v1",
+  "components": [
+    {
+      "name": "pyspark-client",
+      "version": "4.1.1",
+      "sha256": "23bd428d1f96c7196ae8ba29facca7eb56f66b3c380294385101ec8f1872a44a",
+      "license": "Apache-2.0",
+      "source": "https://files.pythonhosted.org/packages/41/b0/fde39357666529049f2f71235d7126c7b2d5b4c5e20c072dccf845e9a09d/pyspark_client-4.1.1.tar.gz"
+    },
+    {
+      "name": "kafka-python",
+      "version": "2.3.0",
+      "sha256": "831ba6dff28144d0f1145c874d391f3ebb3c2c3e940cc78d74e83f0183497c98",
+      "license": "Apache-2.0",
+      "source": "https://files.pythonhosted.org/packages/4a/db/694fd552295ed091e7418d02b6268ee36092d4c93211136c448fe061fe32/kafka_python-2.3.0-py2.py3-none-any.whl"
+    }
+  ]
+}

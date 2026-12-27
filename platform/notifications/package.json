@@ -1,0 +1,29 @@
+{
+  "name": "@datacube/notifications",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./transport": "./src/transport.ts",
+    "./vault": "./src/vault.ts",
+    "./worker": "./src/worker.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "node --test \"test/unit/*.test.ts\"",
+    "test:db": "node --test --test-concurrency=1 \"test/pg/*.test.ts\"",
+    "egress": "node src/egress-main.ts"
+  },
+  "dependencies": {
+    "@datacube/ai-router": "0.0.0",
+    "@datacube/audit": "0.0.0",
+    "@datacube/catalog": "0.0.0",
+    "@datacube/contracts-ts": "0.0.0",
+    "@datacube/db": "0.0.0",
+    "@datacube/identity": "0.0.0",
+    "@datacube/policy": "0.0.0",
+    "@datacube/secrets": "0.0.0",
+    "pg": "8.23.1"
+  }
+}

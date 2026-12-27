@@ -1,0 +1,16 @@
+/* Recent list of items operations. */
+.recent-row :is(.recent-menu, .recent-favorite) {
+  padding: var(--s-1);
+  margin-inline-end: var(--s-1);
+  opacity: 0;
+}
+.recent-row:is(:focus-within, :hover) :is(.recent-menu, .recent-favorite),
+.recent-row .recent-favorite.is-favorite { opacity: 1; }
+@media (hover: none) {
+  .recent-row :is(.recent-menu, .recent-favorite, .recent-info) { opacity: 1; }
+}
+.recents-filter:is(:hover, [data-state="open"]) { background: var(--hover-bg); }
+.recents-page :is(.recents-search:focus-within, :focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}

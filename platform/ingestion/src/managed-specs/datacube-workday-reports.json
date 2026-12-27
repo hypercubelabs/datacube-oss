@@ -1,0 +1,54 @@
+{
+  "specVersion": 1,
+  "id": "databricks-workday-reports",
+  "version": "1.0.0",
+  "connector": "managed:databricks-workday-reports",
+  "title": "Workday Reports",
+  "vendor": "Workday",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "basic",
+    "fields": [
+      {
+        "name": "username",
+        "label": "Integration system user",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.workday.com",
+      "*.myworkday.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://doc.workday.com/admin-guide/en-us/integrations/web-services/reports-as-a-service.html",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Report as a Service URLs and columns are defined by each customer, so no fixed spec can describe them."
+}

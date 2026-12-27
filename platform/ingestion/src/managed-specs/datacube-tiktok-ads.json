@@ -1,0 +1,46 @@
+{
+  "specVersion": 1,
+  "id": "databricks-tiktok-ads",
+  "version": "1.0.0",
+  "connector": "managed:databricks-tiktok-ads",
+  "title": "TikTok Ads",
+  "vendor": "TikTok",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "api_key",
+    "fields": [
+      {
+        "name": "api_key",
+        "label": "Access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": "header",
+    "apiKeyName": "Access-Token",
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "business-api.tiktok.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://business-api.tiktok.com/portal/docs",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Every call needs the advertiser_id as a per-connection query parameter, which a fixed spec cannot carry."
+}

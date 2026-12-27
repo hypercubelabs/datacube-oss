@@ -1,0 +1,287 @@
+{
+  "specVersion": 1,
+  "id": "databricks-square",
+  "version": "1.0.0",
+  "connector": "managed:databricks-square",
+  "title": "Square",
+  "vendor": "Square",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "connect.squareup.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "locations",
+      "path": "/v2/locations",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "locations",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "customers",
+      "path": "/v2/customers",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "cursor",
+        "limitParam": "limit",
+        "nextPath": "cursor",
+        "pageSize": 100
+      },
+      "cursorField": "updated_at",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "customers",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "given_name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "family_name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "email_address",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "path": "/v2/payments",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "cursor",
+        "limitParam": "limit",
+        "nextPath": "cursor",
+        "pageSize": 100
+      },
+      "cursorField": "updated_at",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "payments",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "amount",
+          "type": "integer",
+          "nullable": true,
+          "path": "amount_money.amount"
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "nullable": true,
+          "path": "amount_money.currency"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "catalog_objects",
+      "path": "/v2/catalog/list",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "cursor",
+        "limitParam": null,
+        "nextPath": "cursor",
+        "pageSize": null
+      },
+      "cursorField": "updated_at",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "objects",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "is_deleted",
+          "type": "boolean",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developer.squareup.com/reference/square",
+  "baseUrl": "https://connect.squareup.com",
+  "headers": [
+    {
+      "name": "Square-Version",
+      "value": "2025-10-16"
+    }
+  ]
+}

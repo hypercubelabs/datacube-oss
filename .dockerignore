@@ -1,0 +1,12 @@
+**/node_modules
+.git
+.datacube
+.local
+sources
+evidence
+frontend
+exports
+**/.env*
+adapters/engines/duckdb/libs
+adapters/engines/media-extraction/libs
+**/__pycache__

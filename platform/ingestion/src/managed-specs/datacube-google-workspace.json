@@ -1,0 +1,293 @@
+{
+  "specVersion": 1,
+  "id": "databricks-google-workspace",
+  "version": "1.0.0",
+  "connector": "managed:databricks-google-workspace",
+  "title": "Google Workspace",
+  "vendor": "Google",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "oauth-rest",
+  "preset": null,
+  "auth": {
+    "kind": "oauth_u2m",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token (granted by the OAuth consent)",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null,
+    "oauth": {
+      "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+      "tokenUrl": "https://oauth2.googleapis.com/token",
+      "revokeUrl": "https://oauth2.googleapis.com/revoke",
+      "scopes": [
+        "https://www.googleapis.com/auth/admin.directory.user.readonly",
+        "https://www.googleapis.com/auth/admin.directory.group.readonly",
+        "https://www.googleapis.com/auth/admin.directory.orgunit.readonly",
+        "https://www.googleapis.com/auth/admin.directory.domain.readonly"
+      ],
+      "scopeSeparator": "space",
+      "authorizeParams": [
+        {
+          "name": "access_type",
+          "value": "offline"
+        },
+        {
+          "name": "prompt",
+          "value": "consent"
+        }
+      ],
+      "tokenBody": "form",
+      "revoke": "form"
+    }
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "accounts.google.com",
+      "oauth2.googleapis.com",
+      "admin.googleapis.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "users",
+      "path": "/admin/directory/v1/users",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "pageToken",
+        "limitParam": "maxResults",
+        "nextPath": "nextPageToken",
+        "pageSize": 500
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "users",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "customer",
+          "value": "my_customer"
+        }
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "primaryEmail",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "full_name",
+          "type": "string",
+          "nullable": true,
+          "path": "name.fullName"
+        },
+        {
+          "name": "isAdmin",
+          "type": "boolean",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "suspended",
+          "type": "boolean",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "creationTime",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "lastLoginTime",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "groups",
+      "path": "/admin/directory/v1/groups",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "pageToken",
+        "limitParam": "maxResults",
+        "nextPath": "nextPageToken",
+        "pageSize": 200
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "groups",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "customer",
+          "value": "my_customer"
+        }
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "directMembersCount",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "org_units",
+      "path": "/admin/directory/v1/customer/my_customer/orgunits",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "orgUnitId"
+      ],
+      "itemsPath": "organizationUnits",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "type",
+          "value": "all"
+        }
+      ],
+      "columns": [
+        {
+          "name": "orgUnitId",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "orgUnitPath",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "parentOrgUnitPath",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "domains",
+      "path": "/admin/directory/v1/customer/my_customer/domains",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "domainName"
+      ],
+      "itemsPath": "domains",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "domainName",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "isPrimary",
+          "type": "boolean",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "verified",
+          "type": "boolean",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "creationTime",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developers.google.com/workspace/admin/directory/reference/rest",
+  "baseUrl": "https://admin.googleapis.com",
+  "headers": []
+}

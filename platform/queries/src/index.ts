@@ -1,0 +1,25 @@
+// SQL Group Queries Transformation (DAT-39, A12 minimum): Saved and versioned query, running as run of the duckdb engine and the result on commit. See README.md.
+export { createQueriesService } from './service.ts';
+export {createQuerySnippetsService,snippetPermissionTarget} from './snippets.ts';
+export { backfillQueryFiles } from './workspace.ts';
+export { createCollaborationService, objectCommentThreads, presenceTtlSeconds } from './collaboration.ts';
+export type { AlertComments, CollaborationService, CollaborationKind, CollaborationContext, ThreadListQuery } from './collaboration.ts';
+export type { QueriesContext, QueriesService, QueriesServiceOptions } from './service.ts';
+export { federatedTarget, qualifiedName } from './federated.ts';
+export type { FederatedQueries, ForeignTableName } from './federated.ts';
+export { createQueryResultPublisher, expandResult, maxResultColumns } from './publisher.ts';
+export type { CompactResult, QueryResultPublisherOptions } from './publisher.ts';
+export { alertQueryPrefix, editorStatementPrefix, internalQueryPrefix, isInternalQuery, isTableSampleQuery, tableSampleQueryId, artifactContent, artifactManifest, loadQuery, maxSqlChars, noParameters, normalizeRequest, parseVersion, queryDialect, queryRef, toSavedQuery, validDefaults } from './model.ts';
+export type { NormalizedQuery, QueryRow } from './model.ts';
+export { parameterizeSql } from './sqlparameters.ts';
+export { analyzeInsightsSql } from './insights-sql.ts';
+export { expandFunctionCalls, pythonUdfRuntime, validateFunctionCalls, revalidateDependencies, findFunctionCalls, routineRefusal } from './sqlfunctions.ts';
+export type { Udf, FunctionLookup, CallerScope } from './sqlfunctions.ts';
+export { activateCacheCandidate, cacheFingerprint, deterministicSql } from './cache.ts';
+export { validateMetricDependencies } from './metric-guard.ts';
+export type { MetricDependency } from './metric-guard.ts';
+export { createMetricViewsService, metricViewPermissionTarget, searchMetricView, rebuildSearchIndex as rebuildMetricViewsSearch } from './metric-views.ts';
+export type { MetricView, MetricViewDefinition, MetricViewPage, MetricViewRequest, MetricViewsContext, MetricViewsOptions, MetricViewsService } from './metric-views.ts';
+export { compileMetricSql } from './metric-compiler.ts';
+export type { CompiledMetricSql, MetricCompilerContext } from './metric-compiler.ts';
+export { GATEWAY_USAGE_COLUMNS, GATEWAY_USAGE_TABLE, GATEWAY_USAGE_ROW_LIMIT, canReadSystemTables as canReadSystemTableData, citesSystemTable, expandSystemTables, isGatewayUsage, isInferencePayload, isSystemTable, INFERENCE_PAYLOAD_COLUMNS, INFERENCE_PAYLOAD_TABLE, gatewayUsagePage, gatewayUsageSubquery } from './system-tables.ts';

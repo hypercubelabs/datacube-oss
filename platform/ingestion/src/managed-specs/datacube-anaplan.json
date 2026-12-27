@@ -1,0 +1,54 @@
+{
+  "specVersion": 1,
+  "id": "databricks-anaplan",
+  "version": "1.0.0",
+  "connector": "managed:databricks-anaplan",
+  "title": "Anaplan",
+  "vendor": "Anaplan",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "basic",
+    "fields": [
+      {
+        "name": "username",
+        "label": "Username",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.anaplan.com",
+      "auth.anaplan.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://anaplan.docs.apiary.io/",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "A token from a separate login call on another host is required; the REST runtime has no login step."
+}

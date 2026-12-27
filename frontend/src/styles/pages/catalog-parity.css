@@ -1,0 +1,236 @@
+/* Catalog screen settings to be equal to the reference: menus, balloons, tabs, filters, tables and side sections. Only tokens; it is for light and dark theme. */
+
+/* Menus: width and items of two lines (title and description). */
+.popover.catalog-menu .menu-item.catalog-menu-two{min-height:52px;align-items:center;white-space:normal}
+.popover.catalog-menu .menu-item.catalog-menu-two>span{display:flex;flex-direction:column;gap:0;line-height:20px}
+.popover.catalog-menu .menu-item.catalog-menu-two small{display:block;font-size:12px;line-height:20px;color:var(--text-2)}
+.popover.catalog-menu:has(.catalog-menu-two){width:259px;min-width:259px}
+.popover.catalog-menu:has([data-a="catalogTableCreateItem"]),.popover.catalog-menu:has([data-a="catalogRowCopy"]){min-width:220px;width:max-content}
+.popover.catalog-menu .menu-item:disabled{opacity:.55;cursor:default}
+.popover.catalog-menu:has(.catalog-focus-card){width:363px;min-width:363px;padding:0}
+.popover.catalog-menu:has(.catalog-filter-card){width:268px;min-width:268px}
+.catalog-focus-card{display:flex;flex-direction:column;gap:8px;padding:16px}
+.catalog-focus-card p{margin:0;font-size:13px;line-height:20px;color:var(--text-2)}
+.catalog-focus-head{display:flex;align-items:center;gap:8px}
+.catalog-focus-head strong{font-size:14px;line-height:20px}
+.catalog-focus-badge{padding:0 6px;font-size:11px;line-height:16px;border:1px solid var(--divider);color:var(--text-2)}
+.catalog-focus-head .btn{margin-left:auto;height:24px;padding:0 8px}
+.catalog-focus-card .text-link{align-self:flex-start}
+.catalog-filter-card{display:flex;flex-direction:column}
+.catalog-filter-card .menu-item{width:100%;min-height:32px;padding:6px 12px;border-radius:0;font-size:13px}
+.catalog-filter-card .catalog-choice{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px}
+
+/* Tree: Line selected in light blue; Focus and menu appear in the hover. */
+.catalog-page .catalog-tree-row.selected{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.catalog-tree-row .catalog-row-focus{display:none;flex:none;height:20px;margin-left:auto;padding:0 6px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:12px;cursor:pointer}
+.catalog-tree-row:hover .catalog-row-focus,.catalog-tree-row:focus-within .catalog-row-focus{display:inline-flex;align-items:center}
+.catalog-tree-row .catalog-row-focus+.tree-actions{margin-left:0}
+
+/* Home: The filter has 147x20 and descends to the bottom line in narrow screen. */
+.catalog-landing .catalog-search{width:auto}
+.catalog-landing .catalog-search input{width:147px;height:20px;flex:none}
+@media(max-width:900px){.catalog-landing .catalog-landing-toolbar{flex-wrap:wrap}.catalog-landing .catalog-search{flex:0 0 100%;max-width:100%;margin-left:0}.catalog-landing .catalog-search input{flex:1;width:auto}}
+
+/* Catalog tabs, schema and table: 31px, weight 600, 16px between them, without scroll bar. */
+.catalog-page .catalog-tabs{display:flex;align-items:center;gap:0;height:32px;margin:8px 0 16px;border-bottom:1px solid var(--divider);overflow:visible;scrollbar-width:none}
+.catalog-page .catalog-tabs::-webkit-scrollbar{display:none}
+.catalog-page .catalog-tabs>*{display:flex;align-items:center;margin:0 16px 0 0;padding:4px 0 7px;height:31px;box-sizing:border-box;font-weight:600;line-height:20px;white-space:nowrap;color:var(--text-2);background:transparent;border:0;opacity:1}
+.catalog-page .catalog-tabs>[aria-selected=true]{color:var(--text);box-shadow:inset 0 -3px 0 var(--accent)}
+.catalog-page .catalog-tabs>button:disabled{opacity:1;cursor:not-allowed}
+.catalog-tab-beta{margin-left:4px;padding:0 4px;font-size:11px;line-height:16px;font-weight:400;border:1px solid var(--divider);color:var(--text-2)}
+.catalog-page .catalog-favorite,.catalog-page .catalog-table-title .icon-btn{width:24px;height:24px;border:0;background:transparent;box-shadow:none;color:var(--text-2)}
+
+/* Small button (24px): AI generate, Add, Add tags, New policy, Enable. */
+.catalog-mini-btn{height:24px;padding:0 8px;font-size:13px;line-height:20px}
+.catalog-description-actions{display:flex;gap:8px;margin:8px 0 12px}
+
+/* Schemas table: filter 151x20, 276/187/187 columns and header weight 700. */
+.catalog-object-filter-group .catalog-search{width:auto}
+.catalog-object-filter-group .catalog-search input{width:151px;height:20px;flex:none}
+.catalog-object-section .catalog-object-table th{font-weight:700}
+.catalog-object-table:not(.has-extra){table-layout:fixed}
+.catalog-object-section .catalog-object-table:not(.has-extra):not(.catalog-volume-files) th:nth-child(1){width:276px}
+.catalog-object-section .catalog-object-table:not(.has-extra):not(.catalog-volume-files) th:nth-child(2),.catalog-object-section .catalog-object-table:not(.has-extra):not(.catalog-volume-files) th:nth-child(3){width:187px}
+
+/* Side columns of the catalogue and schema: narrow, without dividing lines. */
+.catalog-object-about{display:flex;flex-direction:column;gap:20px}
+.catalog-object-about section{border:0;padding:0;margin:0}
+.catalog-object-about h3{display:flex;align-items:center;gap:4px;margin:0 0 8px;font-size:13px;line-height:20px;font-weight:600;border:0;padding:0}
+.catalog-object-about dl{margin:0}
+.catalog-info-icon{width:16px;height:16px;color:var(--text-2)}
+.catalog-state-pill{display:inline-block;padding:0 8px;line-height:20px;border:1px solid var(--divider);color:var(--text-2)}
+.catalog-object-about .catalog-object-readonly{display:flex;align-items:center;gap:8px;margin:0}
+
+/* Table: Overview in single column, 41px lines, Sample Data. */
+.catalog-table-view .catalog-table-layout{display:block}
+.catalog-table-view .catalog-table-about{padding:0;border:0;display:flex;flex-direction:column;gap:20px;margin-top:24px}
+.catalog-table-view .catalog-table-about section{border:0;padding:0}
+.catalog-table-view .catalog-table-about h3{margin:0 0 8px}
+.catalog-table-view .catalog-table-about dl{margin:0;max-width:480px}
+.catalog-table-view .catalog-table-columns-toolbar{justify-content:space-between}
+.catalog-table-view .catalog-table-columns th{font-weight:700;color:var(--text)}
+.catalog-table-view .catalog-table-columns td,.catalog-table-view .catalog-table-columns th{height:41px;white-space:nowrap}
+.catalog-table-view .catalog-table-columns td .text-link,.catalog-table-view .catalog-table-columns td .catalog-table-comment{height:24px}
+.catalog-table-view .catalog-table-scroll{overflow-x:auto}
+.catalog-table-view .catalog-sample-ask-input .btn{height:24px;padding:0 8px}
+.catalog-table-view .catalog-sample-ask>.btn,.catalog-table-view .catalog-sample-ask>.icon-btn{height:32px}
+
+/* Permissions: a line (Grant, Revoke, Privileges, Inherited) and 350px filter on the right. */
+.catalog-perm-toolbar{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.catalog-perm-toolbar .spacer{flex:1}
+.catalog-perm-toolbar select.btn{width:auto}
+.catalog-perm-filter{width:350px;max-width:100%;box-sizing:border-box;height:32px;padding:0 12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.catalog-perm-table{table-layout:fixed}
+.catalog-perm-table th{font-weight:700;color:var(--text);text-align:left}
+.catalog-perm-table .catalog-perm-check,.catalog-perm-table td:first-child{width:24px;padding-left:0}
+.catalog-perm-table th:not(.catalog-perm-check){width:286px}
+
+/* Round 2 (DAT-101) — Catalog. */
+/* Tabs: the weight --db-* tokens do not exist outside the Jobs list; the weight 600 comes straight, also in the links tabs. */
+:root[data-theme] .catalog-page .catalog-tabs>a,:root[data-theme] .catalog-page .catalog-tabs>button{font-weight:600;font-size:13px;line-height:20px;padding:4px 0 7px;margin:0 16px 0 0;min-width:0;height:31px}
+:root[data-theme] .catalog-table-view .catalog-tabs{gap:0}
+:root[data-theme] .catalog-table-view .catalog-tabs>a,:root[data-theme] .catalog-table-view .catalog-tabs>button{margin-right:16px}
+/* Beta Seal: 5px ball (the Sample Data tab gets 84px). The text continues for screen readers. */
+.catalog-tab-beta{display:inline-block;width:5px;height:5px;margin:3px 0 0 4px;padding:0;border:0;border-radius:50%;background:var(--ink-6e7075);font-size:0;line-height:0;overflow:hidden;color:transparent;flex:none}
+/* Small buttons have 24px: the .btn base brings min-height of 32px. */
+.btn.catalog-mini-btn{min-height:24px;height:24px;padding:0 8px;gap:4px}
+.btn.catalog-mini-btn .icon{width:16px;height:16px}
+/* Vertical spacing of the catalog page and schema. */
+.catalog-description-actions{margin:5px 0 7px}
+.catalog-object-desc-body{margin-top:12px}
+.catalog-object-section{margin-top:8px}
+.catalog-object-section .catalog-object-toolbar{padding-bottom:13px}
+.catalog-object-about{gap:32px;max-width:320px}
+.catalog-object-about h3{margin:0 0 7px}
+.catalog-object-about dl{display:grid;grid-template-columns:88px minmax(0,1fr);align-content:start;align-items:center;gap:0 8px;min-height:40px}
+.catalog-object-about dd{display:flex;align-items:center;gap:4px;min-height:20px}
+.catalog-object-about dd .icon-btn{width:24px;height:24px}
+.catalog-object-about .catalog-object-readonly{justify-content:space-between}
+.catalog-object-about .catalog-object-readonly .btn{margin-left:auto}
+/* Catalogue heading: copy and star to 4px of the title; right edge of content to 21px. */
+.catalog-object .catalog-page-header h1{margin:0 0 0 4px}
+.catalog-object .catalog-page-header .icon-btn[data-a=catalogCopy]{margin-left:0}
+/* The 10px scroll bar took space from the content (ending in 1414); it is hidden and the contents roll in the same way. */
+@media(min-width:901px){.catalog-page .catalog-content{padding-right:21px;scrollbar-width:none}.catalog-page .catalog-content::-webkit-scrollbar{display:none}}
+/* Header menus: Government 350px, Share 251px. */
+.popover.catalog-menu.catalog-menu-catalogGovern:has(.menu-item){width:350px;min-width:350px}
+.popover.catalog-menu.catalog-menu-catalogObjectShare:has(.menu-item),.popover.catalog-menu.catalog-menu-catalogTableShare:has(.menu-item){width:251px;min-width:251px}
+
+/* Table: header, tabs and columns. */
+.catalog-table-view .catalog-breadcrumbs{margin-bottom:7px}
+.catalog-table-view .catalog-table-header{margin-bottom:10px;min-height:32px}
+.catalog-table-view .catalog-table-title h1{font-size:22px;line-height:28px}
+.catalog-table-view .catalog-table-columns{table-layout:fixed;min-width:865px}
+.catalog-table-view .catalog-table-columns th,.catalog-table-view .catalog-table-columns td{padding-top:0;padding-bottom:0}
+.catalog-table-view .catalog-table-columns th{height:37px}
+.catalog-table-view .catalog-table-columns td{height:41px}
+.catalog-table-view .catalog-table-columns th .icon-btn,.catalog-table-view .catalog-table-columns td .icon-btn{width:24px;height:24px;min-height:0}
+.catalog-table-view .catalog-table-columns .catalog-column-sort{height:24px}
+.catalog-table-view .catalog-table-columns th:nth-child(1){width:207px}
+.catalog-table-view .catalog-table-columns th:nth-child(2),.catalog-table-view .catalog-table-columns th:nth-child(3){width:78px}
+.catalog-table-view .catalog-table-columns th:nth-child(4),.catalog-table-view .catalog-table-columns th:nth-child(5),.catalog-table-view .catalog-table-columns th:nth-child(6){width:141px}
+.catalog-table-view .catalog-table-columns th:nth-child(7){width:47px}
+.catalog-table-view .catalog-table-columns th:nth-child(8),.catalog-table-view .catalog-table-columns td:last-child{width:32px}
+.catalog-table-view .catalog-table-columns td{overflow:hidden;text-overflow:ellipsis}
+/* Sections below the table: 13px titles, 32px between sections, 7px button below the title. */
+.catalog-table-view .catalog-table-about{gap:32px}
+.catalog-table-view .catalog-table-about h3{font-size:13px;line-height:20px;margin:0 0 7px}
+/* Tabs do not shrink: in narrow screen roll horizontally, as in reference */
+.catalog-page .catalog-tabs{overflow-x:auto;overflow-y:hidden}
+.catalog-page .catalog-tabs>*{flex:none}
+
+/* ---- Features previously disabled (DAT-101): tags, lineage, Grant, description by IA, cell comment, tree filters ---- */
+/* Tags (tags-editor): List in the "Assign tags for" section and dialog */
+.tags-section .tags-list{list-style:none;display:flex;gap:4px;flex-wrap:wrap;padding:0;margin:0 0 8px}
+.tags-section .tags-list li{padding:2px 6px;border:1px solid var(--divider);border-radius:4px;overflow-wrap:anywhere}
+.tags-lock{margin-left:4px;color:var(--text-2)}
+.tags-dialog .tags-governed-note{margin:0 0 12px;font-size:13px;line-height:20px;color:var(--text-2)}
+.tags-dialog .tags-rows{display:grid;gap:8px}
+.tags-dialog .tags-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;gap:8px;align-items:center}
+.tags-dialog .tags-head{font-size:12px;line-height:16px;color:var(--text-2)}
+.tags-dialog .tags-row input{box-sizing:border-box;width:100%;height:32px;padding:0 8px;border:1px solid var(--border);border-radius:4px;background:var(--bg);color:var(--text)}
+.tags-dialog .tags-add{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
+/* Lineage (lineage-section) */
+.lineage-section .lineage-select{width:auto;color:var(--text)}
+.lineage-section .lineage-filter{color:var(--text)}
+/* Grant: Presets and Privileges */
+.share-presets{margin:12px 0}
+.share-presets select{width:100%;height:32px}
+.share-privileges{display:grid;gap:12px;max-height:46vh;overflow:auto;margin:8px 0 12px}
+.share-privileges fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 12px}
+.share-privileges legend{width:100%;padding:0 0 4px;font-size:12px;font-weight:600;color:var(--text-2)}
+.share-privileges .catalog-choice{display:flex;align-items:center;gap:8px;font-size:13px}
+.share-privileges .catalog-choice.disabled{opacity:.55}
+/* Certification, suggested description, IA card, cell comment */
+.catalog-cert{display:inline-flex;align-items:center;margin-left:8px;vertical-align:middle}
+.catalog-cert-certified{color:var(--accent)}
+.catalog-cert-deprecated{color:var(--text-2)}
+.catalog-certify-option{align-items:flex-start;padding:8px 0}
+.catalog-certify-option span{display:grid;gap:2px}
+.catalog-certify-option small{color:var(--text-2);font-size:12px;line-height:16px}
+.catalog-description-preview{margin:8px 0 12px;padding:12px;border:1px solid var(--divider);border-radius:8px;background:var(--surface-2,var(--bg))}
+.catalog-description-preview h4{margin:0 0 8px;font-size:13px;line-height:20px}
+.catalog-description-preview p{margin:0 0 8px;line-height:20px}
+.catalog-description-preview .catalog-description-actions{margin:8px 0 0}
+.catalog-ai-suggest{position:relative;margin:0 0 12px;padding:12px;border:1px solid var(--divider);border-radius:8px;background:var(--surface-2,var(--bg))}
+.catalog-ai-suggest header{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.catalog-ai-suggest header strong{font-size:13px;line-height:20px}
+.catalog-ai-suggest header .spacer{flex:1}
+.catalog-ai-suggest p{margin:0 0 8px;line-height:20px}
+.catalog-ai-suggest footer{display:flex;gap:8px;margin-top:8px}
+.catalog-ai-menu-wrap{position:relative;display:inline-flex}
+.catalog-ai-menu.popover{position:absolute;right:0;top:100%;z-index:5;min-width:140px;padding:4px 0}
+.catalog-comment-edit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:start}
+.catalog-comment-edit textarea{box-sizing:border-box;width:100%;min-width:180px;padding:4px 8px;border:1px solid var(--accent);border-radius:4px;background:var(--bg);color:var(--text);font:inherit;resize:vertical}
+.catalog-comment-edit-actions{display:flex;flex-direction:column;gap:2px}
+.catalog-comment-edit .form-error{grid-column:1 / -1}
+.catalog-col-suggest{display:flex;align-items:center;gap:4px;margin-top:4px;padding:4px 8px;border:1px dashed var(--divider);border-radius:4px;color:var(--text-2)}
+.catalog-col-suggest>span{flex:1}
+/* Dialogs: owner, destinations, workspaces, column profile */
+.catalog-destinations fieldset{border:0;margin:12px 0;padding:0}
+.catalog-destinations legend{padding:0 0 4px;font-size:13px;font-weight:600}
+.catalog-dest-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+.catalog-dest-add{display:flex;gap:8px;align-items:center}
+.catalog-dest-add input{flex:1;box-sizing:border-box;height:32px;padding:0 8px;border:1px solid var(--border);border-radius:4px;background:var(--bg);color:var(--text)}
+.catalog-workspaces{display:grid;gap:12px}
+.catalog-workspaces p{margin:0}
+.catalog-column-details h3{margin:16px 0 8px;font-size:13px;line-height:20px}
+.catalog-column-details .catalog-details-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0}
+.catalog-column-details .catalog-details-kv div{display:grid;gap:2px}
+.catalog-column-details .catalog-details-kv dt{color:var(--text-2);font-size:12px}
+.catalog-column-details .catalog-details-kv dd{margin:0;overflow-wrap:anywhere}
+.catalog-top-users table{width:100%}
+/* Tree: balloon Add filter and active filters */
+.catalog-filter-card .catalog-filter-head{display:flex;justify-content:space-between;align-items:center}
+.catalog-filter-card .catalog-filter-head small{color:var(--text-2)}
+.catalog-filter-card .catalog-filter-options{display:grid;gap:2px;padding:0 0 4px 8px;max-height:200px;overflow:auto}
+.catalog-filter-chips{display:flex;flex-wrap:wrap;gap:4px;padding:4px 8px 8px}
+.catalog-filter-chip{display:inline-flex;align-items:center;gap:2px;height:24px;padding:0 2px 0 8px;border-radius:4px;background:var(--surface-3,var(--surface-2));font-size:12px}
+.catalog-filter-chip .icon-btn{width:20px;height:20px;min-width:20px}
+/* Short Workspace detail panel permissions: "person — level" per line and the Share button */
+.perm-compact{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.perm-compact-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:20px;color:var(--text)}
+.perm-compact-level{color:var(--text-2);white-space:nowrap}
+
+/* DAT-117: Markings */
+.marking-badges{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle;flex-wrap:wrap}
+.marking-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:500;color:var(--text-2);background:var(--surface)}
+.marking-pill svg{color:var(--accent)}
+.marking-role{display:inline-block;margin:0 4px 4px 0;padding:1px 8px;border-radius:999px;background:var(--surface-2,var(--surface));border:1px solid var(--border);font-size:12px}
+.marking-form{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin:12px 0}
+.marking-form .form-field{margin:0}
+.marking-category{margin:24px 0 8px}
+.marking-remove{display:inline-block;margin-left:2px}.marking-remove>summary{cursor:pointer;list-style:none;padding:0 2px;color:var(--text-3)}.marking-remove[open]>form{position:absolute;z-index:5;background:var(--surface);border:1px solid var(--border);padding:12px;border-radius:6px}
+.marking-add{position:relative}.marking-add>summary{list-style:none;cursor:pointer}.marking-add>ul{position:absolute;z-index:5;margin:4px 0 0;padding:6px;list-style:none;background:var(--surface);border:1px solid var(--border);border-radius:6px}
+.marking-members{list-style:none;margin:0 0 8px;padding:0}.marking-member{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0}
+.checkpoint-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end;gap:12px}
+.checkpoint-form textarea{min-height:64px}
+.checkpoint-dialog .form-field{margin-bottom:12px}
+.checkpoint-form:has(select[name=scopeKind] option:not([value=marking]):checked) .scope-marking,.checkpoint-form:has(select[name=scopeKind] option[value=marking]:checked) .scope-text{display:none}
+.checkpoint-form .form-field{min-width:0}
+.identity-table td{overflow-wrap:anywhere}
+
+/* Extensive properties fit the column and preserve copying actions. */
+.catalog-object-about dd,.catalog-object-details .catalog-details-kv dd{min-width:0;overflow-wrap:anywhere}
+.catalog-object-about dd>code,.catalog-object-details .catalog-details-kv dd>code{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.catalog-object-about dd>.icon-btn{flex:none}

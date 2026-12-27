@@ -1,0 +1,21 @@
+/* DAT-135: Automate (list, wizard, detail). Tokens only; works in light and dark. */
+.au-bar{display:flex;gap:12px;align-items:center;margin:12px 0}
+.au-bar .dx-search{flex:1;max-width:420px}
+.au-field{display:flex;flex-direction:column;gap:4px;margin:10px 0;max-width:560px}
+.au-field>span{font-weight:600}
+.au-row{display:flex;gap:12px;flex-wrap:wrap}
+.au-filter{display:grid;grid-template-columns:minmax(140px,1.4fr) minmax(120px,1fr) minmax(140px,1.4fr) auto;gap:8px;align-items:center;margin:8px 0;max-width:760px}
+.au-param{display:grid;grid-template-columns:minmax(120px,1fr) minmax(160px,1fr) minmax(160px,1.4fr);gap:8px;align-items:center;margin:8px 0}
+.au-effect{margin:12px 0;max-width:820px}
+.au-effect>header{display:flex;justify-content:space-between;align-items:center}
+.au-preview{margin:4px 0 12px;padding-left:20px;color:var(--text-2)}
+.au-body{margin:12px 0 16px}
+.au-note{margin:10px 0;padding:8px 12px;border-radius:0;background:var(--surface-2)}
+.au-note.bad{color:var(--red,var(--text));border:1px solid currentColor}
+.au-note.ok{color:var(--success,var(--text))}
+.au-receipt{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.au-wizard .dx-cards.two .dx-pick input[type=radio]{position:absolute;opacity:0}
+@media (max-width:900px){.au-filter,.au-param{grid-template-columns:minmax(0,1fr)}}
+.au-wizard .dx-pick{position:relative;align-content:start}
+.au-wizard button.dx-pick{border:1px solid var(--border)}
+.au-body h3{margin:20px 0 8px}.au-body>h3:first-child{margin-top:0}

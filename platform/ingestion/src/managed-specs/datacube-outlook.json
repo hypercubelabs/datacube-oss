@@ -1,0 +1,129 @@
+{
+  "specVersion": 1,
+  "id": "databricks-outlook",
+  "version": "1.0.0",
+  "connector": "managed:databricks-outlook",
+  "title": "Outlook",
+  "vendor": "Microsoft",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "oauth-rest",
+  "preset": null,
+  "auth": {
+    "kind": "oauth_u2m",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token (granted by the OAuth consent)",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null,
+    "oauth": {
+      "authorizeUrl": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+      "tokenUrl": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+      "revokeUrl": null,
+      "scopes": [
+        "offline_access",
+        "User.Read",
+        "Mail.Read"
+      ],
+      "scopeSeparator": "space",
+      "authorizeParams": [
+        {
+          "name": "response_mode",
+          "value": "query"
+        },
+        {
+          "name": "prompt",
+          "value": "select_account"
+        }
+      ],
+      "tokenBody": "form",
+      "revoke": "none"
+    }
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "login.microsoftonline.com",
+      "graph.microsoft.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "messages",
+      "path": "/v1.0/me/messages",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "value",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "from_address",
+          "type": "string",
+          "nullable": true,
+          "path": "from.emailAddress.address"
+        },
+        {
+          "name": "received",
+          "type": "timestamp",
+          "nullable": true,
+          "path": "receivedDateTime"
+        },
+        {
+          "name": "is_read",
+          "type": "boolean",
+          "nullable": true,
+          "path": "isRead"
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily",
+    "weekly"
+  ],
+  "docs": "https://docs.databricks.com/ingestion/lakeflow-connect/outlook",
+  "baseUrl": "https://graph.microsoft.com",
+  "headers": [
+    {
+      "name": "Accept",
+      "value": "application/json"
+    }
+  ]
+}

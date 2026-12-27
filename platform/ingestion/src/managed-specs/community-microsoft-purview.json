@@ -1,0 +1,47 @@
+{
+  "specVersion": 1,
+  "id": "community-microsoft-purview",
+  "version": "1.0.0",
+  "connector": "managed:community-microsoft-purview",
+  "title": "Microsoft Purview",
+  "vendor": "Microsoft",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.purview.azure.com",
+      "login.microsoftonline.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://learn.microsoft.com/purview/data-gov-api-rest-data-plane",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Catalog search is a POST with a query body and tokens come from Microsoft Entra on another host."
+}

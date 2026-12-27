@@ -1,0 +1,22 @@
+{
+  "name": "@datacube/catalog",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "exports": { ".": "./src/index.ts", "./testing": "./src/testing.ts", "./metric-access": "./src/metric-access.ts" },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "node --test \"test/unit/*.test.ts\"",
+    "test:db": "node --test --test-concurrency=1 \"test/pg/*.test.ts\""
+  },
+  "dependencies": {
+    "@datacube/audit": "0.0.0",
+    "@datacube/contracts-ts": "0.0.0",
+    "@datacube/db": "0.0.0",
+    "@datacube/identity": "0.0.0",
+    "@datacube/policy": "0.0.0",
+    "@datacube/search": "0.0.0",
+    "@datacube/queries": "0.0.0"
+  }
+}

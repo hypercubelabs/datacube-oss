@@ -1,0 +1,211 @@
+{
+  "specVersion": 1,
+  "id": "databricks-pagerduty",
+  "version": "1.0.0",
+  "connector": "managed:databricks-pagerduty",
+  "title": "PagerDuty",
+  "vendor": "PagerDuty",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "api_key",
+    "fields": [
+      {
+        "name": "api_key",
+        "label": "REST API key",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": "header",
+    "apiKeyName": "Authorization",
+    "apiKeyPrefix": "Token token=",
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.pagerduty.com"
+    ]
+  },
+  "outputDomains": [
+    "logs",
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "incidents",
+      "path": "/incidents",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "offset",
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "incidents",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "incident_number",
+          "type": "integer",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "urgency",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "service_id",
+          "type": "string",
+          "nullable": true,
+          "path": "service.id"
+        }
+      ]
+    },
+    {
+      "name": "services",
+      "path": "/services",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "offset",
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "services",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "path": "/users",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "offset",
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "users",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developer.pagerduty.com/api-reference/",
+  "baseUrl": "https://api.pagerduty.com",
+  "headers": [
+    {
+      "name": "Accept",
+      "value": "application/vnd.pagerduty+json;version=2"
+    }
+  ]
+}

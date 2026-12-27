@@ -1,0 +1,12 @@
+/* DAT-136: Approvals inbox. Tokens only; works in light and dark. */
+.apr-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.apr-list{display:flex;flex-direction:column;gap:12px;max-width:980px}
+.apr-card>header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.apr-card h3{margin:6px 0 0}
+.apr-actions{display:flex;gap:8px;flex-wrap:wrap}
+.apr-meta{margin:6px 0 0}
+.apr-details{margin-top:12px;border-top:1px solid var(--border,currentColor);padding-top:8px}
+.apr-changes{margin:4px 0 12px;padding-left:18px}
+.apr-decide{margin-top:12px;padding:12px;border-radius:6px;background:var(--surface-2)}
+.apr-decide textarea{width:100%;max-width:560px}
+@media (max-width:640px){.apr-actions{width:100%}}

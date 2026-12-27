@@ -1,0 +1,1247 @@
+{
+  "id": "tess-t4-pilot-v1",
+  "denominator": 6,
+  "reviewedModules": [
+    "runs",
+    "pipelines",
+    "ingestion",
+    "dashboards",
+    "hosted-apps"
+  ],
+  "handlerSources": [
+    "platform/api/src/modules/runs.ts",
+    "platform/api/src/modules/pipelines.ts",
+    "platform/api/src/modules/declarative-pipelines.ts",
+    "platform/api/src/modules/ingestion.ts",
+    "platform/api/src/modules/database-connections.ts",
+    "platform/api/src/modules/object-storage-connections.ts",
+    "platform/api/src/modules/dashboards.ts",
+    "platform/api/src/run-listing.ts",
+    "platform/api/src/list-metadata.ts",
+    "platform/api/src/modules/odata-connections.ts",
+    "platform/api/src/modules/custom-connectors.ts",
+    "platform/api/src/modules/hosted-apps.ts"
+  ],
+  "eligible": [
+    {
+      "method": "GET",
+      "path": "/v1/runs/{id}",
+      "operation": "get__v1_runs_id_",
+      "schemas": {
+        "input": null,
+        "output": "datacube.schema.json#/$defs/RunListingItem"
+      },
+      "mode": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/runs/{id}/attempts/{attemptId}",
+      "operation": "get__v1_runs_id_attempts_attemptId_",
+      "schemas": {
+        "input": null,
+        "output": "datacube.schema.json#/$defs/Attempt"
+      },
+      "mode": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/pipelines/{id}/versions/{version}",
+      "operation": "get__v1_pipelines_id_versions_version_",
+      "schemas": {
+        "input": null,
+        "output": "datacube.schema.json#/$defs/PipelineVersion"
+      },
+      "mode": "read"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/dashboards",
+      "operation": "post__v1_dashboards",
+      "schemas": {
+        "input": "datacube.schema.json#/$defs/DashboardDraftRequest",
+        "output": "datacube.schema.json#/$defs/DashboardVersion"
+      },
+      "mode": "proposal-only"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/database-connections",
+      "operation": "post__v1_database_connections",
+      "schemas": {
+        "input": "datacube.schema.json#/$defs/DatabaseConnectionRequest",
+        "output": "datacube.schema.json#/$defs/DatabaseConnection"
+      },
+      "mode": "proposal-only"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/database-connections/{id}/ingestions",
+      "operation": "post__v1_database_connections_id_ingestions",
+      "schemas": {
+        "input": "datacube.schema.json#/$defs/DatabaseIngestionRequest",
+        "output": "datacube.schema.json#/$defs/DatabaseOperation"
+      },
+      "mode": "proposal-only"
+    }
+  ],
+  "exclusions": [
+    {
+      "method": "POST",
+      "path": "/zerobus/v1/tables/{table}/insert",
+      "operation": "post__zerobus_v1_tables_table_insert",
+      "owner": "dados",
+      "reason": "The pilot does not submit records directly using service credentials."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/custom-connectors/presets/kafka",
+      "operation": "post__v1_custom_connectors_presets_kafka",
+      "owner": "dados",
+      "reason": "Installing the Apache Kafka connector definition and configuring continuous ingestion are outside the pilot."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/custom-connectors/presets/dicomweb",
+      "operation": "post__v1_custom_connectors_presets_dicomweb",
+      "owner": "dados",
+      "reason": "Installing the DICOMweb connector definition and configuring clinical data ingestion are outside the pilot."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/custom-connectors/presets/hl7-v2",
+      "operation": "post__v1_custom_connectors_presets_hl7_v2",
+      "owner": "dados",
+      "reason": "Installing the HL7 v2 connector definition and configuring clinical data ingestion are outside the pilot."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/custom-connectors/presets/fhir-r4",
+      "operation": "post__v1_custom_connectors_presets_fhir_r4",
+      "owner": "dados",
+      "reason": "Installing the FHIR R4 connector definition and configuring clinical data ingestion are outside the pilot."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/custom-connectors",
+      "operation": "post__v1_custom_connectors",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/custom-connectors",
+      "operation": "get__v1_custom_connectors",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/custom-connectors/{id}",
+      "operation": "get__v1_custom_connectors_id_",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/custom-connections",
+      "operation": "post__v1_custom_connections",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/custom-connections",
+      "operation": "get__v1_custom_connections",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/custom-connections/{id}",
+      "operation": "get__v1_custom_connections_id_",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/custom-connections/{id}/test",
+      "operation": "post__v1_custom_connections_id_test",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/custom-connections/{id}/describe",
+      "operation": "post__v1_custom_connections_id_describe",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/custom-connections/{id}/ingestions",
+      "operation": "post__v1_custom_connections_id_ingestions",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/custom-ingestions/{id}",
+      "operation": "get__v1_custom_ingestions_id_",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/custom-schedules",
+      "operation": "post__v1_custom_schedules",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/custom-schedules",
+      "operation": "get__v1_custom_schedules",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/custom-schedules/{id}",
+      "operation": "get__v1_custom_schedules_id_",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/custom-schedules/{id}/pause",
+      "operation": "post__v1_custom_schedules_id_pause",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/custom-schedules/{id}/resume",
+      "operation": "post__v1_custom_schedules_id_resume",
+      "owner": "dados",
+      "reason": "The pilot excludes ingestion with user-supplied Python code, including secret storage, execution and destination configuration."
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/compute-pools/{id}",
+      "operation": "delete__v1_compute_pools_id_",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/dashboards/{id}",
+      "operation": "delete__v1_dashboards_id_",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/dashboards/{id}/schedules",
+      "operation": "delete__v1_dashboards_id_schedules",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/declarative-pipelines/{id}",
+      "operation": "delete__v1_declarative_pipelines_id_",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/compute-pools",
+      "operation": "get__v1_compute_pools",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/compute-pools/{id}",
+      "operation": "get__v1_compute_pools_id_",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/connectors",
+      "operation": "get__v1_connectors",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/connectors/{id}",
+      "operation": "get__v1_connectors_id_",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/dashboards",
+      "operation": "get__v1_dashboards",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/dashboards/{id}",
+      "operation": "get__v1_dashboards_id_",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/dashboards/{id}/draft",
+      "operation": "get__v1_dashboards_id_draft",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/dashboards/{id}/schedules",
+      "operation": "get__v1_dashboards_id_schedules",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/dashboards/{id}/versions/{version}",
+      "operation": "get__v1_dashboards_id_versions_version_",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/database-connections",
+      "operation": "get__v1_database_connections",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/database-connections/{id}",
+      "operation": "get__v1_database_connections_id_",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/database-connections/{id}/schemas",
+      "operation": "get__v1_database_connections_id_schemas",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/database-connections/{id}/tables",
+      "operation": "get__v1_database_connections_id_tables",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/database-ingestions/{id}",
+      "operation": "get__v1_database_ingestions_id_",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/declarative-pipelines",
+      "operation": "get__v1_declarative_pipelines",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/declarative-pipelines/{id}",
+      "operation": "get__v1_declarative_pipelines_id_",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/declarative-pipelines/{id}/events",
+      "operation": "get__v1_declarative_pipelines_id_events",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/declarative-pipelines/{id}/graph",
+      "operation": "get__v1_declarative_pipelines_id_graph",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/declarative-pipelines/{id}/updates",
+      "operation": "get__v1_declarative_pipelines_id_updates",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/declarative-pipelines/{id}/updates/{updateId}",
+      "operation": "get__v1_declarative_pipelines_id_updates_updateId_",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/engines",
+      "operation": "get__v1_engines",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/engines/{id}/capabilities",
+      "operation": "get__v1_engines_id_capabilities",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/ingestions",
+      "operation": "get__v1_ingestions",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/ingestions/{id}",
+      "operation": "get__v1_ingestions_id_",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/ingestion-uploads/{id}",
+      "operation": "get__v1_ingestion_uploads_id_",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/object-storage-connections",
+      "operation": "get__v1_object_storage_connections",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/object-storage-connections/{id}",
+      "operation": "get__v1_object_storage_connections_id_",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/object-storage-ingestions/{id}",
+      "operation": "get__v1_object_storage_ingestions_id_",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/object-storage-operations/{id}",
+      "operation": "get__v1_object_storage_operations_id_",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/object-storage-operations/{id}/content",
+      "operation": "get__v1_object_storage_operations_id_content",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/object-storage-schedules",
+      "operation": "get__v1_object_storage_schedules",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/volumes/{id}/external-operations/{operationId}",
+      "operation": "get__v1_volumes_id_external_operations_operationId_",
+      "owner": "Data",
+      "reason": "The database ingestion proposal uses SecretRef and excludes external volume operations such as listing, downloading and uploading files or creating and deleting folders."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/volumes/{id}/external-operations/{operationId}/content",
+      "operation": "get__v1_volumes_id_external_operations_operationId_content",
+      "owner": "Data",
+      "reason": "The database ingestion proposal uses SecretRef and excludes external volume operations such as listing, downloading and uploading files or creating and deleting folders."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/pipelines",
+      "operation": "get__v1_pipelines",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/pipelines/{id}/runs",
+      "operation": "get__v1_pipelines_id_runs",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/pipelines/executions/{id}",
+      "operation": "get__v1_pipelines_executions_id_",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/runs",
+      "operation": "get__v1_runs",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/compute-pools/{id}",
+      "operation": "patch__v1_compute_pools_id_",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/dashboards/{id}",
+      "operation": "patch__v1_dashboards_id_",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/declarative-pipelines/{id}",
+      "operation": "patch__v1_declarative_pipelines_id_",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/compute-pools",
+      "operation": "post__v1_compute_pools",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/compute-pools/{id}/start",
+      "operation": "post__v1_compute_pools_id_start",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/compute-pools/{id}/stop",
+      "operation": "post__v1_compute_pools_id_stop",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/connectors",
+      "operation": "post__v1_connectors",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/dashboards/{id}/discard",
+      "operation": "post__v1_dashboards_id_discard",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/dashboards/{id}/unpublish",
+      "operation": "post__v1_dashboards_id_unpublish",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/dashboards/{id}/draft",
+      "operation": "post__v1_dashboards_id_draft",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/dashboards/{id}/publish",
+      "operation": "post__v1_dashboards_id_publish",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/dashboards/{id}/schedules",
+      "operation": "post__v1_dashboards_id_schedules",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/dashboards/{id}/schedules/pause",
+      "operation": "post__v1_dashboards_id_schedules_pause",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/dashboards/{id}/schedules/resume",
+      "operation": "post__v1_dashboards_id_schedules_resume",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/dashboards/{id}/widgets/{widgetId}:read",
+      "operation": "post__v1_dashboards_id_widgets_widgetId_read",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/dashboards/{id}/widgets/{widgetId}/runs",
+      "operation": "post__v1_dashboards_id_widgets_widgetId_runs",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/database-connections/{id}/test",
+      "operation": "post__v1_database_connections_id_test",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/declarative-pipelines",
+      "operation": "post__v1_declarative_pipelines",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/declarative-pipelines/{id}/updates",
+      "operation": "post__v1_declarative_pipelines_id_updates",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/declarative-pipelines/{id}/updates/{updateId}/stop",
+      "operation": "post__v1_declarative_pipelines_id_updates_updateId_stop",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/ingestions",
+      "operation": "post__v1_ingestions",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/ingestions/{id}/drift-decision",
+      "operation": "post__v1_ingestions_id_drift_decision",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/ingestion-uploads",
+      "operation": "post__v1_ingestion_uploads",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/ingestion-uploads/{id}/complete",
+      "operation": "post__v1_ingestion_uploads_id_complete",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/ingestion-uploads/{id}/chunks/{offset}",
+      "operation": "put__v1_ingestion_uploads_id_chunks_offset_",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/ingestion-uploads/{id}",
+      "operation": "delete__v1_ingestion_uploads_id_",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/internal/engines/{id}/submit",
+      "operation": "post__v1_internal_engines_id_submit",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/internal/runs/{id}/commit",
+      "operation": "post__v1_internal_runs_id_commit",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/internal/runs/{id}/heartbeat",
+      "operation": "post__v1_internal_runs_id_heartbeat",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/object-storage-connections",
+      "operation": "post__v1_object_storage_connections",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/object-storage-connections/{id}/fetch",
+      "operation": "post__v1_object_storage_connections_id_fetch",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/object-storage-connections/{id}/ingest",
+      "operation": "post__v1_object_storage_connections_id_ingest",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/object-storage-connections/{id}/list",
+      "operation": "post__v1_object_storage_connections_id_list",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/object-storage-connections/{id}/test",
+      "operation": "post__v1_object_storage_connections_id_test",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/object-storage-schedules",
+      "operation": "post__v1_object_storage_schedules",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/object-storage-schedules/{id}/pause",
+      "operation": "post__v1_object_storage_schedules_id_pause",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/object-storage-schedules/{id}/resume",
+      "operation": "post__v1_object_storage_schedules_id_resume",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/volumes/{id}/external-operations",
+      "operation": "post__v1_volumes_id_external_operations",
+      "owner": "Data",
+      "reason": "The database ingestion proposal uses SecretRef and excludes external volume operations such as listing, downloading and uploading files or creating and deleting folders."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/pipelines",
+      "operation": "post__v1_pipelines",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/pipelines/{id}/executions",
+      "operation": "post__v1_pipelines_id_executions",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/pipelines/{id}/versions",
+      "operation": "post__v1_pipelines_id_versions",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/pipelines/{id}/versions/{version}",
+      "operation": "post__v1_pipelines_id_versions_version_",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/pipelines/{id}/versions/{version}/publish",
+      "operation": "post__v1_pipelines_id_versions_version_publish",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/pipelines/executions/{id}/advance",
+      "operation": "post__v1_pipelines_executions_id_advance",
+      "owner": "Transformation",
+      "reason": "The pilot explains a selected pipeline version. It excludes pipeline listings, edits, execution and events."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/runs",
+      "operation": "post__v1_runs",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/runs/{id}/cancel",
+      "operation": "post__v1_runs_id_cancel",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/dashboards/{id}/tags",
+      "operation": "put__v1_dashboards_id_tags",
+      "owner": "Applications",
+      "reason": "The pilot only proposes a new dashboard draft. Viewing, editing, publishing, managing widgets and scheduling are outside its scope."
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/database-connections/{id}/password",
+      "operation": "put__v1_database_connections_id_password",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Other connectors, uploads, inspection and load management are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/connectors/{id}/lifecycle",
+      "operation": "post__v1_connectors_id_lifecycle",
+      "owner": "Data",
+      "reason": "The pilot reads run and pipeline details and proposes dashboards and database ingestion using SecretRef. Connector management, including archival, restoration and deletion, is outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/connectors/{id}/start",
+      "operation": "post__v1_connectors_id_start",
+      "owner": "Data",
+      "reason": "Start submits an existing connector for execution. The pilot only proposes database ingestion using SecretRef and cannot start a connector."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/connectors/{id}/start-objects",
+      "operation": "post__v1_connectors_id_start_objects",
+      "owner": "Data",
+      "reason": "This operation starts reading objects the caller previously selected in S3. The pilot cannot start a connector."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/engines/{id}/sizes",
+      "operation": "get__v1_engines_id_sizes",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/compute-pools/{id}/owner",
+      "operation": "put__v1_compute_pools_id_owner",
+      "owner": "Foundation",
+      "reason": "Read-only diagnostics exclude compute management, run admission and run control."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/database-schedules",
+      "operation": "get__v1_database_schedules",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Creating and managing ingestion schedules are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/database-schedules",
+      "operation": "post__v1_database_schedules",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Creating and managing ingestion schedules are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/database-schedules/{id}",
+      "operation": "get__v1_database_schedules_id_",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Creating and managing ingestion schedules are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/database-schedules/{id}/pause",
+      "operation": "post__v1_database_schedules_id_pause",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Creating and managing ingestion schedules are outside its scope."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/database-schedules/{id}/resume",
+      "operation": "post__v1_database_schedules_id_resume",
+      "owner": "Data",
+      "reason": "The pilot only proposes database ingestion using SecretRef. Creating and managing ingestion schedules are outside its scope."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/odata-connections",
+      "operation": "get__v1_odata_connections",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/odata-connections",
+      "operation": "post__v1_odata_connections",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/odata-connections/{id}",
+      "operation": "get__v1_odata_connections_id_",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/odata-connections/{id}/test",
+      "operation": "post__v1_odata_connections_id_test",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/odata-connections/{id}/schemas",
+      "operation": "get__v1_odata_connections_id_schemas",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/odata-connections/{id}/tables",
+      "operation": "get__v1_odata_connections_id_tables",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/odata-connections/{id}/ingestions",
+      "operation": "post__v1_odata_connections_id_ingestions",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/odata-ingestions/{id}",
+      "operation": "get__v1_odata_ingestions_id_",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/odata-connections/{id}/password",
+      "operation": "put__v1_odata_connections_id_password",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/odata-schedules",
+      "operation": "get__v1_odata_schedules",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/odata-schedules",
+      "operation": "post__v1_odata_schedules",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/odata-schedules/{id}",
+      "operation": "get__v1_odata_schedules_id_",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/odata-schedules/{id}/pause",
+      "operation": "post__v1_odata_schedules_id_pause",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/odata-schedules/{id}/resume",
+      "operation": "post__v1_odata_schedules_id_resume",
+      "owner": "dados",
+      "reason": "Under DAT-286, the owner explicitly manages OData connections, discovery and ingestion outside the six pilot scenarios."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/hosted-apps/{name}/resources",
+      "operation": "get__v1_hosted_apps_name_resources",
+      "owner": "aplicacoes",
+      "reason": "Under DAT-279, the human responsible for the app manages its resource bindings outside the six pilot scenarios."
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/hosted-apps/{name}/resources",
+      "operation": "put__v1_hosted_apps_name_resources",
+      "owner": "aplicacoes",
+      "reason": "Under DAT-279, granting resources to the app identity requires an explicit decision outside the six pilot scenarios."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/hosted-apps",
+      "operation": "get__v1_hosted_apps",
+      "owner": "aplicacoes",
+      "reason": "Under DAT-279, people control the app runtime and use tickets to open apps. Both activities are outside the six pilot scenarios."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/hosted-apps",
+      "operation": "post__v1_hosted_apps",
+      "owner": "aplicacoes",
+      "reason": "Under DAT-279, people control the app runtime and use tickets to open apps. Both activities are outside the six pilot scenarios."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/hosted-apps/{name}",
+      "operation": "get__v1_hosted_apps_name_",
+      "owner": "aplicacoes",
+      "reason": "Under DAT-279, people control the app runtime and use tickets to open apps. Both activities are outside the six pilot scenarios."
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/hosted-apps/{name}",
+      "operation": "delete__v1_hosted_apps_name_",
+      "owner": "aplicacoes",
+      "reason": "Under DAT-279, people control the app runtime and use tickets to open apps. Both activities are outside the six pilot scenarios."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/hosted-apps/{name}/deployments",
+      "operation": "get__v1_hosted_apps_name_deployments",
+      "owner": "aplicacoes",
+      "reason": "Under DAT-279, people control the app runtime and use tickets to open apps. Both activities are outside the six pilot scenarios."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/hosted-apps/{name}/deployments",
+      "operation": "post__v1_hosted_apps_name_deployments",
+      "owner": "aplicacoes",
+      "reason": "Under DAT-279, people control the app runtime and use tickets to open apps. Both activities are outside the six pilot scenarios."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/hosted-apps/{name}/start",
+      "operation": "post__v1_hosted_apps_name_start",
+      "owner": "aplicacoes",
+      "reason": "Under DAT-279, people control the app runtime and use tickets to open apps. Both activities are outside the six pilot scenarios."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/hosted-apps/{name}/stop",
+      "operation": "post__v1_hosted_apps_name_stop",
+      "owner": "aplicacoes",
+      "reason": "Under DAT-279, people control the app runtime and use tickets to open apps. Both activities are outside the six pilot scenarios."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/hosted-apps/{name}/logs",
+      "operation": "get__v1_hosted_apps_name_logs",
+      "owner": "aplicacoes",
+      "reason": "Under DAT-279, people control the app runtime and use tickets to open apps. Both activities are outside the six pilot scenarios."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/hosted-apps/{name}/tickets",
+      "operation": "post__v1_hosted_apps_name_tickets",
+      "owner": "aplicacoes",
+      "reason": "Under DAT-279, people control the app runtime and use tickets to open apps. Both activities are outside the six pilot scenarios."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/hosted-apps/{name}/user-authorization",
+      "operation": "get__v1_hosted_apps_name_user_authorization",
+      "owner": "aplicacoes",
+      "reason": "Reading app authorization settings is outside the diagnostic and proposal workflows in the pilot."
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/hosted-apps/{name}/user-authorization",
+      "operation": "put__v1_hosted_apps_name_user_authorization",
+      "owner": "aplicacoes",
+      "reason": "Changing app authorization settings requires a separate decision by the app owner."
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/hosted-apps/{name}/user-authorization/consent",
+      "operation": "put__v1_hosted_apps_name_user_authorization_consent",
+      "owner": "aplicacoes",
+      "reason": "Only the user can grant consent to the app. The pilot cannot consent on the user's behalf."
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/hosted-apps/{name}/user-authorization/consent",
+      "operation": "delete__v1_hosted_apps_name_user_authorization_consent",
+      "owner": "aplicacoes",
+      "reason": "Revoking consent is a user decision outside the pilot."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/database-drivers",
+      "operation": "get__v1_database_drivers",
+      "owner": "dados",
+      "reason": "Driver discovery is separate from proposing a database connection or ingestion."
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/database-connections/{id}",
+      "operation": "patch__v1_database_connections_id_",
+      "owner": "dados",
+      "reason": "The pilot can propose a new database connection but cannot modify an existing connection."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/foreign-catalogs",
+      "operation": "get__v1_foreign_catalogs",
+      "owner": "dados",
+      "reason": "Listing foreign catalogs is a discovery task outside the database ingestion proposal."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/foreign-catalogs",
+      "operation": "post__v1_foreign_catalogs",
+      "owner": "dados",
+      "reason": "Creating a foreign catalog configures federated access and is outside the database ingestion proposal."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/foreign-catalogs/{name}",
+      "operation": "get__v1_foreign_catalogs_name_",
+      "owner": "dados",
+      "reason": "Inspecting a foreign catalog is outside the database ingestion proposal."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/foreign-catalogs/{name}/tables",
+      "operation": "get__v1_foreign_catalogs_name_tables",
+      "owner": "dados",
+      "reason": "Discovering tables in a foreign catalog is outside the database ingestion proposal."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/foreign-catalogs/{name}/tables/{schema}/{table}",
+      "operation": "get__v1_foreign_catalogs_name_tables_schema_table_",
+      "owner": "dados",
+      "reason": "Inspecting foreign table metadata is outside the database ingestion proposal."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/managed-connectors",
+      "operation": "get__v1_managed_connectors",
+      "owner": "dados",
+      "reason": "Browsing the managed connector registry is outside the database ingestion proposal."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/managed-connectors/{id}/prepare",
+      "operation": "post__v1_managed_connectors_id_prepare",
+      "owner": "dados",
+      "reason": "Preparing a managed connector is a separate setup step outside the database ingestion proposal."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/custom-connections/{id}/oauth",
+      "operation": "get__v1_custom_connections_id_oauth",
+      "owner": "dados",
+      "reason": "Checking OAuth status belongs to the managed connector authorization flow, which the pilot excludes."
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/custom-connections/{id}/oauth/app",
+      "operation": "put__v1_custom_connections_id_oauth_app",
+      "owner": "dados",
+      "reason": "Configuring an OAuth application requires separate credential management outside the pilot."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/custom-connections/{id}/oauth/start",
+      "operation": "get__v1_custom_connections_id_oauth_start",
+      "owner": "dados",
+      "reason": "Starting an interactive OAuth authorization flow requires user participation outside the pilot."
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/custom-connections/{id}/oauth",
+      "operation": "delete__v1_custom_connections_id_oauth",
+      "owner": "dados",
+      "reason": "Removing an OAuth authorization changes access to a connector and is outside the pilot."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/managed-connectors/oauth/callback",
+      "operation": "get__v1_managed_connectors_oauth_callback",
+      "owner": "dados",
+      "reason": "The OAuth callback completes the interactive authorization flow and is outside the pilot."
+    }
+  ],
+  "limitations": [
+    {
+      "name": "Error logs",
+      "owner": "Foundation",
+      "reason": "Coverage is limited to structured run failures and attempt metadata. No public operation exposes stdout or stderr. Downloading and interpreting raw logs requires a dedicated contract and handler."
+    },
+    {
+      "name": "Write proposals",
+      "owner": "Tess + Applications + Data",
+      "reason": "The checks only verify that catalog entries match the API contract and registered handlers. The target routes write directly. Execution remains disabled until proposals and human approval bound to the input and preview digests are implemented."
+    },
+    {
+      "name": "Other scenarios",
+      "owner": "Tess",
+      "reason": "The pilot excludes MCP, routing, memory, action execution, publishing and integration of the catalog with Tess."
+    }
+  ]
+}

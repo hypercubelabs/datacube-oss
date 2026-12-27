@@ -1,0 +1,4738 @@
+[
+  {
+    "protocol": "LogicalColumn",
+    "name": "Escala não ultrapassa precisão: aceita",
+    "input": {
+      "name": "amount",
+      "type": "decimal",
+      "nullable": false,
+      "precision": 24,
+      "scale": 2
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "LogicalColumn",
+    "name": "Escala não ultrapassa precisão: recusa",
+    "input": {
+      "name": "amount",
+      "type": "decimal",
+      "nullable": false,
+      "precision": 24,
+      "scale": 25
+    },
+    "accepted": false,
+    "code": "scale_exceeds_precision"
+  },
+  {
+    "protocol": "PolicyAccess",
+    "name": "Isolamento entre tenants: aceita",
+    "input": {
+      "resource": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "dataset",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "decision": {
+        "allow": true,
+        "policyVersion": "policy-v1",
+        "evaluatedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "rowFilterDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "allowedColumns": [
+          "amount"
+        ],
+        "purpose": "contract-validation",
+        "obligations": [
+          "audit"
+        ],
+        "reason": "allowed"
+      },
+      "currentPolicy": "policy-v1",
+      "now": "2026-10-21T12:00:00Z"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "PolicyAccess",
+    "name": "Isolamento entre tenants: recusa",
+    "input": {
+      "resource": {
+        "tenantId": "another-tenant",
+        "workspaceId": "workspace-fixture",
+        "kind": "dataset",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "decision": {
+        "allow": true,
+        "policyVersion": "policy-v1",
+        "evaluatedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "rowFilterDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "allowedColumns": [
+          "amount"
+        ],
+        "purpose": "contract-validation",
+        "obligations": [
+          "audit"
+        ],
+        "reason": "allowed"
+      },
+      "currentPolicy": "policy-v1",
+      "now": "2026-10-21T12:00:00Z"
+    },
+    "accepted": false,
+    "code": "forbidden"
+  },
+  {
+    "protocol": "PolicyAccess",
+    "name": "Revogação imediata: aceita",
+    "input": {
+      "resource": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "dataset",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "decision": {
+        "allow": true,
+        "policyVersion": "policy-v1",
+        "evaluatedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "rowFilterDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "allowedColumns": [
+          "amount"
+        ],
+        "purpose": "contract-validation",
+        "obligations": [
+          "audit"
+        ],
+        "reason": "allowed"
+      },
+      "currentPolicy": "policy-v1",
+      "now": "2026-10-21T12:00:00Z"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "PolicyAccess",
+    "name": "Revogação imediata: recusa",
+    "input": {
+      "resource": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "dataset",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "decision": {
+        "allow": true,
+        "policyVersion": "policy-v1",
+        "evaluatedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "rowFilterDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "allowedColumns": [
+          "amount"
+        ],
+        "purpose": "contract-validation",
+        "obligations": [
+          "audit"
+        ],
+        "reason": "allowed"
+      },
+      "currentPolicy": "policy-v2",
+      "now": "2026-10-21T12:00:00Z"
+    },
+    "accepted": false,
+    "code": "policy_revoked"
+  },
+  {
+    "protocol": "IdempotentMutation",
+    "name": "Resposta perdida reutiliza recibo",
+    "input": {
+      "previous": {
+        "tenantId": "tenant-fixture",
+        "subjectId": "synthetic-subject",
+        "operation": "create-run",
+        "key": "fixture-key-001",
+        "payloadDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "result": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "run",
+          "id": "run-001",
+          "version": "v1"
+        },
+        "committedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "incoming": {
+        "tenantId": "tenant-fixture",
+        "subjectId": "synthetic-subject",
+        "operation": "create-run",
+        "key": "fixture-key-001",
+        "payloadDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "result": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "run",
+          "id": "run-001",
+          "version": "v1"
+        },
+        "committedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "now": "2026-10-21T12:00:00Z"
+    },
+    "accepted": true,
+    "code": "replay_receipt"
+  },
+  {
+    "protocol": "IdempotentMutation",
+    "name": "Mesmo identificador com payload diferente",
+    "input": {
+      "previous": {
+        "tenantId": "tenant-fixture",
+        "subjectId": "synthetic-subject",
+        "operation": "create-run",
+        "key": "fixture-key-001",
+        "payloadDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "result": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "run",
+          "id": "run-001",
+          "version": "v1"
+        },
+        "committedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "incoming": {
+        "tenantId": "tenant-fixture",
+        "subjectId": "synthetic-subject",
+        "operation": "create-run",
+        "key": "fixture-key-001",
+        "payloadDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "result": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "run",
+          "id": "run-001",
+          "version": "v1"
+        },
+        "committedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "now": "2026-10-21T12:00:00Z"
+    },
+    "accepted": false,
+    "code": "idempotency_conflict"
+  },
+  {
+    "protocol": "IdempotentMutation",
+    "name": "Recibo de outro sujeito",
+    "input": {
+      "previous": {
+        "tenantId": "tenant-fixture",
+        "subjectId": "synthetic-subject",
+        "operation": "create-run",
+        "key": "fixture-key-001",
+        "payloadDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "result": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "run",
+          "id": "run-001",
+          "version": "v1"
+        },
+        "committedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "incoming": {
+        "tenantId": "tenant-fixture",
+        "subjectId": "another-subject",
+        "operation": "create-run",
+        "key": "fixture-key-001",
+        "payloadDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "result": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "run",
+          "id": "run-001",
+          "version": "v1"
+        },
+        "committedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "now": "2026-10-21T12:00:00Z"
+    },
+    "accepted": false,
+    "code": "idempotency_scope_mismatch"
+  },
+  {
+    "protocol": "RevisionWrite",
+    "name": "If-Match: aceita",
+    "input": {
+      "ifMatch": "r1",
+      "currentRevision": "r1"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "RevisionWrite",
+    "name": "If-Match: recusa",
+    "input": {
+      "ifMatch": "r1",
+      "currentRevision": "r2"
+    },
+    "accepted": false,
+    "code": "revision_conflict"
+  },
+  {
+    "protocol": "RunTransition",
+    "name": "Run segue commit: aceita",
+    "input": {
+      "from": "running",
+      "to": "committing"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "RunTransition",
+    "name": "Run segue commit: recusa",
+    "input": {
+      "from": "running",
+      "to": "succeeded"
+    },
+    "accepted": false,
+    "code": "invalid_transition"
+  },
+  {
+    "protocol": "RunTransition",
+    "name": "Cancelamento pede confirmação",
+    "input": {
+      "from": "running",
+      "to": "cancel_requested"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "RunTransition",
+    "name": "Cancelamento confirmado",
+    "input": {
+      "from": "cancel_requested",
+      "to": "canceled"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "RunTransition",
+    "name": "Cancelamento não desfaz commit",
+    "input": {
+      "from": "succeeded",
+      "to": "canceled"
+    },
+    "accepted": false,
+    "code": "invalid_transition"
+  },
+  {
+    "protocol": "CommitAttempt",
+    "name": "Worker antigo cercado por fencing: aceita",
+    "input": {
+      "lease": {
+        "runId": "run-001",
+        "attemptId": "attempt-001",
+        "workerId": "worker-fixture",
+        "fencingToken": 2,
+        "issuedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "heartbeatAt": "2026-10-21T12:00:00Z"
+      },
+      "receipt": {
+        "id": "commit-001",
+        "runId": "run-001",
+        "attemptId": "attempt-001",
+        "fencingToken": 2,
+        "outputs": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ],
+        "outputChecksums": [
+          "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        "committedAt": "2026-10-21T12:00:00Z",
+        "lineageEventId": "lineage-event-001",
+        "idempotencyKey": "fixture-key-001"
+      },
+      "currentFencingToken": 2,
+      "now": "2026-10-21T12:00:00Z",
+      "runState": "committing"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "CommitAttempt",
+    "name": "Worker antigo cercado por fencing: recusa",
+    "input": {
+      "lease": {
+        "runId": "run-001",
+        "attemptId": "attempt-001",
+        "workerId": "worker-fixture",
+        "fencingToken": 2,
+        "issuedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "heartbeatAt": "2026-10-21T12:00:00Z"
+      },
+      "receipt": {
+        "id": "commit-001",
+        "runId": "run-001",
+        "attemptId": "attempt-001",
+        "fencingToken": 2,
+        "outputs": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ],
+        "outputChecksums": [
+          "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        "committedAt": "2026-10-21T12:00:00Z",
+        "lineageEventId": "lineage-event-001",
+        "idempotencyKey": "fixture-key-001"
+      },
+      "currentFencingToken": 3,
+      "now": "2026-10-21T12:00:00Z",
+      "runState": "committing"
+    },
+    "accepted": false,
+    "code": "fence_stale"
+  },
+  {
+    "protocol": "CommitAttempt",
+    "name": "Lease vencido: aceita",
+    "input": {
+      "lease": {
+        "runId": "run-001",
+        "attemptId": "attempt-001",
+        "workerId": "worker-fixture",
+        "fencingToken": 2,
+        "issuedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "heartbeatAt": "2026-10-21T12:00:00Z"
+      },
+      "receipt": {
+        "id": "commit-001",
+        "runId": "run-001",
+        "attemptId": "attempt-001",
+        "fencingToken": 2,
+        "outputs": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ],
+        "outputChecksums": [
+          "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        "committedAt": "2026-10-21T12:00:00Z",
+        "lineageEventId": "lineage-event-001",
+        "idempotencyKey": "fixture-key-001"
+      },
+      "currentFencingToken": 2,
+      "now": "2026-10-21T12:00:00Z",
+      "runState": "committing"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "CommitAttempt",
+    "name": "Lease vencido: recusa",
+    "input": {
+      "lease": {
+        "runId": "run-001",
+        "attemptId": "attempt-001",
+        "workerId": "worker-fixture",
+        "fencingToken": 2,
+        "issuedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "heartbeatAt": "2026-10-21T12:00:00Z"
+      },
+      "receipt": {
+        "id": "commit-001",
+        "runId": "run-001",
+        "attemptId": "attempt-001",
+        "fencingToken": 2,
+        "outputs": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ],
+        "outputChecksums": [
+          "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        "committedAt": "2026-10-21T12:00:00Z",
+        "lineageEventId": "lineage-event-001",
+        "idempotencyKey": "fixture-key-001"
+      },
+      "currentFencingToken": 2,
+      "now": "2026-10-23T12:00:00Z",
+      "runState": "committing"
+    },
+    "accepted": false,
+    "code": "lease_expired"
+  },
+  {
+    "protocol": "CommitAttempt",
+    "name": "Recibo de outra tentativa: aceita",
+    "input": {
+      "lease": {
+        "runId": "run-001",
+        "attemptId": "attempt-001",
+        "workerId": "worker-fixture",
+        "fencingToken": 2,
+        "issuedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "heartbeatAt": "2026-10-21T12:00:00Z"
+      },
+      "receipt": {
+        "id": "commit-001",
+        "runId": "run-001",
+        "attemptId": "attempt-001",
+        "fencingToken": 2,
+        "outputs": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ],
+        "outputChecksums": [
+          "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        "committedAt": "2026-10-21T12:00:00Z",
+        "lineageEventId": "lineage-event-001",
+        "idempotencyKey": "fixture-key-001"
+      },
+      "currentFencingToken": 2,
+      "now": "2026-10-21T12:00:00Z",
+      "runState": "committing"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "CommitAttempt",
+    "name": "Recibo de outra tentativa: recusa",
+    "input": {
+      "lease": {
+        "runId": "run-001",
+        "attemptId": "attempt-001",
+        "workerId": "worker-fixture",
+        "fencingToken": 2,
+        "issuedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "heartbeatAt": "2026-10-21T12:00:00Z"
+      },
+      "receipt": {
+        "id": "commit-001",
+        "runId": "run-001",
+        "attemptId": "attempt-other",
+        "fencingToken": 2,
+        "outputs": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ],
+        "outputChecksums": [
+          "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        "committedAt": "2026-10-21T12:00:00Z",
+        "lineageEventId": "lineage-event-001",
+        "idempotencyKey": "fixture-key-001"
+      },
+      "currentFencingToken": 2,
+      "now": "2026-10-21T12:00:00Z",
+      "runState": "committing"
+    },
+    "accepted": false,
+    "code": "attempt_mismatch"
+  },
+  {
+    "protocol": "SnapshotPublish",
+    "name": "CAS do catálogo: aceita",
+    "input": {
+      "expectedSnapshotId": "s1",
+      "currentSnapshotId": "s1"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "SnapshotPublish",
+    "name": "CAS do catálogo: recusa",
+    "input": {
+      "expectedSnapshotId": "s1",
+      "currentSnapshotId": "s2"
+    },
+    "accepted": false,
+    "code": "snapshot_conflict"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Proposta preview não é submetível",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "preview",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "code": "proposal_not_submittable"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Proposta rejected não é submetível",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "rejected",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "code": "proposal_not_submittable"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Proposta expired não é submetível",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "expired",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "code": "proposal_not_submittable"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Proposta invalidated não é submetível",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "invalidated",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "code": "proposal_not_submittable"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Approve humano obrigatório: aceita",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Approve humano obrigatório: recusa",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": null,
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "code": "approval_required"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Aprovação revogada: aceita",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Aprovação revogada: recusa",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "revoked",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "code": "approval_required"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Preview modificado: aceita",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Preview modificado: recusa",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "code": "approval_binding"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Revisão material mudou: aceita",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Revisão material mudou: recusa",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 2,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "code": "revision_conflict"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Policy revogada antes do commit: aceita",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Policy revogada antes do commit: recusa",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v2",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "code": "policy_revoked"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Aprovação de outra proposta: aceita",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "ActionSubmission",
+    "name": "Aprovação de outra proposta: recusa",
+    "input": {
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "proposal": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "definition": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "input": {
+          "amount": {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        },
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "readSet": [
+          {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "object",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "typeId": "measurement",
+            "objectId": "synthetic-001",
+            "revision": 1,
+            "sourceSnapshot": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "dataset",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "snapshotId": "snapshot-001",
+              "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": {
+              "resource": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "object",
+                "id": "synthetic-001",
+                "version": "v1"
+              },
+              "typeId": "measurement",
+              "objectId": "synthetic-001",
+              "revision": 1,
+              "sourceSnapshot": {
+                "resource": {
+                  "tenantId": "tenant-fixture",
+                  "workspaceId": "workspace-fixture",
+                  "kind": "dataset",
+                  "id": "synthetic-001",
+                  "version": "v1"
+                },
+                "snapshotId": "snapshot-001",
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+              }
+            },
+            "property": "amount",
+            "owner": "source",
+            "mode": "writeback",
+            "proposedValue": {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          }
+        ],
+        "proposedBy": "tess",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "approval": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "another-proposal",
+          "version": "v1"
+        },
+        "previewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "inputDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "definitionVersion": "v1",
+        "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "state": "approved",
+        "policyVersion": "policy-v1",
+        "decidedAt": "2026-10-21T12:00:00Z",
+        "expiresAt": "2026-10-22T12:00:00Z"
+      },
+      "invocation": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-invocation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "proposal": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "action-proposal",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "approval": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "approval",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "expectedPreviewDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "idempotencyKey": "fixture-key-001",
+        "policyVersion": "policy-v1",
+        "state": "accepted",
+        "externalEffects": []
+      },
+      "now": "2026-10-21T12:00:00Z",
+      "policyVersion": "policy-v1",
+      "readSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "currentReadSet": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "typeId": "measurement",
+          "objectId": "synthetic-001",
+          "revision": 1,
+          "sourceSnapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "code": "approval_binding"
+  },
+  {
+    "protocol": "ObjectWrite",
+    "name": "Campo de origem requer writeback: aceita",
+    "input": {
+      "owner": "source",
+      "mode": "writeback"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "ObjectWrite",
+    "name": "Campo de origem requer writeback: recusa",
+    "input": {
+      "owner": "source",
+      "mode": "local"
+    },
+    "accepted": false,
+    "code": "field_ownership"
+  },
+  {
+    "protocol": "ObjectWrite",
+    "name": "Campo derivado não aceita escrita",
+    "input": {
+      "owner": "derived",
+      "mode": "local"
+    },
+    "accepted": false,
+    "code": "field_ownership"
+  },
+  {
+    "protocol": "RoutingChoice",
+    "name": "Somente candidatos permitidos: aceita",
+    "input": {
+      "decision": {
+        "selected": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "model",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "candidates": [
+          {
+            "model": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "model",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "score": 1,
+            "confidence": 1
+          }
+        ],
+        "decider": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "decider",
+          "id": "local-rules",
+          "version": "v1"
+        },
+        "reason": "rules",
+        "policyVersion": "policy-v1",
+        "costUsd": "0",
+        "latencyMillis": 1
+      },
+      "policy": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "routing-policy",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "mode": "rules",
+        "automaticEnabled": false,
+        "allowedModels": [
+          {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "model",
+            "id": "synthetic-001",
+            "version": "v1"
+          }
+        ],
+        "allowedDeciders": [],
+        "regions": [
+          "local"
+        ],
+        "retention": "none",
+        "externalContextAllowed": false,
+        "decider": null,
+        "minimumConfidence": 0.8,
+        "fallback": "local_rules",
+        "decisionTimeoutMillis": 3000,
+        "budgetUsd": "0"
+      },
+      "model": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "model",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "provider": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "provider",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "providerModelId": "synthetic-model",
+        "providerRevision": "synthetic-v1",
+        "reproducibility": "pinned",
+        "capabilities": [
+          "text",
+          "tool_call"
+        ],
+        "contextTokens": 4096,
+        "price": {
+          "currency": "USD",
+          "inputPerMillion": "0",
+          "outputPerMillion": "0",
+          "observedAt": "2026-10-21T12:00:00Z"
+        },
+        "allowed": true
+      },
+      "provider": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "provider",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "kind": "local",
+        "endpoint": "http://model.example.invalid",
+        "credential": null,
+        "regions": [
+          "local"
+        ],
+        "retention": "none",
+        "allowed": true,
+        "revision": 1
+      }
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "RoutingChoice",
+    "name": "Somente candidatos permitidos: recusa",
+    "input": {
+      "decision": {
+        "selected": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "model",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "candidates": [
+          {
+            "model": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "model",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "score": 1,
+            "confidence": 1
+          }
+        ],
+        "decider": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "decider",
+          "id": "local-rules",
+          "version": "v1"
+        },
+        "reason": "rules",
+        "policyVersion": "policy-v1",
+        "costUsd": "0",
+        "latencyMillis": 1
+      },
+      "policy": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "routing-policy",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "mode": "rules",
+        "automaticEnabled": false,
+        "allowedModels": [],
+        "allowedDeciders": [],
+        "regions": [
+          "local"
+        ],
+        "retention": "none",
+        "externalContextAllowed": false,
+        "decider": null,
+        "minimumConfidence": 0.8,
+        "fallback": "local_rules",
+        "decisionTimeoutMillis": 3000,
+        "budgetUsd": "0"
+      },
+      "model": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "model",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "provider": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "provider",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "providerModelId": "synthetic-model",
+        "providerRevision": "synthetic-v1",
+        "reproducibility": "pinned",
+        "capabilities": [
+          "text",
+          "tool_call"
+        ],
+        "contextTokens": 4096,
+        "price": {
+          "currency": "USD",
+          "inputPerMillion": "0",
+          "outputPerMillion": "0",
+          "observedAt": "2026-10-21T12:00:00Z"
+        },
+        "allowed": true
+      },
+      "provider": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "provider",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "kind": "local",
+        "endpoint": "http://model.example.invalid",
+        "credential": null,
+        "regions": [
+          "local"
+        ],
+        "retention": "none",
+        "allowed": true,
+        "revision": 1
+      }
+    },
+    "accepted": false,
+    "code": "model_not_allowed"
+  },
+  {
+    "protocol": "RoutingChoice",
+    "name": "Região do provedor: aceita",
+    "input": {
+      "decision": {
+        "selected": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "model",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "candidates": [
+          {
+            "model": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "model",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "score": 1,
+            "confidence": 1
+          }
+        ],
+        "decider": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "decider",
+          "id": "local-rules",
+          "version": "v1"
+        },
+        "reason": "rules",
+        "policyVersion": "policy-v1",
+        "costUsd": "0",
+        "latencyMillis": 1
+      },
+      "policy": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "routing-policy",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "mode": "rules",
+        "automaticEnabled": false,
+        "allowedModels": [
+          {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "model",
+            "id": "synthetic-001",
+            "version": "v1"
+          }
+        ],
+        "allowedDeciders": [],
+        "regions": [
+          "local"
+        ],
+        "retention": "none",
+        "externalContextAllowed": false,
+        "decider": null,
+        "minimumConfidence": 0.8,
+        "fallback": "local_rules",
+        "decisionTimeoutMillis": 3000,
+        "budgetUsd": "0"
+      },
+      "model": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "model",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "provider": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "provider",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "providerModelId": "synthetic-model",
+        "providerRevision": "synthetic-v1",
+        "reproducibility": "pinned",
+        "capabilities": [
+          "text",
+          "tool_call"
+        ],
+        "contextTokens": 4096,
+        "price": {
+          "currency": "USD",
+          "inputPerMillion": "0",
+          "outputPerMillion": "0",
+          "observedAt": "2026-10-21T12:00:00Z"
+        },
+        "allowed": true
+      },
+      "provider": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "provider",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "kind": "local",
+        "endpoint": "http://model.example.invalid",
+        "credential": null,
+        "regions": [
+          "local"
+        ],
+        "retention": "none",
+        "allowed": true,
+        "revision": 1
+      }
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "RoutingChoice",
+    "name": "Região do provedor: recusa",
+    "input": {
+      "decision": {
+        "selected": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "model",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "candidates": [
+          {
+            "model": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "model",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "score": 1,
+            "confidence": 1
+          }
+        ],
+        "decider": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "decider",
+          "id": "local-rules",
+          "version": "v1"
+        },
+        "reason": "rules",
+        "policyVersion": "policy-v1",
+        "costUsd": "0",
+        "latencyMillis": 1
+      },
+      "policy": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "routing-policy",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "mode": "rules",
+        "automaticEnabled": false,
+        "allowedModels": [
+          {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "model",
+            "id": "synthetic-001",
+            "version": "v1"
+          }
+        ],
+        "allowedDeciders": [],
+        "regions": [
+          "local"
+        ],
+        "retention": "none",
+        "externalContextAllowed": false,
+        "decider": null,
+        "minimumConfidence": 0.8,
+        "fallback": "local_rules",
+        "decisionTimeoutMillis": 3000,
+        "budgetUsd": "0"
+      },
+      "model": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "model",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "provider": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "provider",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "providerModelId": "synthetic-model",
+        "providerRevision": "synthetic-v1",
+        "reproducibility": "pinned",
+        "capabilities": [
+          "text",
+          "tool_call"
+        ],
+        "contextTokens": 4096,
+        "price": {
+          "currency": "USD",
+          "inputPerMillion": "0",
+          "outputPerMillion": "0",
+          "observedAt": "2026-10-21T12:00:00Z"
+        },
+        "allowed": true
+      },
+      "provider": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "provider",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "kind": "local",
+        "endpoint": "http://model.example.invalid",
+        "credential": null,
+        "regions": [
+          "external"
+        ],
+        "retention": "none",
+        "allowed": true,
+        "revision": 1
+      }
+    },
+    "accepted": false,
+    "code": "provider_policy"
+  },
+  {
+    "protocol": "ResultAccess",
+    "name": "Cursor vinculado a filtro: aceita",
+    "input": {
+      "result": {
+        "run": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "run",
+          "id": "run-001",
+          "version": "v1"
+        },
+        "schema": {
+          "columns": [
+            {
+              "name": "amount",
+              "type": "decimal",
+              "nullable": false,
+              "precision": 24,
+              "scale": 2
+            }
+          ],
+          "schemaVersion": "v1"
+        },
+        "rows": [
+          [
+            {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          ]
+        ],
+        "page": {
+          "nextCursor": null,
+          "filterDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "order": "id:asc",
+          "expiresAt": "2026-10-22T12:00:00Z",
+          "limit": 100,
+          "partial": false
+        },
+        "policyVersion": "policy-v1",
+        "snapshot": {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshotId": "snapshot-001",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "byteLimit": 1024
+      },
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "currentPolicy": "policy-v1",
+      "now": "2026-10-21T12:00:00Z",
+      "filterDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "order": "id:asc"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "ResultAccess",
+    "name": "Cursor vinculado a filtro: recusa",
+    "input": {
+      "result": {
+        "run": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "run",
+          "id": "run-001",
+          "version": "v1"
+        },
+        "schema": {
+          "columns": [
+            {
+              "name": "amount",
+              "type": "decimal",
+              "nullable": false,
+              "precision": 24,
+              "scale": 2
+            }
+          ],
+          "schemaVersion": "v1"
+        },
+        "rows": [
+          [
+            {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          ]
+        ],
+        "page": {
+          "nextCursor": null,
+          "filterDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "order": "id:asc",
+          "expiresAt": "2026-10-22T12:00:00Z",
+          "limit": 100,
+          "partial": false
+        },
+        "policyVersion": "policy-v1",
+        "snapshot": {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshotId": "snapshot-001",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "byteLimit": 1024
+      },
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "currentPolicy": "policy-v1",
+      "now": "2026-10-21T12:00:00Z",
+      "filterDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "order": "id:asc"
+    },
+    "accepted": false,
+    "code": "cursor_binding"
+  },
+  {
+    "protocol": "ResultAccess",
+    "name": "TTL de resultado: aceita",
+    "input": {
+      "result": {
+        "run": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "run",
+          "id": "run-001",
+          "version": "v1"
+        },
+        "schema": {
+          "columns": [
+            {
+              "name": "amount",
+              "type": "decimal",
+              "nullable": false,
+              "precision": 24,
+              "scale": 2
+            }
+          ],
+          "schemaVersion": "v1"
+        },
+        "rows": [
+          [
+            {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          ]
+        ],
+        "page": {
+          "nextCursor": null,
+          "filterDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "order": "id:asc",
+          "expiresAt": "2026-10-22T12:00:00Z",
+          "limit": 100,
+          "partial": false
+        },
+        "policyVersion": "policy-v1",
+        "snapshot": {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshotId": "snapshot-001",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "byteLimit": 1024
+      },
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "currentPolicy": "policy-v1",
+      "now": "2026-10-21T12:00:00Z",
+      "filterDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "order": "id:asc"
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "ResultAccess",
+    "name": "TTL de resultado: recusa",
+    "input": {
+      "result": {
+        "run": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "run",
+          "id": "run-001",
+          "version": "v1"
+        },
+        "schema": {
+          "columns": [
+            {
+              "name": "amount",
+              "type": "decimal",
+              "nullable": false,
+              "precision": 24,
+              "scale": 2
+            }
+          ],
+          "schemaVersion": "v1"
+        },
+        "rows": [
+          [
+            {
+              "type": "decimal",
+              "value": "12345678901234567890.25"
+            }
+          ]
+        ],
+        "page": {
+          "nextCursor": null,
+          "filterDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "order": "id:asc",
+          "expiresAt": "2026-10-22T12:00:00Z",
+          "limit": 100,
+          "partial": false
+        },
+        "policyVersion": "policy-v1",
+        "snapshot": {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshotId": "snapshot-001",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "byteLimit": 1024
+      },
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "currentPolicy": "policy-v1",
+      "now": "2026-10-23T12:00:00Z",
+      "filterDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "order": "id:asc"
+    },
+    "accepted": false,
+    "code": "expired_or_revoked"
+  },
+  {
+    "protocol": "RestoreTraffic",
+    "name": "Exclusões reaplicadas antes do tráfego: aceita",
+    "input": {
+      "plan": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "restore",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "backup": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "backup",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "targetInstallation": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "installation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "deletionLedger": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "ledger",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "reappliedDeletionLedger": true,
+        "reconciliationReport": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "dataset",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "trafficAllowed": true,
+        "state": "verified"
+      }
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "RestoreTraffic",
+    "name": "Exclusões reaplicadas antes do tráfego: recusa",
+    "input": {
+      "plan": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "restore",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "backup": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "backup",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "targetInstallation": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "installation",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "deletionLedger": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "ledger",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "reappliedDeletionLedger": false,
+        "reconciliationReport": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "dataset",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "trafficAllowed": true,
+        "state": "verified"
+      }
+    },
+    "accepted": false,
+    "code": "restore_not_reconciled"
+  },
+  {
+    "protocol": "ImmutablePublication",
+    "name": "Publicado imutável: aceita",
+    "input": {
+      "previous": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "artifact",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "kind": "pipeline",
+        "semver": "1.0.0",
+        "state": "published",
+        "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "schemaVersion": "1",
+        "apiCompatibility": {
+          "min": "1.0.0",
+          "max": "1.9.9"
+        },
+        "runtimeCompatibility": {
+          "min": "1.0.0",
+          "max": "1.9.9"
+        },
+        "dependencies": [],
+        "permissions": [
+          "dataset.read"
+        ],
+        "sbomDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "provenanceDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "signature": {
+          "keyId": "synthetic-key-reference",
+          "algorithm": "ed25519",
+          "value": "synthetic-signature-not-valid-cryptography"
+        }
+      },
+      "next": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "artifact",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "kind": "pipeline",
+        "semver": "1.0.0",
+        "state": "published",
+        "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "schemaVersion": "1",
+        "apiCompatibility": {
+          "min": "1.0.0",
+          "max": "1.9.9"
+        },
+        "runtimeCompatibility": {
+          "min": "1.0.0",
+          "max": "1.9.9"
+        },
+        "dependencies": [],
+        "permissions": [
+          "dataset.read"
+        ],
+        "sbomDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "provenanceDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "signature": {
+          "keyId": "synthetic-key-reference",
+          "algorithm": "ed25519",
+          "value": "synthetic-signature-not-valid-cryptography"
+        }
+      }
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "ImmutablePublication",
+    "name": "Publicado imutável: recusa",
+    "input": {
+      "previous": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "artifact",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "kind": "pipeline",
+        "semver": "1.0.0",
+        "state": "published",
+        "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "schemaVersion": "1",
+        "apiCompatibility": {
+          "min": "1.0.0",
+          "max": "1.9.9"
+        },
+        "runtimeCompatibility": {
+          "min": "1.0.0",
+          "max": "1.9.9"
+        },
+        "dependencies": [],
+        "permissions": [
+          "dataset.read"
+        ],
+        "sbomDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "provenanceDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "signature": {
+          "keyId": "synthetic-key-reference",
+          "algorithm": "ed25519",
+          "value": "synthetic-signature-not-valid-cryptography"
+        }
+      },
+      "next": {
+        "ref": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "artifact",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "kind": "pipeline",
+        "semver": "1.0.0",
+        "state": "published",
+        "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "schemaVersion": "1",
+        "apiCompatibility": {
+          "min": "1.0.0",
+          "max": "1.9.9"
+        },
+        "runtimeCompatibility": {
+          "min": "1.0.0",
+          "max": "1.9.9"
+        },
+        "dependencies": [],
+        "permissions": [
+          "dataset.read"
+        ],
+        "sbomDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "provenanceDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "signature": {
+          "keyId": "synthetic-key-reference",
+          "algorithm": "ed25519",
+          "value": "synthetic-signature-not-valid-cryptography"
+        }
+      }
+    },
+    "accepted": false,
+    "code": "immutable_version"
+  },
+  {
+    "protocol": "IndexActivation",
+    "name": "Embedding compatível: aceita",
+    "input": {
+      "modelDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "indexModelDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "dimensions": 768,
+      "indexDimensions": 768,
+      "validationPassed": true
+    },
+    "accepted": true,
+    "code": "accepted"
+  },
+  {
+    "protocol": "IndexActivation",
+    "name": "Embedding compatível: recusa",
+    "input": {
+      "modelDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "indexModelDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "dimensions": 768,
+      "indexDimensions": 1536,
+      "validationPassed": true
+    },
+    "accepted": false,
+    "code": "index_incompatible"
+  }
+]

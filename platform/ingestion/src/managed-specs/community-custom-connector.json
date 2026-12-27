@@ -1,0 +1,31 @@
+{
+  "specVersion": 1,
+  "id": "community-custom-connector",
+  "version": "1.0.0",
+  "connector": "managed:community-custom-connector",
+  "title": "Custom connector",
+  "vendor": "Datacube",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "none",
+    "fields": []
+  },
+  "egress": {
+    "kind": "destination",
+    "domains": []
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "15m",
+    "hourly",
+    "daily",
+    "weekly"
+  ],
+  "docs": null
+}

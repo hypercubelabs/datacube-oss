@@ -1,0 +1,9 @@
+reading_id,unit_id,observed_at,temperature_c,relative_humidity,is_example,sample_label
+EX-C001,EX-U03,2026-10-29T09:00:00Z,21.5,48,true,Fictional foundation sample
+EX-C002,EX-U03,2026-10-29T10:00:00Z,21.7,49,true,Fictional foundation sample
+EX-C003,EX-U03,2026-10-29T11:00:00Z,22.1,55,true,Fictional foundation sample
+EX-C004,EX-U03,2026-10-29T12:00:00Z,23.2,67,true,Fictional foundation sample
+EX-C005,EX-U03,2026-10-29T13:00:00Z,24.0,72,true,Fictional foundation sample
+EX-C006,EX-U03,2026-10-29T14:00:00Z,23.5,65,true,Fictional foundation sample
+EX-C007,EX-U03,2026-10-29T15:00:00Z,22.4,56,true,Fictional foundation sample
+EX-C008,EX-U03,2026-10-29T16:00:00Z,21.8,50,true,Fictional foundation sample

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "adapter": {
+    "id": "llama-local",
+    "providerKind": "local",
+    "protocol": "chat-completions",
+    "server": "llama-server (llama.cpp)",
+    "code": "platform/ai/router/src/llama.ts",
+    "supports": {
+      "tools": false,
+      "streaming": true,
+      "structuredOutput": false
+    },
+    "streaming": true,
+    "tools": false,
+    "vision": false
+  },
+  "egress": {
+    "schemes": [
+      "http",
+      "https"
+    ],
+    "hostKinds": [
+      "name",
+      "ip"
+    ],
+    "operatorList": "DATACUBE_MODEL_LOCAL_HOSTS",
+    "defaultHosts": [],
+    "addresses": "loopback ou rede privada",
+    "redirects": false,
+    "proxy": false,
+    "hostFormat": "host:porta",
+    "listEmpty": "nenhum destino (falha fechada); só a porta listada do host listado vale"
+  },
+  "request": {
+    "path": "/chat/completions",
+    "fields": [
+      "model",
+      "messages",
+      "max_tokens",
+      "stream",
+      "temperature",
+      "seed"
+    ],
+    "credentialHeader": "authorization: Bearer (opcional, para llama-server --api-key)"
+  },
+  "limits": {
+    "maxResponseBytes": 1048576,
+    "maxAnswerChars": 200000,
+    "connectTimeoutMillis": 10000,
+    "attemptTimeoutMillis": 60000,
+    "maxAttempts": 3
+  },
+  "pins": "runtime-lock.json"
+}

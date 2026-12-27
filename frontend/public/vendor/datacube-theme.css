@@ -1,0 +1,83 @@
+@import './hypercube-ui/src/index.css' layer(hypercube-ui);
+
+/* A SPA e o Dex compartilham esta entrada. revert-layer seleciona a definição
+   da biblioteca mesmo quando uma folha antiga do produto carrega depois. */
+html:root[data-brand='datacube'][data-theme] {
+  --bg: revert-layer;
+  --bg-side: revert-layer;
+  --surface: revert-layer;
+  --surface-2: revert-layer;
+  --surface-3: revert-layer;
+  --sunken: revert-layer;
+  --border: revert-layer;
+  --border-strong: revert-layer;
+  --divider: revert-layer;
+  --text: revert-layer;
+  --text-2: revert-layer;
+  --text-3: revert-layer;
+  --text-inv: revert-layer;
+  --primary: revert-layer;
+  --on-primary: revert-layer;
+  --primary-hover: revert-layer;
+  --accent-soft: revert-layer;
+  --red: revert-layer;
+  --shadow-sm: revert-layer;
+  --shadow-pop: revert-layer;
+  --font: revert-layer;
+  --fs: revert-layer;
+  --fs-xs: revert-layer;
+  --fs-lg: revert-layer;
+  --fs-2xl: revert-layer;
+  --r-xs: revert-layer;
+  --r-sm: revert-layer;
+  --r: revert-layer;
+  --r-full: revert-layer;
+
+  /* Os controles legados usam --accent como tinta dos links. */
+  --accent: var(--accent-ink);
+  --brand-signal: var(--acc-l);
+  --on-signal: var(--on-accent);
+  --focus: color-mix(in srgb, var(--brand-signal) 50%, var(--accent-ink));
+  --hover-bg: var(--surface-2);
+  --hover-line: var(--border-strong);
+  --active-bar: var(--focus);
+  --menu: var(--surface);
+  --modal-scrim: var(--overlay);
+  --auth-card-bg: var(--surface);
+  --dubois-background-primary: var(--surface);
+  --dubois-background-secondary: var(--surface-2);
+  --dubois-global-color: var(--text);
+  --dubois-text-primary: var(--text);
+  --dubois-text-secondary: var(--text-3);
+  --dubois-border: var(--border);
+  --dubois-border-decorative: var(--divider);
+  --dubois-action-default-border-default: var(--border);
+  --dubois-action-default-border-focus: var(--focus);
+  --dubois-action-default-background-hover: var(--surface-2);
+  --dubois-action-primary-background-default: var(--primary);
+  --dubois-action-primary-background-hover: var(--primary-hover);
+  --dubois-action-primary-text-default: var(--on-primary);
+  --dubois-action-primary-text-hover: var(--on-primary);
+  --db-color-background-primary: var(--surface);
+  --db-color-background-secondary: var(--surface-2);
+  --db-color-border: var(--border);
+  --db-color-text-primary: var(--text);
+  --db-color-text-secondary: var(--text-3);
+  --db-color-action-primary-background-default: var(--primary);
+  --db-color-action-primary-background-hover: var(--primary-hover);
+  --db-color-action-primary-text-default: var(--on-primary);
+  --db-color-action-primary-icon: var(--on-primary);
+  --db-color-action-link-default: var(--accent-ink);
+  --db-color-composer-background: var(--surface);
+  --db-color-table-background-unselected-default: var(--surface);
+  --db-color-table-background-unselected-hover: var(--surface-2);
+}
+
+:where(html:root[data-brand='datacube']) ::selection {
+  background-color: var(--brand-signal);
+  color: var(--on-signal);
+}
+
+:where(html:root[data-brand='datacube']) :focus-visible {
+  outline-color: var(--focus);
+}

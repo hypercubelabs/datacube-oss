@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "engine": {
+    "id": "custom-python",
+    "methods": [
+      "capabilities",
+      "validate",
+      "submit",
+      "status",
+      "cancel",
+      "collect"
+    ],
+    "dialect": "python",
+    "types": [
+      "string",
+      "decimal",
+      "integer",
+      "boolean",
+      "timestamp",
+      "date",
+      "binary",
+      "null"
+    ],
+    "tableOperations": [
+      "read",
+      "append",
+      "replace_snapshot",
+      "snapshot_cas"
+    ],
+    "streaming": false,
+    "gpu": false,
+    "udf": false,
+    "isolation": "sandbox",
+    "runtimeDigest": "sha256:32f9206c09231c632541b780c0b18e7bb46d577da96e1557bcfdf3dd5e7522d5"
+  },
+  "runtime": {
+    "image": "python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+    "platform": "linux/amd64",
+    "workerDir": "workers/python",
+    "mountPoint": "/opt/datacube-worker",
+    "command": [
+      "python",
+      "-I",
+      "-B",
+      "/opt/datacube-worker/worker.py"
+    ],
+    "user": "10001:10001",
+    "libs": {
+      "package": "pyspark-client",
+      "version": "4.1.1",
+      "dir": "adapters/engines/custom-python/libs",
+      "mountPoint": "/opt/datacube-libs",
+      "treeDigest": "sha256:e5a73ca3ef16d4355e57d50acb85d4f62cbcf06e776faf3274ef08c0d11e03b1"
+    }
+  },
+  "sandbox": {
+    "pidsLimit": 32,
+    "tmpfsBytes": 16777216,
+    "maxMemoryBytes": 268435456,
+    "nanoCpus": 1000000000,
+    "stdinMaxBytes": 1048576,
+    "stderrTailBytes": 2048
+  }
+}

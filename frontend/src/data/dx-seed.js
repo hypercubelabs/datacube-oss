@@ -1,0 +1,13 @@
+// DAT-9: Property types and roles used by Ontology screens, and the reference properties that the old wizard (colsFor in
+// services/dx-data.js) still reads. There are no objects, links or demo actions: everything comes from the server.
+const pr=(type,key,t,o={})=>({id:type+'.'+key,key,name:key,desc:o.desc||'',type:t,pk:!!o.pk,title:!!o.title,vis:o.vis||'Normal',hint:'Default',editable:true,searchable:true,sensitive:false,required:!!o.pk});
+export const SEED_PROPS={
+ order:[pr('order','order_id','String',{pk:1}),pr('order','order_number','String',{title:1}),pr('order','order_date','Date'),pr('order','total_value','Decimal',{desc:'Order total in USD'}),pr('order','status','String',{desc:'Open, Late, Delivered, Rescheduled'}),pr('order','promised_date','Date'),pr('order','owner','String'),pr('order','region','String'),pr('order','priority','String'),pr('order','customer','String',{desc:'Customer name (link key)'}),pr('order','supplier','String',{desc:'Supplier name (link key)'}),pr('order','days_late','Integer',{desc:'Days past the promised date'})],
+ customer:[pr('customer','customer_id','String',{pk:1}),pr('customer','name','String',{title:1}),pr('customer','city','String'),pr('customer','region','String'),pr('customer','segment','String'),pr('customer','credit_limit','Decimal'),pr('customer','created_at','Date')],
+ supplier:[pr('supplier','supplier_id','String',{pk:1}),pr('supplier','name','String',{title:1}),pr('supplier','category','String'),pr('supplier','state','String'),pr('supplier','on_time_rate','Double',{desc:'Share of on-time deliveries, last 90 days'}),pr('supplier','rating','Integer')],
+ product:[pr('product','sku','String',{pk:1}),pr('product','description','String',{title:1}),pr('product','category','String'),pr('product','supplier','String',{desc:'Supplier name (link key)'}),pr('product','unit_price','Decimal'),pr('product','stock','Integer')],
+ delivery:[pr('delivery','delivery_id','String',{pk:1}),pr('delivery','code','String',{title:1}),pr('delivery','order_id','String',{desc:'Order number (link key)'}),pr('delivery','warehouse_id','String',{desc:'Warehouse (link key)'}),pr('delivery','departed_at','Date'),pr('delivery','situation','String',{desc:'Scheduled, In transit, Held at warehouse, Delivered'})],
+ warehouse:[pr('warehouse','warehouse_id','String',{pk:1}),pr('warehouse','name','String',{title:1}),pr('warehouse','city','String'),pr('warehouse','region','String'),pr('warehouse','capacity','Integer',{desc:'Pallet positions'}),pr('warehouse','manager','String')]
+};
+export const BASE_TYPES=['String','Integer','Long','Double','Decimal','Boolean','Date','Timestamp'];
+export const GROUP_ROLES=['No access','Viewer','Editor','Owner'];

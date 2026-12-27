@@ -1,0 +1,328 @@
+{
+  "specVersion": 1,
+  "id": "databricks-servicenow",
+  "version": "1.0.0",
+  "connector": "managed:databricks-servicenow",
+  "title": "ServiceNow",
+  "vendor": "ServiceNow",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "basic",
+    "fields": [
+      {
+        "name": "base_url",
+        "label": "Instance URL (https://<instance>.service-now.com)",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "username",
+        "label": "Username",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.service-now.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "incident",
+      "path": "/api/now/table/incident",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "sysparm_offset",
+        "limitParam": "sysparm_limit",
+        "nextPath": null,
+        "pageSize": 100
+      },
+      "cursorField": "sys_updated_on",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "sys_id"
+      ],
+      "itemsPath": "result",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "sysparm_exclude_reference_link",
+          "value": "true"
+        }
+      ],
+      "columns": [
+        {
+          "name": "sys_id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "number",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "short_description",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "priority",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "sys_created_on",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "sys_updated_on",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "change_request",
+      "path": "/api/now/table/change_request",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "sysparm_offset",
+        "limitParam": "sysparm_limit",
+        "nextPath": null,
+        "pageSize": 100
+      },
+      "cursorField": "sys_updated_on",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "sys_id"
+      ],
+      "itemsPath": "result",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "sysparm_exclude_reference_link",
+          "value": "true"
+        }
+      ],
+      "columns": [
+        {
+          "name": "sys_id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "number",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "short_description",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "priority",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "sys_created_on",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "sys_updated_on",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "problem",
+      "path": "/api/now/table/problem",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "sysparm_offset",
+        "limitParam": "sysparm_limit",
+        "nextPath": null,
+        "pageSize": 100
+      },
+      "cursorField": "sys_updated_on",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "sys_id"
+      ],
+      "itemsPath": "result",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "sysparm_exclude_reference_link",
+          "value": "true"
+        }
+      ],
+      "columns": [
+        {
+          "name": "sys_id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "number",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "short_description",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "priority",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "sys_created_on",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "sys_updated_on",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "sys_user",
+      "path": "/api/now/table/sys_user",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "sysparm_offset",
+        "limitParam": "sysparm_limit",
+        "nextPath": null,
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "sys_id"
+      ],
+      "itemsPath": "result",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "sysparm_exclude_reference_link",
+          "value": "true"
+        }
+      ],
+      "columns": [
+        {
+          "name": "sys_id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "user_name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "sys_updated_on",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developer.servicenow.com/dev.do#!/reference/api/latest/rest/c_TableAPI",
+  "baseUrl": null,
+  "headers": []
+}

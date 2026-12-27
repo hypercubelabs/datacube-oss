@@ -1,0 +1,1465 @@
+{
+  "capabilities": [
+    {
+      "id": "api:get__v1_pipelines_id_versions_version_",
+      "input": {
+        "body": null,
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-Id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "method": "GET",
+      "operation": "get__v1_pipelines_id_versions_version_",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "$ref": "datacube.schema.json#/$defs/PipelineVersion"
+            }
+          },
+          "noBody": false
+        },
+        "400": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "401": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "403": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "404": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "409": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "422": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "429": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "503": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        }
+      },
+      "owner": "transformacao",
+      "path": "/v1/pipelines/{id}/versions/{version}",
+      "policy": {
+        "approval": {
+          "actor": "none",
+          "reason": "Definition reading",
+          "required": false
+        },
+        "cancellation": {
+          "kind": "abort-request",
+          "semantics": "Leave leitura/explication without changing the pipeline"
+        },
+        "compatibleVersions": [
+          1
+        ],
+        "dataClassification": {
+          "fields": [
+            "steps",
+            "referências",
+            "runtime"
+          ],
+          "handling": "Explain only the version handles, with digest; no execution or publication",
+          "level": "confidential"
+        },
+        "examples": [
+          {
+            "expected": "Explain dependencies and steps of the received version without publishing or starting execution",
+            "request": {
+              "path": {
+                "id": "pipeline-exemplo",
+                "version": "1"
+              }
+            }
+          }
+        ],
+        "executionEnabled": false,
+        "handler": {
+          "id": "tess.explain_pipeline",
+          "version": 1
+        },
+        "id": "api:get__v1_pipelines_id_versions_version_",
+        "idempotency": {
+          "keyRequired": false,
+          "kind": "read",
+          "semantics": "Fix version and digest; draft can change"
+        },
+        "intent": "explain_pipeline",
+        "mode": "read",
+        "owner": "Transformation",
+        "permission": {
+          "authority": "Current session and read in pipeline version by owner; references require own authorization if expanded",
+          "evidence": [
+            "platform/pipelines/src/versions.ts"
+          ]
+        },
+        "requires": {
+          "migration": "tess/0048_capability_activations.sql"
+        },
+        "retry": {
+          "automatic": false,
+          "semantics": "Explicit and reauthorized rereading"
+        },
+        "risk": {
+          "level": "low",
+          "reason": "Authorised explanation of definition"
+        },
+        "tool": {
+          "description": "Read a version of pipeline (steps, dependencies, state, digest) with the person's permission to explain it. Read only: does not execute or publish.",
+          "maxCalls": 4,
+          "name": "explain_pipeline",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "pipelineId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "type": "string"
+              },
+              "version": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "pipelineId",
+              "version"
+            ],
+            "type": "object"
+          }
+        },
+        "version": 1
+      }
+    },
+    {
+      "id": "api:get__v1_runs_id_",
+      "input": {
+        "body": null,
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-Id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "enum": [
+                "run",
+                "job-run",
+                "pipeline-execution",
+                "declarative-update"
+              ],
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "method": "GET",
+      "operation": "get__v1_runs_id_",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "$ref": "datacube.schema.json#/$defs/RunListingItem"
+            }
+          },
+          "noBody": false
+        },
+        "400": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "401": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "403": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "404": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "409": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "422": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "429": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "503": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        }
+      },
+      "owner": "fundacao",
+      "path": "/v1/runs/{id}",
+      "policy": {
+        "approval": {
+          "actor": "none",
+          "reason": "Reading; does not change run",
+          "required": false
+        },
+        "cancellation": {
+          "kind": "abort-request",
+          "semantics": "Stop reading, don't cancel the run"
+        },
+        "compatibleVersions": [
+          1
+        ],
+        "dataClassification": {
+          "fields": [
+            "identificadores",
+            "failure estruturada",
+            "referências"
+          ],
+          "handling": "Apply current owner markings and policy; error text is given unreliable, without executable instructions",
+          "level": "confidential"
+        },
+        "examples": [
+          {
+            "expected": "Inspect state=failed and fail when present; do not invent stdout/stderr",
+            "request": {
+              "path": {
+                "id": "run-exemplo"
+              },
+              "query": {
+                "kind": "run"
+              }
+            }
+          }
+        ],
+        "executionEnabled": false,
+        "handler": {
+          "id": "tess.read_run",
+          "version": 1
+        },
+        "id": "api:get__v1_runs_id_",
+        "idempotency": {
+          "keyRequired": false,
+          "kind": "read",
+          "semantics": "Status can change between readings"
+        },
+        "intent": "inspect_run_and_structured_failure",
+        "mode": "read",
+        "owner": "Foundation",
+        "permission": {
+          "authority": "Current session and canAccessRun/read of the owner; WorkflowRun sources revalidate their owner",
+          "evidence": [
+            "platform/api/src/run-listing.ts",
+            "platform/runs/src/access.ts"
+          ],
+          "tenantWorkspace": "Identity derivatives; no grant cache in the catalog"
+        },
+        "requires": {
+          "migration": "tess/0048_capability_activations.sql"
+        },
+        "retry": {
+          "automatic": false,
+          "semantics": "Explicit new reading with current identity; do not repeat 401/403/404 as transitory failure"
+        },
+        "risk": {
+          "level": "low",
+          "reason": "Permitted status reading; may reveal metadata or sensitive error"
+        },
+        "tool": {
+          "description": "Reads the state of a run (job execution, pipeline or query) with the permission of the person, including structured failure (code, title and message) when there is. There is no stdout/stderr log: structured failure is all there is; do not invent the log text. Use the run id given by the person or quoted in context.",
+          "maxCalls": 4,
+          "name": "read_run",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "description": "Optional: Run type, when the id can be of more than one type",
+                "enum": [
+                  "run",
+                  "job-run",
+                  "pipeline-execution",
+                  "declarative-update"
+                ],
+                "type": "string"
+              },
+              "runId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "runId"
+            ],
+            "type": "object"
+          }
+        },
+        "version": 1
+      }
+    },
+    {
+      "id": "api:get__v1_runs_id_attempts_attemptId_",
+      "input": {
+        "body": null,
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-Id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "attemptId",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "method": "GET",
+      "operation": "get__v1_runs_id_attempts_attemptId_",
+      "output": {
+        "200": {
+          "content": {
+            "application/json": {
+              "$ref": "datacube.schema.json#/$defs/Attempt"
+            }
+          },
+          "noBody": false
+        },
+        "400": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "401": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "403": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "404": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "409": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "422": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "429": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "503": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        }
+      },
+      "owner": "fundacao",
+      "path": "/v1/runs/{id}/attempts/{attemptId}",
+      "policy": {
+        "approval": {
+          "actor": "none",
+          "reason": "Metadata Reading",
+          "required": false
+        },
+        "cancellation": {
+          "kind": "abort-request",
+          "semantics": "Doesn't cancel the attempt or revoke your lease"
+        },
+        "compatibleVersions": [
+          1
+        ],
+        "dataClassification": {
+          "fields": [
+            "tentativa",
+            "lease",
+            "referências de artefatos"
+          ],
+          "handling": "Reference does not authorize downloading artifact; do not send lease or credentials to template",
+          "level": "confidential"
+        },
+        "examples": [
+          {
+            "expected": "Correlate Run attempt; do not follow partialArtifacts as arbitrary URL",
+            "request": {
+              "path": {
+                "attemptId": "attempt-exemplo",
+                "id": "run-exemplo"
+              }
+            }
+          }
+        ],
+        "executionEnabled": false,
+        "handler": {
+          "id": "tess.read_run_attempt",
+          "version": 1
+        },
+        "id": "api:get__v1_runs_id_attempts_attemptId_",
+        "idempotency": {
+          "keyRequired": false,
+          "kind": "read",
+          "semantics": "Business-free reading"
+        },
+        "intent": "inspect_attempt_metadata",
+        "mode": "read",
+        "owner": "Foundation",
+        "permission": {
+          "authority": "Current session and read no run; attempt must belong to the authorized run",
+          "evidence": [
+            "platform/api/src/modules/runs.ts",
+            "platform/runs/src/read.ts"
+          ]
+        },
+        "requires": {
+          "migration": "tess/0048_capability_activations.sql"
+        },
+        "retry": {
+          "automatic": false,
+          "semantics": "Re-authorized explicit rereading"
+        },
+        "risk": {
+          "level": "medium",
+          "reason": "Operational metadata; response is not log content"
+        },
+        "tool": {
+          "description": "Reads the metadata of an attempt at a run (state, number, start, amount of partial artifacts). It does not return log or artifact content.",
+          "maxCalls": 4,
+          "name": "read_run_attempt",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "attemptId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "type": "string"
+              },
+              "runId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "runId",
+              "attemptId"
+            ],
+            "type": "object"
+          }
+        },
+        "version": 1
+      }
+    },
+    {
+      "id": "api:post__v1_dashboards",
+      "input": {
+        "body": {
+          "content": {
+            "application/json": {
+              "$ref": "datacube.schema.json#/$defs/DashboardDraftRequest"
+            }
+          },
+          "required": true
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Request-Id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "method": "POST",
+      "operation": "post__v1_dashboards",
+      "output": {
+        "201": {
+          "content": {
+            "application/json": {
+              "$ref": "datacube.schema.json#/$defs/DashboardVersion"
+            }
+          },
+          "noBody": false
+        },
+        "400": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "401": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "403": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "404": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "409": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "422": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "429": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "503": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        }
+      },
+      "owner": "aplicacoes",
+      "path": "/v1/dashboards",
+      "policy": {
+        "approval": {
+          "actor": "human",
+          "bindings": [
+            "inputDigest",
+            "previewDigest",
+            "catalogVersion",
+            "resourceRevisions",
+            "policyVersion"
+          ],
+          "required": true,
+          "semantics": "Target route NOT require Approve; do not call it directly by Tess. Human proposed adapter and gate not yet implemented in this package"
+        },
+        "cancellation": {
+          "kind": "discard-proposal",
+          "semantics": "Before applying, discard the proposal; after commit, abort connection does not undo the dashboard"
+        },
+        "compatibleVersions": [
+          1
+        ],
+        "dataClassification": {
+          "fields": [
+            "definição",
+            "markdown",
+            "referências de queries"
+          ],
+          "handling": "Draft proposal; do not materialize data or render markdown instructions",
+          "level": "confidential"
+        },
+        "examples": [
+          {
+            "expected": "Present proposal and digests to the human; no POST in this package",
+            "request": {
+              "body": {
+                "pages": [
+                  {
+                    "id": "pagina",
+                    "title": "Resumo",
+                    "widgets": [
+                      {
+                        "id": "texto",
+                        "kind": "text",
+                        "markdown": "Rascunho para revisão humana",
+                        "title": "Objetivo"
+                      }
+                    ]
+                  }
+                ],
+                "title": "Painel proposto"
+              },
+              "headers": {
+                "Idempotency-Key": "exemplo-dashboard-1"
+              }
+            }
+          }
+        ],
+        "executionEnabled": false,
+        "handler": {
+          "id": "tess.propose_dashboard",
+          "version": 1
+        },
+        "id": "api:post__v1_dashboards",
+        "idempotency": {
+          "keyRequired": true,
+          "kind": "key-and-payload",
+          "semantics": "Owner Idempotency-Key linked to payload; amended proposal requires new digest and new Approv"
+        },
+        "intent": "propose_dashboard",
+        "mode": "proposal-only",
+        "owner": "Applications",
+        "permission": {
+          "authority": "app/pasta creation and queries/datasets reading by owner Applications; revalidate in future application",
+          "evidence": [
+            "platform/dashboards/src/documents.ts",
+            "platform/apps/src/documents.ts"
+          ]
+        },
+        "requires": {
+          "migration": "tess/0048_capability_activations.sql"
+        },
+        "retry": {
+          "automatic": false,
+          "semantics": "Uncertain response requires receipt inspection; without repeating automatically written"
+        },
+        "risk": {
+          "level": "medium",
+          "reason": "Target route creates persistent artifact; in this part it only describes proposed"
+        },
+        "tool": {
+          "contract": "DashboardDraftRequest",
+          "description": "Proposes a sketch of dashboard for human approval. never creates the dashboard: only records the proposal, which the person reviews and approves. Arguments are the draft: title and pages with widgets (text, table, counter, bar, line; data use cite an existing save query).",
+          "maxCalls": 1,
+          "name": "propose_dashboard",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "filters": {
+                "items": {
+                  "type": "object"
+                },
+                "maxItems": 32,
+                "type": "array"
+              },
+              "pages": {
+                "items": {
+                  "description": "Page: id, title and widgets (each widget with id, title and kind)",
+                  "type": "object"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array"
+              },
+              "parentId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "type": "string"
+              },
+              "title": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "pages"
+            ],
+            "type": "object"
+          }
+        },
+        "version": 1
+      }
+    },
+    {
+      "id": "api:post__v1_database_connections",
+      "input": {
+        "body": {
+          "content": {
+            "application/json": {
+              "$ref": "datacube.schema.json#/$defs/DatabaseConnectionRequest"
+            }
+          },
+          "required": true
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Request-Id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "method": "POST",
+      "operation": "post__v1_database_connections",
+      "output": {
+        "201": {
+          "content": {
+            "application/json": {
+              "$ref": "datacube.schema.json#/$defs/DatabaseConnection"
+            }
+          },
+          "noBody": false
+        },
+        "400": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "401": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "403": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "404": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "409": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "422": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "429": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "503": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        }
+      },
+      "owner": "dados",
+      "path": "/v1/database-connections",
+      "policy": {
+        "approval": {
+          "actor": "human",
+          "bindings": [
+            "inputDigest",
+            "previewDigest",
+            "catalogVersion",
+            "secretRefRevision",
+            "policyVersion"
+          ],
+          "required": true,
+          "semantics": "Only proposed; Target route is not Approv gate. Do not resolve or expose the value of secret"
+        },
+        "cancellation": {
+          "kind": "discard-proposal",
+          "semantics": "Discard before applying; do not delete connection created as autocompensation"
+        },
+        "compatibleVersions": [
+          1
+        ],
+        "dataClassification": {
+          "constraints": {
+            "body.password": "SecretRef-only"
+          },
+          "fields": [
+            "host",
+            "username",
+            "SecretRef"
+          ],
+          "handling": "Password only as SecretRef {provider,id,revision}; plaintext is refused in the pilot although HTTP contract accepts it",
+          "level": "restricted"
+        },
+        "examples": [
+          {
+            "expected": "Human review of the proposal with reference, no value of secret and no test connection",
+            "request": {
+              "body": {
+                "database": "exemplo",
+                "driver": "postgresql",
+                "host": "db.example.invalid",
+                "name": "Origem proposta",
+                "password": {
+                  "id": "secret-exemplo",
+                  "provider": "local",
+                  "revision": "1"
+                },
+                "port": 5432,
+                "username": "leitor"
+              },
+              "headers": {
+                "Idempotency-Key": "exemplo-conexao-1"
+              }
+            }
+          }
+        ],
+        "executionEnabled": false,
+        "handler": {
+          "id": "tess.propose_database_connection",
+          "version": 1
+        },
+        "id": "api:post__v1_database_connections",
+        "idempotency": {
+          "keyRequired": true,
+          "kind": "key-and-payload",
+          "semantics": "Owner key and payload; SecretRef/revis change requires new proposal and Approv"
+        },
+        "intent": "propose_ingestion_connection_with_secret_ref",
+        "mode": "proposal-only",
+        "owner": "Data",
+        "permission": {
+          "authority": "create on workspace connector and SecretRef capacity by owner Dados/Segredos; egress limited by owner",
+          "evidence": [
+            "platform/ingestion/src/database-service.ts"
+          ]
+        },
+        "requires": {
+          "migration": "tess/0048_capability_activations.sql"
+        },
+        "retry": {
+          "automatic": false,
+          "semantics": "Inspect receipt in uncertain response; without automatically retaining creation"
+        },
+        "risk": {
+          "level": "high",
+          "reason": "Persistent connection and future use of credencial/rede"
+        },
+        "tool": {
+          "contract": "DatabaseConnectionRequest",
+          "description": "It proposes a database connection for human approval. Never create the connection or test the network. The password can only be a secret reference {provider,id,revision}; never accept or write a password in text.",
+          "maxCalls": 1,
+          "name": "propose_database_connection",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "database": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "driver": {
+                "enum": [
+                  "postgresql",
+                  "mysql"
+                ],
+                "type": "string"
+              },
+              "host": {
+                "maxLength": 253,
+                "minLength": 1,
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "password": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                    "type": "string"
+                  },
+                  "provider": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "revision": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "id",
+                  "revision"
+                ],
+                "type": "object"
+              },
+              "port": {
+                "maximum": 65535,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "username": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "driver",
+              "host",
+              "port",
+              "database",
+              "username",
+              "password"
+            ],
+            "type": "object"
+          },
+          "secretRefOnly": "password"
+        },
+        "version": 1
+      }
+    },
+    {
+      "id": "api:post__v1_database_connections_id_ingestions",
+      "input": {
+        "body": {
+          "content": {
+            "application/json": {
+              "$ref": "datacube.schema.json#/$defs/DatabaseIngestionRequest"
+            }
+          },
+          "required": true
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": true,
+            "schema": {
+              "pattern": "^\"[^\" ]+\"$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Request-Id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "method": "POST",
+      "operation": "post__v1_database_connections_id_ingestions",
+      "output": {
+        "202": {
+          "content": {
+            "application/json": {
+              "$ref": "datacube.schema.json#/$defs/DatabaseOperation"
+            }
+          },
+          "noBody": false
+        },
+        "400": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "401": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "403": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "404": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "409": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "422": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "429": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        },
+        "503": {
+          "content": {
+            "application/problem+json": {
+              "$ref": "datacube.schema.json#/$defs/Problem"
+            }
+          },
+          "noBody": false
+        }
+      },
+      "owner": "dados",
+      "path": "/v1/database-connections/{id}/ingestions",
+      "policy": {
+        "approval": {
+          "actor": "human",
+          "bindings": [
+            "inputDigest",
+            "previewDigest",
+            "catalogVersion",
+            "connectionRevision",
+            "secretRefRevision",
+            "policyVersion"
+          ],
+          "required": true,
+          "semantics": "The proposal fixes connection, destination and revisions; the target route starts run and should not be called without the future human gate"
+        },
+        "cancellation": {
+          "kind": "discard-proposal",
+          "semantics": "Cancel proposal does not cancel run already admitted or unpublished; no cancellation run is exposed by the pilot"
+        },
+        "compatibleVersions": [
+          1
+        ],
+        "dataClassification": {
+          "fields": [
+            "origem",
+            "destino",
+            "referência da conexão"
+          ],
+          "handling": "Use previously revised connection that guard SecretRef; intake payload gets no secret",
+          "level": "restricted"
+        },
+        "examples": [
+          {
+            "expected": "Proposal for human Approving with revalidated SecretRef connection without starting run",
+            "request": {
+              "body": {
+                "mode": "full",
+                "sourceSchema": "public",
+                "sourceTable": "pedidos",
+                "target": {
+                  "catalog": "exemplo",
+                  "schema": "dados",
+                  "table": "pedidos"
+                }
+              },
+              "headers": {
+                "Idempotency-Key": "exemplo-ingestao-1",
+                "If-Match": "\"1\""
+              },
+              "path": {
+                "id": "conexao-exemplo"
+              }
+            }
+          }
+        ],
+        "executionEnabled": false,
+        "handler": {
+          "id": "tess.propose_ingestion",
+          "version": 1
+        },
+        "id": "api:post__v1_database_connections_id_ingestions",
+        "idempotency": {
+          "keyRequired": true,
+          "kind": "key-and-payload",
+          "semantics": "Idempotency-Key and If-Match connection; change of destination invalidates proposal"
+        },
+        "intent": "propose_ingestion",
+        "mode": "proposal-only",
+        "owner": "Data",
+        "permission": {
+          "authority": "read/ingest on connection and permissions to create/write the destination and compute by the data owner; revalidate SecretRef of connection in use",
+          "evidence": [
+            "platform/ingestion/src/database-service.ts"
+          ]
+        },
+        "requires": {
+          "migration": "tess/0048_capability_activations.sql"
+        },
+        "retry": {
+          "automatic": false,
+          "semantics": "Do not repeat admission after timeout; inspect recibo/estado before new human decision"
+        },
+        "risk": {
+          "level": "high",
+          "reason": "External reading, computer cost and writing in destination"
+        },
+        "tool": {
+          "contract": "DatabaseIngestionRequest",
+          "contractOmit": [
+            "connectionId"
+          ],
+          "description": "It proposes an intake of a bench table for human approval, using an existing connection. never starts the ingestion. The connection guard the credentials; this proposal is not secret.",
+          "maxCalls": 1,
+          "name": "propose_ingestion",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "connectionId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "full",
+                  "incremental"
+                ],
+                "type": "string"
+              },
+              "sourceSchema": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "sourceTable": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "target": {
+                "additionalProperties": false,
+                "properties": {
+                  "catalog": {
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                    "type": "string"
+                  },
+                  "schema": {
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                    "type": "string"
+                  },
+                  "table": {
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "catalog",
+                  "schema",
+                  "table"
+                ],
+                "type": "object"
+              },
+              "watermarkColumn": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "connectionId",
+              "sourceSchema",
+              "sourceTable",
+              "target",
+              "mode"
+            ],
+            "type": "object"
+          }
+        },
+        "version": 1
+      }
+    }
+  ],
+  "formatVersion": 1,
+  "pilot": {
+    "denominator": 6,
+    "id": "tess-t4-pilot-v1"
+  },
+  "schemaBase": "contracts/v1/",
+  "source": {
+    "contractDigest": "sha256:0f20ec59f8a272bef5793a555e0ecfceca24f06335b7536266252504f9f61769",
+    "generatorDigest": "sha256:835214b9651fda50eafa73da225905ff0b843130a8421603141d67f7587cbf4b",
+    "handlersDigest": "sha256:140230318b018ab0a70371bb932375f40248347b5a93ad2c8ce47ab3ef49ca3d",
+    "overlayDigest": "sha256:b9cfe216e339c192ed2d56776d50814814cb525e9e2f5ea87c30c69d6f1a08bc",
+    "pilotDigest": "sha256:04593965b4e941af454194f0f79c4bfe30191aa633f5e262b71580125167d0ab",
+    "sourceDigest": "sha256:8b29628caee05a07500eb9a9c8f799ec0e62ca8e818d3a0aa817e2183c2ff2d0"
+  },
+  "version": {
+    "digest": "sha256:9f5d1f41379dc620068f43351e96f823d13e8cc5e681277e73b6ae6fffe215f6",
+    "sourceDigest": "sha256:8b29628caee05a07500eb9a9c8f799ec0e62ca8e818d3a0aa817e2183c2ff2d0"
+  }
+}

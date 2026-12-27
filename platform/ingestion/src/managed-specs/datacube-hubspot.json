@@ -1,0 +1,205 @@
+{
+  "specVersion": 1,
+  "id": "databricks-hubspot",
+  "version": "1.0.0",
+  "connector": "managed:databricks-hubspot",
+  "title": "HubSpot",
+  "vendor": "HubSpot",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Private app access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.hubapi.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "contacts",
+      "path": "/crm/v3/objects/contacts",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "after",
+        "limitParam": "limit",
+        "nextPath": "paging.next.after",
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "results",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "archived",
+          "type": "boolean",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "properties",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "companies",
+      "path": "/crm/v3/objects/companies",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "after",
+        "limitParam": "limit",
+        "nextPath": "paging.next.after",
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "results",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "archived",
+          "type": "boolean",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "properties",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "deals",
+      "path": "/crm/v3/objects/deals",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "after",
+        "limitParam": "limit",
+        "nextPath": "paging.next.after",
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "results",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "archived",
+          "type": "boolean",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "properties",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developers.hubspot.com/docs/api/crm/understanding-the-crm",
+  "baseUrl": "https://api.hubapi.com",
+  "headers": []
+}

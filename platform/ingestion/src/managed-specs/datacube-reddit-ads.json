@@ -1,0 +1,47 @@
+{
+  "specVersion": 1,
+  "id": "databricks-reddit-ads",
+  "version": "1.0.0",
+  "connector": "managed:databricks-reddit-ads",
+  "title": "Reddit Ads",
+  "vendor": "Reddit",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "ads-api.reddit.com",
+      "www.reddit.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://ads-api.reddit.com/docs/v3/",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Reddit issues tokens with HTTP Basic client authentication and its Ads API response was not confirmed against a test account."
+}

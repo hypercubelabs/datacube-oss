@@ -1,0 +1,8 @@
+export function editorTokens(mode){const root=document.documentElement,prev=root.dataset.theme;root.dataset.theme=mode;const cs=getComputedStyle(root),g=(n)=>cs.getPropertyValue('--editor-'+n).trim();const t={};for(const [key,n] of [['bg','bg'],['fg','fg'],['lineNumber','line-number'],['lineNumberActive','line-number-active'],['lineHighlight','line-highlight'],['cursor','cursor'],['selection','selection'],['gutter','gutter'],['keyword','keyword'],['string','string'],['comment','comment']])t[key]=g(n);if(prev===undefined)delete root.dataset.theme;else root.dataset.theme=prev;return t;}
+const monacoEntry='/vendor/monaco-entry.js';
+let pending;
+export function loadEditorRuntime(){
+ if(!pending){const css=document.createElement('link');css.rel='stylesheet';css.href='/vendor/monaco-entry.css';document.head.append(css);window.MonacoEnvironment={getWorker:()=>new Worker(new URL('/vendor/editor-worker.js',location.origin),{type:'module'})};pending=import(/* @vite-ignore */ monacoEntry).then(({monaco})=>monaco);}
+ return pending;
+}
+export function defineEditorTheme(monaco,mode){const t=editorTokens(mode);monaco.editor.defineTheme('datacube-'+mode,{base:mode==='dark'?'vs-dark':'vs',inherit:true,rules:[{token:'keyword',foreground:t.keyword.slice(1)},{token:'string',foreground:t.string.slice(1)},{token:'comment',foreground:t.comment.slice(1)}],colors:{'editor.background':t.bg,'editor.foreground':t.fg,'editorLineNumber.foreground':t.lineNumber,'editorLineNumber.activeForeground':t.lineNumberActive,'editorCursor.foreground':t.cursor,'editor.selectionBackground':t.selection,'editorGutter.background':t.gutter}});}

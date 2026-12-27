@@ -1,0 +1,33 @@
+# Release porter of notifications (e-mail 465/443, Slack and webhook 443): separate instance of the Tess gateway, with own list
+# (DATACUBE_NOTIFICATION_HOSTS = host:porta). Only enters networks without port publication: the API reaches it by notification_egress (internal).
+services:
+  egress-notifications:
+    build:
+      context: ../../../platform
+      dockerfile: egress-notifications.Dockerfile
+    image: datacube-egress-notifications:local
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      NODE_OPTIONS: --max-old-space-size=32
+      DATACUBE_NOTIFICATION_HOSTS: ${DATACUBE_NOTIFICATION_HOSTS:-}
+    networks: [notification_egress, outbound]
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.25
+    pids_limit: 32
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, bash, /app/egress-health.sh, "8080", --proxy-only]
+      interval: 15s
+      timeout: 3s
+      retries: 6
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: '3'}
+networks:
+  notification_egress:
+    internal: true
+  outbound: {}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "engine": {
+    "id": "migration-sql",
+    "dialect": "migration-sql",
+    "runtimeDigest": "sha256:af4813b96617a446816b9bdc61f4e1a7ef7f2e50cd976df48b350f50bf99b80f"
+  },
+  "runtime": {
+    "image": "python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+    "platform": "linux/amd64",
+    "workerDir": "workers/python",
+    "mountPoint": "/opt/datacube-worker",
+    "command": [
+      "python3",
+      "-I",
+      "-B",
+      "/opt/datacube-worker/migration_sql.py"
+    ],
+    "user": "10001:10001",
+    "libs": {
+      "package": "python-3.12-migration",
+      "version": "1",
+      "dir": "adapters/runtimes/python-3.12-migration/libs",
+      "mountPoint": "/opt/datacube-libs",
+      "lock": "adapters/runtimes/python-3.12-migration/requirements.lock",
+      "treeDigest": "sha256:31a8b3c251d25db27a1b0bc6717a74932e98b4027bb2a46ba7f364cb79cb8d33"
+    }
+  },
+  "sandbox": {
+    "pidsLimit": 32,
+    "tmpfsBytes": 16777216,
+    "maxMemoryBytes": 201326592,
+    "minMemoryBytes": 201326592,
+    "nanoCpus": 1000000000,
+    "stdinMaxBytes": 1572864,
+    "stderrTailBytes": 2048
+  }
+}

@@ -1,0 +1,143 @@
+@import './tokens.css';
+@import './pages/account-demo.css';
+@import './pages/profile-local.css';
+@import './pages/switch-apps.css';
+@import './base.css';
+@import './components.css';
+@import './pages/home.css';
+@import './overlays.css';
+@import './states.css';
+@import './native-components.css';
+@import './native-authoring.css';
+@import './shell.css';
+@import './components/global-search.css';
+@import './components/search-page.css';
+@import './pages/apps.css';
+@import './pages/migration-new.css';
+@import './pages/workspace.css';
+@import './pages/editor.css';
+@import './pages/notebook-collab.css';
+@import './pages/notebook-cells.css';
+@import './pages/genie-one.css';
+@import './pages/tess-chat.css';
+@import './pages/lakebase.css';
+@import './pages/recents.css';
+@import './components/empty-state.css';
+@import './native-catalog.css';
+@import './pages/catalog.css';
+@import './native-recents.css';
+@import './resource-type-menu.css';
+@import './toast.css';
+@import './responsive.css';
+
+@import './pages/catalog-explorer.css';
+
+@import "./components/catalog-form.css";
+
+@import "./pages/catalog-table.css";
+
+@import './pages/catalog-table-panels.css';
+@import './pages/catalog-parity.css';
+@import './pages/data-quality.css';
+@import './pages/governance.css';
+@import './pages/data-classification.css';
+
+@import './pages/jobs-list.css';
+@import './pages/runs.css';
+
+@import './pages/job-detail.css';
+@import './pages/compute.css';
+
+@import './pages/compute-warehouses.css';
+@import './pages/compute-auxiliary.css';
+@import './pages/compute-warehouse-form.css';
+@import './pages/compute-serverless-overlays.css';
+@import './pages/compute-warehouse-detail.css';
+
+@import './pages/compute-warehouse-monitoring.css';
+@import './pages/compute-warehouse-actions.css';
+@import './pages/query-history.css';
+@import './pages/query-history-details.css';
+
+@import './pages/warehouse-permissions.css';
+
+@import './pages/monitoring-controls.css';
+
+@import './pages/compute-ai-search-form.css';
+@import './pages/compute-ai-search-types.css';
+
+@import './pages/discover.css';
+@import './pages/discover-domain.css';
+@import './pages/discover-details.css';
+@import './pages/discover-permissions.css';
+@import './pages/marketplace.css';
+
+@import './components/editor-settings.css';
+@import './pages/query-snippets.css';
+@import './components/query-tags.css';
+@import './pages/queries.css';
+
+@import './pages/dashboards.css';
+
+@import './pages/genie-agents.css';
+@import './pages/genie-room.css';
+@import './pages/genie-room-gr.css';
+@import './pages/genie-health.css';
+@import './pages/platform-config.css';
+
+@import './pages/alerts.css';
+@import './pages/ideas.css';
+@import './pages/alert-editor.css';
+@import './pages/ingestion-index.css';
+@import './pages/ingestion.css';
+@import './components/spinner.css';
+@import './pages/ingestion-connectors.css';
+@import './pages/db-connector.css';
+
+@import './pages/visual-data-prep.css';
+@import './pages/playground.css';
+@import './pages/gw-kit.css';
+@import './pages/agents.css';
+@import './pages/ai-gateway.css';
+
+@import './pages/experiments.css';
+
+@import './pages/features.css';
+
+@import './pages/models.css';
+
+@import './pages/ml-kit.css';
+@import './pages/ml-models.css';
+
+@import './pages/serving.css';
+@import './pages/serving-real.css';
+
+@import './pages/settings.css';
+
+@import './pages/pipeline.css';
+
+@import './pages/metric-view.css';
+@import './pages/open-sharing.css';
+
+@import './pages/migration-project.css';
+@import './pages/local-projects.css';
+@import './shell-native.css';
+
+@import './pages/dx.css';
+@import './pages/ontology-functions.css';
+@import './pages/dx-ia.css';
+@import './pages/dx-graph.css';
+@import './pages/dx-lineage.css';
+@import './pages/dx-map.css';
+@import './pages/dx-vertex.css';
+@import './pages/dx-dev.css';
+@import './pages/action-rules.css';
+@import './pages/automate.css';
+@import './pages/approvals.css';
+@import './pages/ontology-branches.css';
+@import './pages/ontology-suggest.css';
+
+/* Datacube mark last: wins the form of reference (DAT-13). */
+@import './brand.css';
+@import './capability.css';
+@import './hypercube-ui.css';

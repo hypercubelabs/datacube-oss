@@ -1,0 +1,47 @@
+{
+  "specVersion": 1,
+  "id": "databricks-strac",
+  "version": "1.0.0",
+  "connector": "managed:databricks-strac",
+  "title": "Strac",
+  "vendor": "Strac",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "api_key",
+    "fields": [
+      {
+        "name": "api_key",
+        "label": "API key",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": "header",
+    "apiKeyName": "X-API-Key",
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.strac.io"
+    ]
+  },
+  "outputDomains": [
+    "logs",
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://docs.strac.io/",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "The public API response format was not confirmed against a test account, so no object is mapped yet."
+}

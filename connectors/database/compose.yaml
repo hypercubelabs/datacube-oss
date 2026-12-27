@@ -1,0 +1,109 @@
+# Override ADITIVO. Use after the normal installation files; it is not standalone.
+services:
+  api:
+    environment:
+      DATACUBE_DATABASE_CONNECTORS: "on"
+      # Drivers that Hypercube does not redistribute (Teradata): admin folder, read only here (install_vendor_driver.py saves it).
+      DATACUBE_DATABASE_VENDOR_DRIVERS: /opt/vendor-drivers
+      DATACUBE_CUSTOM_CONNECTORS: ${DATACUBE_CUSTOM_CONNECTORS:-off}
+      DATACUBE_DATABASE_DESTINATIONS: ${DATACUBE_DATABASE_DESTINATIONS:?allowlist administrativa obrigatoria}
+    volumes: [worker_vendor_drivers:/opt/vendor-drivers:ro]
+  dispatcher:
+    build:
+      context: ${DATACUBE_SOURCE_ROOT:?raiz absoluta desta revisao}
+      dockerfile: connectors/database/Dockerfile
+      args:
+        DATABASE_BASE_IMAGE: ${DATACUBE_DATABASE_BASE_IMAGE:-datacube-dispatcher:local}
+    image: datacube-dispatcher-database:local
+    environment:
+      DATACUBE_DATABASE_CONNECTORS: "on"
+      DATACUBE_CUSTOM_CONNECTORS: ${DATACUBE_CUSTOM_CONNECTORS:-off}
+      DATACUBE_DATABASE_DESTINATIONS: ${DATACUBE_DATABASE_DESTINATIONS:?allowlist administrativa obrigatoria}
+      DATACUBE_DATABASE_EGRESS_KEY_FILE: /run/secrets/database_egress_key
+      DATACUBE_DATABASE_EGRESS_SOCKET_HOST: ${DATACUBE_DATABASE_EGRESS_SOCKET_HOST:?execute prepare-socket.mjs}
+      DATACUBE_WORKER_CUSTOM_VOLUME: ${DATACUBE_PROJECT:?}_worker_custom_v2
+      DATACUBE_WORKER_DATABASE_VOLUME: ${DATACUBE_PROJECT:?}_worker_database_v3
+      DATACUBE_WORKER_DATABASE_VENDOR_VOLUME: ${DATACUBE_PROJECT:?}_worker_vendor_drivers
+      DATACUBE_DATABASE_LIBS: /opt/database
+      DATACUBE_CUSTOM_LIBS: /opt/custom
+    secrets: [database_egress_key]
+    volumes: [worker_database_v3:/opt/database:ro, worker_custom_v2:/opt/custom:ro]
+    depends_on:
+      database-egress:
+        condition: service_healthy
+  socket-proxy:
+    image: datacube-dispatcher-database:local
+    environment:
+      DATACUBE_DATABASE_CONNECTORS: "on"
+      DATACUBE_CUSTOM_CONNECTORS: ${DATACUBE_CUSTOM_CONNECTORS:-off}
+      DATACUBE_DATABASE_EGRESS_SOCKET_HOST: ${DATACUBE_DATABASE_EGRESS_SOCKET_HOST:?execute prepare-socket.mjs}
+      DATACUBE_WORKER_CUSTOM_VOLUME: ${DATACUBE_PROJECT:?}_worker_custom_v2
+      DATACUBE_WORKER_DATABASE_VOLUME: ${DATACUBE_PROJECT:?}_worker_database_v3
+      DATACUBE_WORKER_DATABASE_VENDOR_VOLUME: ${DATACUBE_PROJECT:?}_worker_vendor_drivers
+      DATACUBE_DATABASE_LIBS: /opt/database
+      DATACUBE_CUSTOM_LIBS: /opt/custom
+    volumes: [worker_database_v3:/opt/database:ro, worker_custom_v2:/opt/custom:ro]
+  runtime-init:
+    image: datacube-dispatcher-database:local
+    # Only reliable init prepares dono/permissons of socket volume.
+    cap_add: [CHOWN, FOWNER]
+    environment:
+      DATACUBE_DATABASE_CONNECTORS: "on"
+      DATACUBE_CUSTOM_CONNECTORS: ${DATACUBE_CUSTOM_CONNECTORS:-off}
+    volumes: [worker_database_v3:/runtime/database, worker_custom_v2:/runtime/custom, database_egress:/runtime/database-egress]
+  runtime-register:
+    image: datacube-dispatcher-database:local
+    environment:
+      DATACUBE_DATABASE_CONNECTORS: "on"
+      DATACUBE_CUSTOM_CONNECTORS: ${DATACUBE_CUSTOM_CONNECTORS:-off}
+      DATACUBE_DATABASE_LIBS: /opt/database
+      DATACUBE_CUSTOM_LIBS: /opt/custom
+    volumes: [worker_database_v3:/opt/database:ro, worker_custom_v2:/opt/custom:ro]
+  database-egress:
+    image: datacube-dispatcher-database:local
+    command: [node, connectors/database/egress-main.ts]
+    user: "1000:1000"
+    restart: unless-stopped
+    environment:
+      NODE_OPTIONS: --max-old-space-size=64
+      DATACUBE_CUSTOM_CONNECTORS: ${DATACUBE_CUSTOM_CONNECTORS:-off}
+      DATACUBE_DATABASE_URL_FILE: /run/secrets/app_database_url
+      DATACUBE_POLICY_KEY_FILE: /run/secrets/policy_key
+      DATACUBE_DATABASE_EGRESS_KEY_FILE: /run/secrets/database_egress_key
+      DATACUBE_DATABASE_DESTINATIONS: ${DATACUBE_DATABASE_DESTINATIONS:?allowlist administrativa obrigatoria}
+      # Object storage (DAT-145): privadas/loopback networks with administrator's opt-in only (MinIO local, internal network). Default: public addresses only.
+      DATACUBE_OBJECT_STORAGE_ALLOW_PRIVATE: ${DATACUBE_OBJECT_STORAGE_ALLOW_PRIVATE:-false}
+      # Managed connectors rest (DAT-248): Spec domain, public IP only, TLS mandatory. Optional installation output porter (http://host:porta, CONNECT to the already checked IP).
+      DATACUBE_MANAGED_EGRESS_PROXY: ${DATACUBE_MANAGED_EGRESS_PROXY:-}
+    secrets: [app_database_url, policy_key, database_egress_key]
+    volumes: [database_egress:/run/datacube]
+    networks: [internal, database_outbound]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    pids_limit: 32
+    logging:
+      driver: none
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('node:net').connect('/run/datacube/database-egress.sock');s.once('connect',()=>{s.end();process.exit(0)});s.once('error',()=>process.exit(1));setTimeout(()=>process.exit(1),2000)"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+volumes:
+  worker_custom_v2:
+    name: ${DATACUBE_PROJECT:?}_worker_custom_v2
+  worker_database_v3:
+    name: ${DATACUBE_PROJECT:?}_worker_database_v3
+  worker_vendor_drivers:
+    name: ${DATACUBE_PROJECT:?}_worker_vendor_drivers
+  database_egress:
+    name: ${DATACUBE_PROJECT:?}_database_egress
+    external: true
+secrets:
+  database_egress_key:
+    file: ${DATACUBE_HOME:?}/secrets/database_egress_key
+networks:
+  database_outbound: {}

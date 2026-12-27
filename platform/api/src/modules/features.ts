@@ -1,0 +1,17 @@
+import {Refusal} from '@datacube/contracts-ts';
+import {unwrap,assertIdempotencyKey} from '@datacube/catalog';
+import type {ApiModule} from '../module.ts';
+import type {FeatureQuery} from '@datacube/ml';
+import {authenticate,sessionRequirement,withIdentity} from '../auth.ts';
+type Q={limit?:string;cursor?:string;kind?:'table'|'view'|'service';q?:string;catalog?:string;schema?:string;tag?:string;mine?:string;trash?:string;sort?:'relevance'|'popularity'};
+const page={limit:{type:'string',pattern:'^[0-9]{1,3}$'},cursor:{type:'string',maxLength:2048}},list={type:'object',properties:{...page,kind:{enum:['table','view','service']},q:{type:'string',maxLength:1024},catalog:{type:'string',maxLength:128},schema:{type:'string',maxLength:128},tag:{type:'string',maxLength:250},mine:{enum:['true','false']},trash:{enum:['true','false']},sort:{enum:['relevance','popularity']}},additionalProperties:false};
+const query=(q:Q):FeatureQuery=>({...q,limit:q.limit?Number(q.limit):50,mine:q.mine==='true',trash:q.trash==='true'});
+const revision=(v:unknown)=>{if(typeof v!=='string'||!/^"[1-9][0-9]{0,8}"$/.test(v))throw new Refusal(400,'invalid_schema',[{field:'if-match',reason:'invalid'}]);return Number(v.slice(1,-1));};
+const module:ApiModule={name:'features',register(app,context){const auth=authenticate(context),need=()=>{if(!context.features)throw new Refusal(503,'dependency_unavailable');return context.features;};
+ app.post('/v1/features/sources/resolve',{onRequest:auth},async r=>{assertIdempotencyKey(r.headers['idempotency-key']);return unwrap(await withIdentity(context,r,sessionRequirement,({session,identity})=>need().resolve(session,identity,r.body,{requestId:r.id})));});
+ app.get<{Querystring:Q}>('/v1/features',{onRequest:auth,schema:{querystring:list}},async r=>unwrap(await withIdentity(context,r,sessionRequirement,({session,identity})=>need().list(session,identity,query(r.query),{requestId:r.id}))));
+ app.post('/v1/features',{onRequest:auth},async(r,reply)=>reply.code(201).send(unwrap(await withIdentity(context,r,sessionRequirement,({session,identity})=>need().create(session,identity,r.body,assertIdempotencyKey(r.headers['idempotency-key']),{requestId:r.id})))));
+ app.get<{Params:{id:string}}>('/v1/features/:id',{onRequest:auth},async r=>unwrap(await withIdentity(context,r,sessionRequirement,({session,identity})=>need().get(session,identity,r.params.id,{requestId:r.id}))));
+ app.get<{Params:{id:string};Querystring:Q}>('/v1/features/:id/consumers',{onRequest:auth,schema:{querystring:{type:'object',properties:page,additionalProperties:false}}},async r=>unwrap(await withIdentity(context,r,sessionRequirement,({session,identity})=>need().consumers(session,identity,r.params.id,query(r.query),{requestId:r.id}))));
+ app.post<{Params:{id:string}}>('/v1/features/:id/commands',{onRequest:auth},async r=>unwrap(await withIdentity(context,r,sessionRequirement,({session,identity})=>need().command(session,identity,r.params.id,r.body,revision(r.headers['if-match']),assertIdempotencyKey(r.headers['idempotency-key']),{requestId:r.id}))));
+}};export default module;

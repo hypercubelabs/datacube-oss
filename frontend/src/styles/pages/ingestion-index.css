@@ -1,0 +1,45 @@
+.ingestion-index{box-sizing:border-box;display:grid;align-content:start;gap:8px;padding:24px;color:var(--text);font-size:13px;line-height:18px}
+.ingestion-index-title,.ingestion-index-page{min-width:560px}
+.ingestion-index-title{padding:2px 0}.ingestion-index h1{margin:0;font-size:22px;font-weight:600;line-height:28px;color:var(--text)}
+.ingestion-index-page{display:grid;gap:24px;align-content:start}
+.ingestion-index-top p{margin:0 0 16px;line-height:20px;color:var(--text-2)}
+.ingestion-combo{position:relative;width:416px;max-width:100%}
+.ingestion-combo-box{display:flex;align-items:center;box-sizing:border-box;height:32px;padding:5px 12px;border:1px solid var(--border);border-radius:4px;background:var(--surface)}
+.ingestion-combo-box:focus-within{border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}
+.ingestion-combo input{flex:1;min-width:0;border:0;outline:0;padding:0;background:transparent;color:var(--text);font:inherit;line-height:20px}
+.ingestion-combo input::placeholder{color:var(--text-3)}
+.ingestion-combo-toggle{display:flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:8px;padding:0;border:0;background:transparent;color:var(--text-2);font-size:16px;cursor:pointer}
+.ingestion-combo-menu{position:absolute;z-index:30;top:36px;left:0;box-sizing:border-box;width:100%;max-height:416px;margin:0;padding:0;list-style:none;overflow:auto;border:1px solid var(--border);border-radius:4px;background:var(--surface);box-shadow:0 2px 16px var(--ink-00000014)}
+.ingestion-combo-group{padding:4px 12px;color:var(--text-2)}
+.ingestion-combo-menu li[role=option]{display:flex;align-items:flex-start;gap:8px;padding:6px 8px 6px 24px;line-height:20px;cursor:pointer}
+.ingestion-combo-menu li[role=option]:hover{background:var(--hover-bg)}
+.ingestion-combo-empty{padding:6px 12px;color:var(--text-2)}
+.ingestion-combo-logo{display:flex;flex:none;align-items:center;justify-content:center;width:16px;height:20px}.ingestion-combo-logo img{width:20px;max-height:100%}.ingestion-combo-logo svg{width:16px;height:16px}
+.ingestion-index section>h2,.ingestion-index-head h2{margin:0;font-size:13px;font-weight:600;line-height:20px;color:var(--text)}
+.ingestion-index section>h2+.ingestion-index-grid,.ingestion-index section>.ingestion-index-notice+.ingestion-index-grid,.ingestion-index-head+.ingestion-index-grid{margin-top:8px}
+.ingestion-index-head{display:flex;align-items:center;gap:8px;height:20px}.ingestion-index-head img{width:17px;height:18px}.ingestion-index-head .dc-mark svg{display:block;width:18px;height:18px}
+.ingestion-index-feedback{display:inline-flex;align-items:center;height:20px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--text);font:inherit;line-height:20px;cursor:pointer}
+.ingestion-index-feedback:hover{color:var(--text)}
+.ingestion-index-feedback-icon{display:inline-flex;margin-right:4px;font-size:16px;line-height:0}.ingestion-index-feedback-icon svg{width:16px;height:16px}
+.ingestion-index-notice{display:block;margin-top:0;font-size:12px;line-height:16px;color:var(--text-2)}.ingestion-index section>h2+.ingestion-index-notice{margin-top:8px}
+.ingestion-index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.ingestion-index-card{display:flex;flex-direction:column;justify-content:flex-start;box-sizing:border-box;min-width:0;height:68px;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 3px -1px var(--tone-0000000d-00000073),0 1px 0 0 var(--ink-00000005)}
+.ingestion-index-card.file{height:120px}
+.ingestion-index-card:hover{border-color:var(--border-strong)}.ingestion-index-card:focus-visible,.ingestion-combo-toggle:focus-visible,.ingestion-index-feedback:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ingestion-index-row{display:flex;align-items:center;min-width:0}.ingestion-index-card.file .ingestion-index-row{margin-bottom:8px;height:32px}
+.ingestion-index-icon{display:flex;flex:none;align-items:center;justify-content:center;width:32px;height:32px;margin-right:8px;border-radius:8px;background:var(--surface-2)}
+.ingestion-index-icon.file{border-radius:4px;background:var(--brand-signal);color:var(--on-signal)}
+.ingestion-index-icon.file svg{width:16px;height:16px}
+.ingestion-index-icon img{width:20px;height:20px;object-fit:contain}.ingestion-index-svg{display:flex;align-items:center;justify-content:center;width:20px;height:20px}.ingestion-index-svg svg{width:20px;height:20px}
+.ingestion-index-text{display:flex;flex-direction:column;flex:1;min-width:0}
+.ingestion-index-name{display:flex;align-items:center;gap:8px;min-width:0;height:20px;line-height:20px}
+.ingestion-index-card strong{overflow:hidden;font-size:13px;font-weight:400;text-overflow:ellipsis;white-space:nowrap}
+.ingestion-index-card small{display:block;overflow:hidden;font-size:12px;line-height:16px;color:var(--text-2);text-overflow:ellipsis;white-space:nowrap}
+.ingestion-index-card.file small{white-space:normal}
+.ingestion-index-card i{padding:0 4px;border-radius:4px;background:var(--surface-2);font-size:11px;font-style:normal;line-height:16px}
+@media(max-width:700px){.ingestion-index-title{padding:3px 0 1px}.ingestion-combo-menu{left:-28px;width:calc(100% + 28px)}}
+/* DAT-248 (ING-01): option highlighted by arrows and source disconnected in the search list. */
+.ingestion-combo-menu li[role=option].active{background:var(--hover-bg)}
+.ingestion-combo-menu li[role=option][aria-disabled=true]{color:var(--text-3);cursor:default}
+.ingestion-combo-menu li[role=option][aria-disabled=true]:hover{background:transparent}
+.ingestion-combo-toggle{cursor:pointer}

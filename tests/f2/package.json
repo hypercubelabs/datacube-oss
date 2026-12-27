@@ -1,0 +1,13 @@
+{
+  "name": "@datacube/f2",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "description": "Portão F2 (DAT-52): suíte de aceite do fluxo 'pedidos atrasados' (A08-A11) contra a instalação real. Sem dependências próprias: reaproveita tests/f1/support e o código de ../../platform por caminho relativo.",
+  "scripts": {
+    "typecheck": "node ../../platform/node_modules/typescript/bin/tsc -p tsconfig.json",
+    "test:unit": "node --test \"unit/*.test.ts\"",
+    "test": "node --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./reporter.mjs --test-reporter-destination=${F1_RELATORIO_SUITE:-/tmp/f2-suite.json} \"fluxo-*.test.ts\" \"sec-*.test.ts\""
+  }
+}

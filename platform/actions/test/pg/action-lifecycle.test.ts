@@ -1,0 +1,143 @@
+import type {QueryResultRow} from 'pg';
+import test,{before,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomBytes} from 'node:crypto';
+import {Denied,unwrap,ensureWorkspaceHome} from '@datacube/catalog';
+import {Refusal} from '@datacube/contracts-ts';
+import {createIdentityService,grantMembership} from '@datacube/identity';
+import {TestIdp} from '@datacube/identity/testing';
+import {createSearchService,indexContains} from '@datacube/search';
+import {fixtureTypes,fixtureDatasets} from '@datacube/ontology/fixture';
+import {buildApp} from '../../../api/src/index.ts';
+import {lazyActionPorts} from '../../../api/src/action-ports.ts';
+import {deliveryDateAction} from '../../src/fixture.ts';
+import {A,B,WS,buildWorld,modeler,human,ctx,rows,refusalOf,readRef} from './world.ts';
+import type {World} from './world.ts';
+let w:World,idp:TestIdp,api:ReturnType<typeof buildApp>,serial=0;
+const me=modeler(),writer=human('writer',A,['modelers']);
+const run=<T>(fn:(s:Parameters<Parameters<World['run']>[1]>[0])=>Promise<T>)=>w.run(A,fn);
+const header=(revision:number,key='command-'+(++serial))=>({'if-match':`"${revision}"`,'idempotency-key':key});
+async function call(method:'GET'|'POST'|'DELETE',url:string,body?:unknown,who='modeler',headers:Record<string,string>={}){const token=await idp.token({sub:who,tenant:A,workspace:WS,scope:'datacube.read'});return api.inject({method,url,headers:{authorization:`Bearer ${token}`,'idempotency-key':'http-'+(++serial),...(body===undefined?{}:{'content-type':'application/json'}),...headers},...(body===undefined?{}:{payload:JSON.stringify(body)})});}
+const create=async(id:string)=>unwrap(await run(s=>w.actions.createDefinition(s,me,deliveryDateAction({actionId:id}),null,'create-'+id,ctx)));
+const lifecycle=(id:string,archived:boolean,revision=1,version=1,key='lifecycle-'+(++serial))=>run(s=>w.actions.setActionArchived(s,me,id,{archived,expectedDefinitionVersion:version},revision,key,ctx));
+before(async()=>{
+ w=await buildWorld();await w.seed(A);await w.seed(B);idp=await TestIdp.start();
+ await run(async s=>{for(const [subjectId,groups] of [['modeler',['modelers']],['writer',['modelers']],['admin',['modelers','admin']]] as const)await grantMembership(s,{actor:me.principal,requestId:ctx.requestId},{workspaceId:WS,subjectId,subjectKind:'human',groups:[...groups]});});
+ await w.rule(A,{policyId:'new-apps',subject:{kind:'group',id:'modelers'},resource:{kind:'app'},operations:['create']});
+ await w.rule(A,{policyId:'writer-apps',subject:{kind:'human',id:'writer'},resource:{kind:'app'},operations:['read','write','publish','delete']});
+ await w.rule(A,{policyId:'writer-folders',subject:{kind:'human',id:'writer'},resource:{kind:'folder'},operations:['create','read','write','delete']});
+ await w.rule(A,{policyId:'automate-create',subject:{kind:'group',id:'modelers'},resource:{kind:'automation'},operations:['create','read','write']});
+ const policy={versionKey:w.policyKey};api=buildApp({context:{readiness:[],db:w.app,security:{identity:createIdentityService({config:idp.config()}),policy,catalog:w.catalog,ontology:w.ontology,actions:w.actions,actionPorts:lazyActionPorts(),search:createSearchService({cursorKey:randomBytes(32),policyVersionKey:w.policyKey})}}});
+});
+after(async()=>{await api?.close();await idp?.stop();await w?.close();});
+
+test('Action lifecycle HTTP: current v1/admin owner, separate CAS, versions/index/tenant and replays without resurrecting',async()=>{
+ const id='empty-action',body=deliveryDateAction({actionId:id});await create(id);
+ unwrap(await run(s=>w.actions.createDefinition(s,writer,body,1,'writer-version',ctx)));
+ const get=await call('GET','/v1/action-definitions/'+id);assert.equal(get.headers.etag,'"2"');assert.equal(get.json().lifecycleRevision,1);assert.equal(get.json().canArchive,true);
+ assert.equal((await call('GET','/v1/action-definitions/'+id,undefined,'writer')).json().canArchive,false,'author of the latest version does not replace original owner');
+ const url='/v1/action-definitions/'+id+'/lifecycle',command={archived:true,expectedDefinitionVersion:2};
+ assert.equal((await call('POST',url,command,'modeler',{'if-match':'"1"','idempotency-key':''})).statusCode,400);
+ assert.equal((await call('POST',url,command,'writer',header(1))).statusCode,403);
+ assert.equal((await call('POST',url,command,'modeler',header(2))).statusCode,409,'Definition ETag is not lifecycleRevision');
+ const before=await rows(w,'SELECT * FROM acoes.actions WHERE action_id=$1 ORDER BY version_no',[id]);
+ const gone=await call('POST',url,command,'modeler',header(1,'delete-empty'));assert.equal(gone.statusCode,201,gone.body);assert.equal(gone.json().lifecycleRevision,2);assert.equal(gone.json().ref.version,'v2');
+ assert.deepEqual(await rows(w,'SELECT * FROM acoes.actions WHERE action_id=$1 ORDER BY version_no',[id]),before);
+ assert.equal((await call('GET','/v1/action-definitions/'+id)).statusCode,404);
+ assert.equal((await call('GET','/v1/action-definitions/'+id+'?archived=true',undefined,'writer')).statusCode,404);
+ assert.ok((await call('GET','/v1/action-definitions?archived=true')).json().items.some((v:any)=>v.ref.id===id));
+ assert.ok(!(await call('GET','/v1/action-definitions')).json().items.some((v:any)=>v.ref.id===id));
+ assert.equal(await run(s=>indexContains(s,{workspaceId:WS,kind:'action',id})),false);
+ assert.ok(await run(s=>w.actions.createDefinition(s,me,body,null,'create-'+id,ctx)) instanceof Denied);
+ assert.ok(await run(s=>w.actions.registerDefinition(s,me,body,ctx)) instanceof Denied);
+ assert.equal(await run(s=>w.actions.canPropose(s,me,id,ctx)),false);
+ assert.ok(await run(s=>w.actions.startFunctionRuns(s,me,{definition:{tenantId:A,workspaceId:WS,kind:'action',id,version:'v1'},inputs:[]},'archived-functions',ctx)) instanceof Denied);
+ assert.equal((await w.run(B,s=>w.actions.listDefinitions(s,human('modeler',B,['modelers']),{archived:true},ctx))).items.length,0);
+ const back=await call('POST',url,{archived:false,expectedDefinitionVersion:2},'admin',header(2,'restore-empty'));assert.equal(back.statusCode,201,back.body);assert.equal(back.json().lifecycleRevision,3);
+ await run(s=>grantMembership(s,{actor:me.principal,requestId:ctx.requestId},{workspaceId:WS,subjectId:'admin',subjectKind:'human',groups:['modelers']}));
+ assert.equal((await call('POST',url,{archived:false,expectedDefinitionVersion:2},'admin',header(2,'restore-empty'))).statusCode,403);
+ assert.equal((await call('POST',url,command,'modeler',header(1,'delete-empty'))).statusCode,409);
+ assert.equal(await run(s=>indexContains(s,{workspaceId:WS,kind:'action',id})),true);
+ const target=await readRef(w,me,'delivery:ENT-01'),proposal=unwrap(await run(s=>w.actions.createProposal(s,me,{definition:{tenantId:A,workspaceId:WS,kind:'action',id,version:'v2'},input:{delivery:{type:'string',value:'delivery:ENT-01'},newDate:{type:'date',value:'2026-12-01'}},readSet:[target]},'pending-before-action-delete',ctx)));
+ assert.equal((await refusalOf(lifecycle(id,true,3,2))).status,409,'executable proposal blocks');
+ unwrap(await run(s=>w.actions.decideProposal(s,me,proposal.value.ref.id,{previewDigest:proposal.value.previewDigest,inputDigest:proposal.value.inputDigest,decision:'reject'},proposal.revision,'reject-before-action-delete',ctx)));
+ assert.equal(unwrap(await lifecycle(id,true,3,2)).value.archived,true);
+ unwrap(await lifecycle(id,false,4,2));
+
+ assert.ok((await rows(w,"SELECT 1 FROM fundacao.audit WHERE operation='actions.definition.archived' AND resource_id=$1",[id])).length);
+});
+
+test('Automate: pause still depends, archive releases; Restore reviled Action and keeps paused',async()=>{
+ const action=await create('automation-action'),id=action.value.ref.id;
+ const auto=await call('POST','/v1/automate/automations',{name:'Action consumer',condition:{kind:'time',schedule:{intervalSeconds:3600,startAt:new Date(Date.now()+3600000).toISOString()}},effects:[{kind:'action',actionId:id,parameters:{delivery:{static:{type:'string',value:'delivery:ENT-01'}},newDate:{static:{type:'date',value:'2026-12-01'}}}}]});assert.equal(auto.statusCode,201,auto.body);const aid=auto.json().ref.id;
+ assert.equal((await refusalOf(lifecycle(id,true))).status,409);
+ const paused=await call('POST',`/v1/automate/automations/${aid}/pause`,{},'modeler',header(1));assert.equal(paused.statusCode,201,paused.body);
+ assert.equal((await refusalOf(lifecycle(id,true))).status,409,'pausada continua dependente');
+ const archived=await call('POST',`/v1/automate/automations/${aid}/archive`,{},'modeler',header(2));assert.equal(archived.statusCode,201,archived.body);
+ unwrap(await lifecycle(id,true));
+ const denied=await call('POST',`/v1/automate/automations/${aid}/restore`,{},'modeler',header(3));assert.equal(denied.statusCode,404,denied.body);
+ unwrap(await lifecycle(id,false,2));
+ const restored=await call('POST',`/v1/automate/automations/${aid}/restore`,{},'modeler',header(3));assert.equal(restored.statusCode,200,restored.body);assert.equal(restored.json().state,'paused');
+});
+
+test('Private Apps and Old Posts Block; Restore Folder Revalidated All Actions Without Partial Effect or Deadlock',async()=>{
+ const action=await create('application-action'),other=await create('application-action-two'),id=action.value.ref.id;
+ const type={tenantId:A,workspaceId:WS,kind:'object-type',id:'delivery',version:'current'};
+ const draft=(definition:any,title:string)=>({kind:'operational',title,variables:[{name:'selected',kind:'selection',objectType:type},{name:'newDate',kind:'filter',valueType:'date'}],pages:[{id:'main',title:'Main',sections:[{id:'section',title:'Section',widgets:['action']}]}],widgets:[{id:'action',title:'Action',kind:'action_button',query:{type},definition,selectionVariable:'selected',input:{},inputBindings:[{parameter:'delivery',variable:'selected'},{parameter:'newDate',variable:'newDate'}]}]});
+ const first=await call('POST','/v1/apps',draft(action.value.ref,'Private consumer'),'writer');assert.equal(first.statusCode,201,first.body);const app1=first.json().application.ref.id;
+ const published=await call('POST',`/v1/apps/${app1}/publish`,undefined,'writer',header(1));assert.equal(published.statusCode,201,published.body);
+ const noAction={kind:'operational',title:'New draft without Action',widgets:[{id:'table',title:'Table',kind:'object_table',query:{type,filters:[],select:['deliveryId'],orderBy:[{property:'deliveryId',direction:'asc'}],cursor:null,limit:20}}],variables:[],pages:[{id:'main',title:'Main',sections:[{id:'section',title:'Section',widgets:['table']}]}]};
+ const edited=await call('POST',`/v1/apps/${app1}/draft`,noAction,'writer',header(2));assert.equal(edited.statusCode,201,edited.body);
+ assert.equal((await call('GET',`/v1/apps/${app1}/draft`)).statusCode,404,'deleterious does not read private App');
+ assert.equal((await refusalOf(lifecycle(id,true))).status,409,'v1 publication still uses Action');
+ const second=await call('POST','/v1/apps',draft(other.value.ref,'Second consumer'),'writer');assert.equal(second.statusCode,201,second.body);const app2=second.json().application.ref.id;
+ await run(s=>ensureWorkspaceHome(s,WS,{subjectId:'writer',email:'writer@example.test'},{principal:writer.principal,requestId:ctx.requestId}));
+ const tree=unwrap(await run(s=>w.catalog.workspaceTree(s,writer,ctx)));
+ const folder=unwrap(await run(s=>w.catalog.createFolder(s,writer,{parent:tree.home!.ref,name:'Action consumers'},'folder-consumers',ctx)));
+ for(const appId of [app1,app2]){const asset=unwrap(await run(s=>w.catalog.getAsset(s,writer,appId,ctx)));unwrap(await run(s=>w.catalog.changeWorkspaceEntry(s,writer,appId,{parent:folder.ref},asset.revision,ctx)));}
+ const current=unwrap(await run(s=>w.catalog.getWorkspaceEntry(s,writer,folder.ref.id,ctx)));unwrap(await run(s=>w.catalog.deleteFolder(s,writer,folder.ref.id,current.revision,ctx)));
+ let release!:()=>void,held!:()=>void,waiting!:()=>void;const hold=new Promise<void>(r=>release=r),ready=new Promise<void>(r=>held=r),attempt=new Promise<void>(r=>waiting=r);
+ const deleting=run(async s=>{await w.actions.admitActions(s,WS,[id]);held();await hold;return unwrap(await w.actions.setActionArchived(s,me,id,{archived:true,expectedDefinitionVersion:1},1,'delete-with-restore',ctx));});await ready;
+ const admit=w.actions.admitActions,seen:string[][]=[];w.actions.admitActions=async(s,ws,ids)=>{seen.push([...ids]);waiting();return admit(s,ws,ids);};
+ const restoring=call('POST',`/v1/trash/${folder.ref.id}/restore`,undefined,'writer');await attempt;release();await deleting;const refused=await restoring;w.actions.admitActions=admit;assert.equal(refused.statusCode,409,refused.body);
+ assert.deepEqual(seen[0],[id,other.value.ref.id].sort(),'Single lot admission order for all publications/drafts');
+ for(const appId of [app1,app2])assert.equal((await call('GET',`/v1/apps/${appId}/draft`,undefined,'writer')).statusCode,404);
+ assert.equal((await call('POST','/v1/apps',draft(action.value.ref,'Archived Action refused'),'writer')).statusCode,404);
+ unwrap(await lifecycle(id,false,2));const restored=await call('POST',`/v1/trash/${folder.ref.id}/restore`,undefined,'writer');assert.equal(restored.statusCode,200,restored.body);
+ assert.deepEqual((await call('GET',`/v1/apps/${app1}/published`,undefined,'writer')).json().widgets,published.json().widgets);
+ assert.equal((await refusalOf(lifecycle(id,true))).status,409);
+});
+
+test('Ontology: current implementation blocks; file wins admission and prevents new concurrent version',async()=>{
+ await w.rule(A,{policyId:'interface-create',subject:{kind:'group',id:'modelers'},resource:{kind:'object-interface'},operations:['create']});
+ const definition={actionId:'interface-action',parameters:[{name:'target',kind:'object',typeId:'delivery',required:true},{name:'newDate',kind:'value',column:{name:'newDate',type:'date',nullable:true},required:true}],rules:[{kind:'modifyObject',target:'target',properties:{operationalDate:{parameter:'newDate'}}}]};
+ const action=unwrap(await run(s=>w.actions.createDefinition(s,me,definition,null,'interface-action',ctx)));
+ await w.rule(A,{policyId:'lifecycle-branch',subject:{kind:'group',id:'modelers'},resource:{kind:'ontology-branch'},operations:['create']});
+ const branch=unwrap(await run(s=>w.ontology.createBranch(s,me,{name:'Retained Action draft'},ctx))).ref.id;
+ unwrap(await run(s=>w.ontology.putBranchResource(s,me,branch,'action-type','interface-action',{...definition,proposalTtlSeconds:600},ctx)));
+ unwrap(await run(s=>w.ontology.openBranchProposal(s,me,branch,{title:'Action edit'},ctx)));
+ unwrap(await run(s=>w.ontology.reviewBranch(s,me,branch,{decision:'approve'},ctx)));
+ const common=unwrap(await run(s=>w.ontology.saveInterface(s,me,{id:'lifecycle_shipment',displayName:'Shipment',properties:[{column:{name:'code',type:'string',nullable:false},required:true}],links:[],actions:[{name:'schedule',required:false,parameters:[{column:{name:'date',type:'date',nullable:false},required:true}]}]},null,null,'interface',ctx)));
+ const head=unwrap(await run(s=>w.ontology.getTypeVersion(s,me,'delivery','current',ctx))),body=fixtureTypes({tenantId:A,workspaceId:WS},{...fixtureDatasets,deliveries:head.projection.source.resource.id}).delivery;
+ body.interfaceImplementations=[{interface:common.ref,properties:{code:'deliveryId'},links:{},actions:{schedule:{definition:action.value.ref,receiverParameter:'target',parameters:{date:'newDate'}}}}];
+ unwrap(await run(s=>w.ontology.createTypeVersion(s,me,'delivery',body,1,'implement',ctx)));assert.equal((await refusalOf(lifecycle('interface-action',true))).status,409);
+ unwrap(await run(s=>w.ontology.createTypeVersion(s,me,'delivery',{...body,interfaceImplementations:[]},2,'remove-implementation',ctx)));
+ const target=await readRef(w,me,'delivery:ENT-01');
+ const proposal=unwrap(await run(s=>w.actions.createProposal(s,me,{definition:action.value.ref,input:{},inputs:[{target:{object:target},newDate:{type:'date',value:'2026-12-02'}}],readSet:[target]},'invoke-with-type-publish',ctx)));
+ const approval=unwrap(await run(s=>w.actions.decideProposal(s,me,proposal.value.ref.id,{previewDigest:proposal.value.previewDigest,inputDigest:proposal.value.inputDigest,decision:'approve'},proposal.revision,'approve-type-race',ctx)));
+ let releaseInvoke!:()=>void,heldInvoke!:()=>void,waitingType!:()=>void;const holdInvoke=new Promise<void>(r=>releaseInvoke=r),readyInvoke=new Promise<void>(r=>heldInvoke=r),attemptType=new Promise<void>(r=>waitingType=r);let shapeBeforeAdmission=false,admitted=false;
+ const invoking=run(async s=>{await w.actions.admitActions(s,WS,['interface-action']);heldInvoke();await holdInvoke;return unwrap(await w.actions.invoke(s,me,{proposal:proposal.value.ref,approval:approval.value.ref,expectedPreviewDigest:proposal.value.previewDigest},'invoke-type-race',ctx));});await readyInvoke;
+ const publishing=run(s=>w.ontology.createTypeVersion({...s,query:async<R extends QueryResultRow>(text:string,values?:unknown[])=>{if(text.includes('pg_advisory_xact_lock')&&typeof values?.[0]==='string'){if(values[0].startsWith('action\n')){waitingType();const r=await s.query<R>(text,values);admitted=true;return r;}if(values[0].startsWith('ontology-type\n')&&!admitted)shapeBeforeAdmission=true;}return s.query<R>(text,values);}},me,'delivery',body,3,'publish-with-invoke',ctx));await attemptType;releaseInvoke();assert.equal((await invoking).value.state,'committed');assert.ok(!(await publishing instanceof Denied));assert.equal(shapeBeforeAdmission,false,'admission precedes shape also during publication');
+ unwrap(await run(s=>w.ontology.createTypeVersion(s,me,'delivery',{...body,interfaceImplementations:[]},4,'remove-after-race',ctx)));
+
+ let release!:()=>void,held!:()=>void,waiting!:()=>void;const hold=new Promise<void>(r=>release=r),ready=new Promise<void>(r=>held=r),attempt=new Promise<void>(r=>waiting=r);
+ const deleting=run(async s=>{await w.actions.admitActions(s,WS,['interface-action']);held();await hold;return unwrap(await w.actions.setActionArchived(s,me,'interface-action',{archived:true,expectedDefinitionVersion:1},1,'archive-before-implementation',ctx));});await ready;
+ const implementing=run(s=>w.ontology.createTypeVersion({...s,query:(text,values)=>{if(text.includes('pg_advisory_xact_lock')&&typeof values?.[0]==='string'&&values[0].startsWith('action\n'))waiting();return s.query(text,values);}},me,'delivery',body,5,'concurrent-implementation',ctx));await attempt;release();await deleting;assert.ok(await implementing instanceof Denied);
+ assert.equal(unwrap(await run(s=>w.ontology.getTypeVersion(s,me,'delivery','current',ctx))).ref.version,'v5');
+ const before=await rows(w,"SELECT * FROM ontologia.ontology_branch_changes WHERE branch_id=$1",[branch]);
+ assert.ok(await run(s=>w.ontology.putBranchResource(s,me,branch,'action-type','interface-action',{...definition,proposalTtlSeconds:900},ctx)) instanceof Denied);
+ assert.deepEqual(await rows(w,"SELECT * FROM ontologia.ontology_branch_changes WHERE branch_id=$1",[branch]),before);
+ const diff=unwrap(await run(s=>w.ontology.branchDiff(s,me,branch,ctx)));assert.equal(diff.mergeable,false);
+ assert.equal((await refusalOf(run(s=>w.ontology.mergeBranch(s,me,branch,ctx)))).status,409);
+ assert.deepEqual(await run(s=>w.actions.actionsUsingType(s,WS,'delivery')).then(ids=>ids.includes('interface-action')),true,'type still depends on Action arquivada/restaurável');
+});

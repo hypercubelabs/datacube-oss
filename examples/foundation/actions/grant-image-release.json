@@ -1,0 +1,47 @@
+{
+  "actionId": "example-grant-image-release",
+  "parameters": [
+    {
+      "name": "item",
+      "kind": "object",
+      "typeId": "example-collection-item",
+      "required": true
+    }
+  ],
+  "rules": [
+    {
+      "kind": "modifyObject",
+      "target": "item",
+      "properties": {
+        "image_release_decision": {
+          "static": {
+            "type": "string",
+            "value": "Granted"
+          }
+        }
+      }
+    }
+  ],
+  "submissionCriteria": [
+    {
+      "condition": {
+        "left": {
+          "parameter": "item",
+          "property": "image_release_decision"
+        },
+        "operator": "is not",
+        "right": {
+          "static": {
+            "type": "string",
+            "value": "Granted"
+          }
+        }
+      },
+      "failureMessage": "The image release was already granted for this example item."
+    }
+  ],
+  "separationOfDuties": false,
+  "proposalTtlSeconds": 900,
+  "approvalTtlSeconds": 300,
+  "timeoutSeconds": 10
+}

@@ -1,0 +1,8 @@
+:root{--workspace-icon-neutral:var(--ink-6e7075);--workspace-icon-folder:var(--ink-6e7075);--workspace-icon-tree-folder:var(--ink-6e7075);--workspace-icon-root-folder:var(--ink-6e7075);--workspace-icon-drafts:var(--ink-d2d2cc)}
+:root[data-theme="dark"]{--workspace-icon-neutral:var(--ink-aeafac);--workspace-icon-folder:var(--ink-6e7075)}
+.asset-type-glyph{color:var(--workspace-icon-neutral)}
+.asset-type-glyph[data-icon-tone="folder"]{color:var(--workspace-icon-folder)}
+.asset-type-glyph[data-icon-tone="folder"][data-icon-context="tree"]{color:var(--workspace-icon-tree-folder)}
+.asset-type-glyph[data-icon-tone="root-folder"]{color:var(--workspace-icon-root-folder)}
+.asset-type-glyph[data-icon-tone="drafts"]{color:var(--workspace-icon-drafts)}
+.popover.workspace-type-menu .resource-type-option>.icon,.popover [data-a="workspaceCreate"]>.icon,.recents-filter-menu .resource-type-option>.icon{color:var(--workspace-icon-neutral)}

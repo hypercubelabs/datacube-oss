@@ -1,0 +1,47 @@
+{
+  "specVersion": 1,
+  "id": "databricks-dynamics-365",
+  "version": "1.0.0",
+  "connector": "managed:databricks-dynamics-365",
+  "title": "Dynamics 365",
+  "vendor": "Microsoft",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.crm.dynamics.com",
+      "login.microsoftonline.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/overview",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Paging link is in the @odata.nextLink key, which the REST runtime cannot read; use the OData connector."
+}

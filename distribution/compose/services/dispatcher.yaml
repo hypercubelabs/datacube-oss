@@ -1,0 +1,224 @@
+services:
+  dispatcher:
+    build:
+      context: ../../..
+      dockerfile: distribution/dispatcher.Dockerfile
+    image: datacube-dispatcher:local
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: '3'}
+    user: "1000:1000"
+    environment:
+      NODE_OPTIONS: --max-old-space-size=96
+      # The tables of a query pass through the dispatcher in buffers outside the heap: glibc returns 128 KiB or more to the system as soon as they are released (DAT-334).
+      MALLOC_ARENA_MAX: "2"
+      MALLOC_MMAP_THRESHOLD_: "131072"
+      MALLOC_TRIM_THRESHOLD_: "131072"
+      DATACUBE_DATABASE_URL_FILE: /run/secrets/app_database_url
+      DATACUBE_SYSTEM_DATABASE_URL_FILE: /run/secrets/system_database_url
+      DATACUBE_SECRET_KEY_FILE: /run/secrets/secret_key
+      DATACUBE_POLICY_KEY_FILE: /run/secrets/policy_key
+      DATACUBE_DOCKER_PROXY: tcp:socket-proxy:2375
+      DATACUBE_APPS_CHANNEL_LISTEN: tcp:0.0.0.0:2381
+      DATACUBE_WORKER_ID: ${DATACUBE_PROJECT:-datacube}-compact
+      DATACUBE_WORKER_PYTHON_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_python
+      DATACUBE_WORKER_DUCKDB_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_duckdb
+      DATACUBE_WORKER_DUCKDB_PREVIEW_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_duckdb_preview
+      DATACUBE_DUCKDB_LIBS: /opt/duckdb
+      DATACUBE_DUCKDB_PREVIEW_LIBS: /opt/duckdb-preview
+      DATACUBE_WORKER_PYTHON_DATA_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_python_data
+      DATACUBE_WORKER_PYTHON_DATA_V2_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_python_data_v2
+      DATACUBE_WORKER_PYTHON_ML_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_python_ml
+      DATACUBE_PYTHON_DATA_LIBS: /opt/python-data
+      DATACUBE_PYTHON_DATA_V2_LIBS: /opt/python-data-v2
+      DATACUBE_PYTHON_ML_LIBS: /opt/python-ml
+      DATACUBE_WORKER_MEDIA_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_media
+      DATACUBE_MEDIA_LIBS: /opt/media
+      DATACUBE_APPS: ${DATACUBE_APPS:-off}
+      DATACUBE_APPS_PYTHON_LIBS: /opt/apps-python
+      DATACUBE_APPS_PYTHON_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_apps_python
+      DATACUBE_APPS_MEMORY_BYTES: ${DATACUBE_APPS_MEMORY_BYTES:-536870912}
+      DATACUBE_APPS_NANO_CPUS: ${DATACUBE_APPS_NANO_CPUS:-1000000000}
+      DATACUBE_APPS_MAX_RUNNING: ${DATACUBE_APPS_MAX_RUNNING:-2}
+      DATACUBE_WORKER_MIGRATION_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_migration
+      DATACUBE_MIGRATION_LIBS: /opt/migration
+      DATACUBE_WORKER_SEMANTIC_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_semantic
+      DATACUBE_SEMANTIC_LIBS: /opt/semantic
+      DATACUBE_RUNTIME_STAMPS: /runtime/stamps
+      DATACUBE_RESTORE_GATE_FILE: ${DATACUBE_RESTORE_GATE_FILE:-}
+      # Two 256 MiB workers share the aggregate 512 MiB reserve of the profile.
+      DATACUBE_MAX_PARALLEL: "2"
+      # Compute capacity (DAT-79), the same as api (services/api.yaml): the dispatcher also wakes up pool stopped when submitted (update of
+      # pipeline ETL). Without it the admission answered 503 dependency_unavailable and the run never left (pilot test, found 8).
+      DATACUBE_COMPUTE_MEMORY_BYTES: "536870912"
+      DATACUBE_COMPUTE_MAX_CONCURRENT_RUNS: "2"
+      # DAT-142: empty and prepared executable stays turned on and idle for this time after the last use of the pool (each executable runs a job only; 0 shuts down soon).
+      DATACUBE_COMPUTE_IDLE_SECONDS: ${DATACUBE_COMPUTE_IDLE_SECONDS:-300}
+      DATACUBE_WORKER_MEMORY_BYTES: "536870912"
+      DATACUBE_ADAPTER_MEMORY_BYTES: "268435456"
+      DATACUBE_POLARIS_ENDPOINT: http://polaris:8181
+      DATACUBE_POLARIS_CATALOG: datacube
+      DATACUBE_POLARIS_CREDENTIAL_FILE: /var/lib/datacube/storage-client/publisher.json
+      DATACUBE_STORAGE_ENDPOINT: http://seaweedfs:8333
+      DATACUBE_STORAGE_BUCKET: datacube
+      DATACUBE_STORAGE_REGION: us-east-1
+      DATACUBE_STORAGE_READER_ROLE_ARN: arn:aws:iam::000000000000:role/DatacubeReader
+      DATACUBE_STORAGE_ACCESS_KEY_FILE: /run/secrets/s3_gateway_access_key
+      DATACUBE_STORAGE_SECRET_KEY_FILE: /run/secrets/s3_gateway_secret_key
+    secrets: [app_database_url, system_database_url, secret_key, policy_key, s3_gateway_access_key, s3_gateway_secret_key]
+    volumes: [storage_client:/var/lib/datacube/storage-client:ro, restore_gate:/var/lib/datacube/restore:ro, worker_duckdb:/opt/duckdb:ro, worker_duckdb_preview:/opt/duckdb-preview:ro, worker_python_data:/opt/python-data:ro, worker_python_data_v2:/opt/python-data-v2:ro, worker_python_ml:/opt/python-ml:ro, worker_media:/opt/media:ro, worker_semantic:/opt/semantic:ro, worker_migration:/opt/migration:ro, worker_apps_python:/opt/apps-python:ro, worker_runtime_stamps:/runtime/stamps:ro]
+    networks: [internal, storage, executor]
+    depends_on:
+      socket-proxy:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    mem_limit: 384m
+    memswap_limit: 384m
+    cpus: 1.0
+    pids_limit: 64
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+  socket-proxy:
+    image: datacube-dispatcher:local
+    command: [node, workers/dispatcher/src/proxy-main.ts]
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: '3'}
+    user: "0:0"
+    environment:
+      # Measured in PC (Docker Desktop, DAT-101/DAT-53): 32 MiB of heap and 1/4 of CPU left the proxy slow under load.
+      NODE_OPTIONS: --max-old-space-size=64
+      DATACUBE_PROXY_LISTEN: tcp:0.0.0.0:2375
+      # The capacity is the same as the dispatcher and the api (DAT-366): increasing there only made the proxy refuse the executable (physical_capacity).
+      DATACUBE_WORKER_MEMORY_BYTES: "536870912"
+      DATACUBE_MAX_PARALLEL: "2"
+      # The same value as the dispatcher (DAT-340): the limit only counts the executables of this installation, not those of a copy restored on the same machine.
+      DATACUBE_WORKER_ID: ${DATACUBE_PROJECT:-datacube}-compact
+      DATACUBE_WORKER_PYTHON_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_python
+      DATACUBE_WORKER_DUCKDB_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_duckdb
+      DATACUBE_WORKER_DUCKDB_PREVIEW_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_duckdb_preview
+      DATACUBE_DUCKDB_LIBS: /opt/duckdb
+      DATACUBE_DUCKDB_PREVIEW_LIBS: /opt/duckdb-preview
+      DATACUBE_WORKER_PYTHON_DATA_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_python_data
+      DATACUBE_WORKER_PYTHON_DATA_V2_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_python_data_v2
+      DATACUBE_WORKER_PYTHON_ML_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_python_ml
+      DATACUBE_PYTHON_DATA_LIBS: /opt/python-data
+      DATACUBE_PYTHON_DATA_V2_LIBS: /opt/python-data-v2
+      DATACUBE_PYTHON_ML_LIBS: /opt/python-ml
+      DATACUBE_WORKER_MEDIA_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_media
+      DATACUBE_MEDIA_LIBS: /opt/media
+      DATACUBE_APPS: ${DATACUBE_APPS:-off}
+      DATACUBE_APPS_PYTHON_LIBS: /opt/apps-python
+      DATACUBE_APPS_PYTHON_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_apps_python
+      DATACUBE_APPS_MEMORY_BYTES: ${DATACUBE_APPS_MEMORY_BYTES:-536870912}
+      DATACUBE_APPS_NANO_CPUS: ${DATACUBE_APPS_NANO_CPUS:-1000000000}
+      DATACUBE_APPS_MAX_RUNNING: ${DATACUBE_APPS_MAX_RUNNING:-2}
+      DATACUBE_WORKER_MIGRATION_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_migration
+      DATACUBE_MIGRATION_LIBS: /opt/migration
+      DATACUBE_WORKER_SEMANTIC_VOLUME: ${DATACUBE_PROJECT:-datacube}_worker_semantic
+      DATACUBE_SEMANTIC_LIBS: /opt/semantic
+      DATACUBE_RUNTIME_STAMPS: /runtime/stamps
+      DATACUBE_PROXY_UNCERTAIN_FILE: /var/lib/datacube/compute-proxy/create-uncertain
+    volumes: [/var/run/docker.sock:/var/run/docker.sock, worker_duckdb:/opt/duckdb:ro, worker_duckdb_preview:/opt/duckdb-preview:ro, worker_python_data:/opt/python-data:ro, worker_python_data_v2:/opt/python-data-v2:ro, worker_python_ml:/opt/python-ml:ro, worker_media:/opt/media:ro, worker_semantic:/opt/semantic:ro, worker_migration:/opt/migration:ro, worker_apps_python:/opt/apps-python:ro, worker_runtime_stamps:/runtime/stamps:ro, compute_proxy_state:/var/lib/datacube/compute-proxy]
+    networks: [executor]
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    pids_limit: 32
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:2375/_ping').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      # DAT-154: _ping has taken ~10 s with the busy Docker (as soon as built or wsl --shutdown) and the dispatcher expects this healthy service.
+      # start_period gives off the ascent (proxy confers the libraries of runtimes before listening); 12 10 s failures continue accusing dead proxy.
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+  runtime-init:
+    image: datacube-dispatcher:local
+    profiles: [tools]
+    user: "0:0"
+    command: [node, workers/dispatcher/src/runtime-init.ts]
+    environment:
+      DATACUBE_APPS: ${DATACUBE_APPS:-off}
+    volumes: [worker_python:/runtime/python, worker_apps_python:/runtime/apps-python, worker_duckdb:/runtime/duckdb, worker_duckdb_preview:/runtime/duckdb-preview, worker_python_data:/runtime/python-data, worker_python_data_v2:/runtime/python-data-v2, worker_python_ml:/runtime/python-ml, worker_media:/runtime/media, worker_semantic:/runtime/semantic, worker_migration:/runtime/migration, worker_runtime_stamps:/runtime/stamps]
+    network_mode: none
+    # 64m was enough for the worker and DuckDB only; copying and checking the libraries of python-3.12-data (~311 MiB) dies by
+    # OOM at 64m and passes with 128m on PC (29/10/2026). 256m gives off a process that runs only on up.
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.5
+    pids_limit: 32
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  runtime-register:
+    image: datacube-dispatcher:local
+    profiles: [tools]
+    command: [node, workers/dispatcher/src/install.ts]
+    user: "1000:1000"
+    environment:
+      DATACUBE_DATABASE_URL_FILE: /run/secrets/app_database_url
+      DATACUBE_RUNTIME_SIGNING_KEY_FILE: /run/secrets/runtime_signing_key
+      DATACUBE_SECRET_KEY_FILE: /run/secrets/secret_key
+      # File configuration: Private values do not enter the container environment.
+      DATACUBE_PLATFORM_SECRET_ENV_FILE: /run/secrets/platform_env
+      DATACUBE_DUCKDB_LIBS: /opt/duckdb
+      DATACUBE_DUCKDB_PREVIEW_LIBS: /opt/duckdb-preview
+      DATACUBE_PYTHON_DATA_LIBS: /opt/python-data
+      DATACUBE_PYTHON_DATA_V2_LIBS: /opt/python-data-v2
+      DATACUBE_PYTHON_ML_LIBS: /opt/python-ml
+      DATACUBE_COMPUTE_MIN_READY: ${DATACUBE_COMPUTE_MIN_READY:-1}
+      DATACUBE_RUNTIME_STAMPS: /runtime/stamps
+    secrets: [app_database_url, runtime_signing_key, secret_key, platform_env]
+    volumes: [worker_duckdb:/opt/duckdb:ro, worker_duckdb_preview:/opt/duckdb-preview:ro, worker_python_data:/opt/python-data:ro, worker_python_data_v2:/opt/python-data-v2:ro, worker_python_ml:/opt/python-ml:ro, worker_runtime_stamps:/runtime/stamps:ro]
+    networks: [internal]
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    pids_limit: 32
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+secrets:
+  platform_env:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/platform_env
+  runtime_signing_key:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/runtime_signing_key
+  system_database_url:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/system_database_url
+  system_password:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/system_password
+  secret_key:
+    file: ${DATACUBE_HOME:?execute pelo CLI datacube}/secrets/secret_key
+volumes:
+  restore_gate: {}
+  worker_python: {}
+  worker_duckdb: {}
+  worker_duckdb_preview: {}
+  worker_python_data: {}
+  worker_python_data_v2: {}
+  worker_python_ml: {}
+  worker_media: {}
+  worker_semantic: {}
+  worker_migration: {}
+  worker_apps_python: {}
+  # runtime-init stamps: only it mounts with writing; dispatcher, socket-proxy and runtime-register mount :ro (DAT-171).
+  worker_runtime_stamps: {}
+  compute_proxy_state: {}
+  storage_client: {}
+networks:
+  executor:
+    internal: true
+  internal:
+    internal: true
+  storage:
+    internal: true

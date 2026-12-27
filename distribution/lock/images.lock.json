@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "platform": "linux/amd64",
+  "note": "Trava das imagens do perfil compacto. Toda imagem é fixada por digest sha256; tags servem só de leitura humana. Os arquivos de distribution/compose/services e o platform/Dockerfile repetem estes digests e um teste (distribution/test/lock.test.mjs) confere que são idênticos. A imagem da API é construída localmente a partir da base `node`. `transient: true` marca imagem de serviço que roda e termina (perfil tools): não é componente da instalação em execução.",
+  "images": [
+    {
+      "name": "dashboard-chromium",
+      "service": null,
+      "ref": "mcr.microsoft.com/playwright@sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f",
+      "version": "1.64.1-noble",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "license": "Apache-2.0 (Playwright); BSD-3-Clause e licenças incluídas no Chromium",
+      "source": "https://playwright.dev/docs/docker",
+      "evidence": "DAT-248 DSH-18: Chromium isolado sem rede, para HTML gerado pelo serviço de dashboards"
+    },
+    {
+      "name": "postgres",
+      "service": "postgres",
+      "ref": "pgvector/pgvector@sha256:b7337db8fe39d12fe8ecb0003c72680f24479813a744b43154eee6f2eab5a5f3",
+      "version": "18.4",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "license": "PostgreSQL",
+      "source": "docker.io/pgvector/pgvector (0.8.2-pg18-trixie; digest do índice multi-arquitetura: linux/amd64 e linux/arm64)",
+      "evidence": "DAT-198: PostgreSQL 18.4 + pgvector 0.8.2; prova de atualização e backup/restore em TESTE-REAL.md"
+    },
+    {
+      "name": "node",
+      "service": null,
+      "ref": "node@sha256:1e2a191da7ef812346099744c3eabe9206ad21fdde53e9c2f5d2eaa76aeb60e0",
+      "version": "24.24.0",
+      "license": "MIT",
+      "source": "docker.io/library/node (24.24.0-bookworm-slim, linux/amd64)",
+      "evidence": "docs/stack/matriz-componentes.md (Node 24.24.0, ADR-02 R6)"
+    },
+    {
+      "name": "otel-collector",
+      "service": "otel-collector",
+      "ref": "otel/opentelemetry-collector-contrib@sha256:39923a8e431bd1f57be82411999d389fcfe40857492e4365456d97a4c1f74be6",
+      "version": "0.162.0",
+      "license": "Apache-2.0",
+      "source": "docker.io/otel/opentelemetry-collector-contrib",
+      "evidence": "linha nova na matriz de componentes (DAT-31): OpenTelemetry Collector contrib"
+    },
+    {
+      "name": "gateway",
+      "service": "gateway",
+      "ref": "nginxinc/nginx-unprivileged@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03",
+      "version": "1.30.6",
+      "license": "BSD-2-Clause",
+      "source": "docker.io/nginxinc/nginx-unprivileged (1.30.6-alpine)",
+      "evidence": "linha nova na matriz de componentes (DAT-31): nginx como gateway do perfil compacto"
+    },
+    {
+      "name": "seaweedfs",
+      "service": "seaweedfs",
+      "ref": "chrislusf/seaweedfs@sha256:aba492e2a4e4c90bff795745e8e660affa1f09e7650f5981bd7bccd1a06cd931",
+      "version": "4.48",
+      "license": "Apache-2.0",
+      "source": "docker.io/chrislusf/seaweedfs (4.48, linux/amd64)",
+      "evidence": "docs/stack/matriz-componentes.md (SeaweedFS 4.48 por digest, ADR-03)"
+    },
+    {
+      "name": "polaris",
+      "service": "polaris",
+      "ref": "apache/polaris@sha256:c3a05b12a6088a332a4f101a73cbcc38d2c4833179ea2d53cfa58a4f796c8486",
+      "version": "1.2.0-incubating",
+      "license": "Apache-2.0",
+      "source": "docker.io/apache/polaris (1.2.0-incubating, linux/amd64)",
+      "evidence": "docs/stack/matriz-componentes.md (Polaris e admin tool 1.2.0-incubating, ADR-03)"
+    },
+    {
+      "name": "polaris-admin-tool",
+      "service": "polaris-bootstrap",
+      "transient": true,
+      "ref": "apache/polaris-admin-tool@sha256:fd1075cf4b95d72d42540730eab083925f9df956e79920b2f24429c88054095e",
+      "version": "1.2.0-incubating",
+      "license": "Apache-2.0",
+      "source": "docker.io/apache/polaris-admin-tool (1.2.0-incubating, linux/amd64)",
+      "evidence": "docs/stack/matriz-componentes.md (Polaris e admin tool 1.2.0-incubating, ADR-03)"
+    },
+    {
+      "name": "postgres-backup",
+      "service": "backup",
+      "transient": true,
+      "ref": "pgvector/pgvector@sha256:b7337db8fe39d12fe8ecb0003c72680f24479813a744b43154eee6f2eab5a5f3",
+      "version": "18.4",
+      "license": "PostgreSQL",
+      "source": "docker.io/pgvector/pgvector (0.8.2-pg18-trixie; digest do índice multi-arquitetura: linux/amd64 e linux/arm64)",
+      "evidence": "DAT-198: PostgreSQL 18.4 + pgvector 0.8.2; prova de atualização e backup/restore em TESTE-REAL.md"
+    },
+    {
+      "name": "postgres-restore",
+      "service": "restore",
+      "transient": true,
+      "ref": "pgvector/pgvector@sha256:b7337db8fe39d12fe8ecb0003c72680f24479813a744b43154eee6f2eab5a5f3",
+      "version": "18.4",
+      "license": "PostgreSQL",
+      "source": "docker.io/pgvector/pgvector (0.8.2-pg18-trixie; digest do índice multi-arquitetura: linux/amd64 e linux/arm64)",
+      "evidence": "DAT-198: PostgreSQL 18.4 + pgvector 0.8.2; prova de atualização e backup/restore em TESTE-REAL.md"
+    },
+    {
+      "name": "idp",
+      "service": "idp",
+      "ref": "ghcr.io/dexidp/dex@sha256:65b72ca0f4b0bf6d4ada84ec21da8851782563404ac7b8f926923d27ceced9ab",
+      "version": "2.46.1",
+      "license": "Apache-2.0",
+      "source": "ghcr.io/dexidp/dex",
+      "evidence": "docs/adr/ADR-21-idp-leve-perfil-compacto.md"
+    }
+  ]
+}

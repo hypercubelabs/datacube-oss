@@ -1,0 +1,46 @@
+{
+  "specVersion": 1,
+  "id": "community-appsflyer",
+  "version": "1.0.0",
+  "connector": "managed:community-appsflyer",
+  "title": "AppsFlyer",
+  "vendor": "AppsFlyer",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "API V2 token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "hq1.appsflyer.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://dev.appsflyer.com/",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Reports come back as CSV files, which the REST runtime does not read."
+}

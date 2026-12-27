@@ -1,0 +1,24 @@
+/* List of Alerts: uses the queries-* (queries.css) mold; here only what is proper to Alerts. */
+.alerts-tabs{display:flex;align-items:flex-start;margin:16px 0;border-bottom:1px solid var(--border)}
+.alerts-tabs button{box-sizing:border-box;height:31px;margin:0 16px 0 0;padding:4px 0 7px;border:0;background:transparent;color:var(--text-2);font:inherit;font-weight:600;line-height:20px;cursor:pointer;white-space:nowrap;box-shadow:inset 0 -3px 0 0 transparent}
+.alerts-tabs button[aria-selected=true]{color:var(--text);box-shadow:inset 0 -3px 0 0 var(--brand-signal)}
+.alerts-tabs+.queries-search{margin-top:0}
+.alerts-state{display:inline-flex;align-items:center;padding:0 4px;border-radius:4px;background:var(--tag-default-soft);color:var(--text);line-height:20px}
+.alerts-status-chip{display:inline-flex;align-items:center;gap:8px;border-radius:4px}
+.alerts-status-chip .icon,.alerts-status-chip .icon svg{width:16px;height:16px;color:var(--text-2)}
+.alerts-table .queries-columns-cell{text-align:right}.alerts-table .queries-columns-mark{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;color:var(--text-2)}
+.alerts-page :is(button,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.alerts-page{display:flex;flex-direction:column}.alerts-page .queries-frame{flex:1;display:flex;flex-direction:column;width:auto;max-width:none;margin:0 32px 0 0;padding:24px 32px 0}@media(min-width:701px){.alerts-page .queries-frame{margin-left:17px}}
+.alerts-page .queries-results,.alerts-page .queries-results-content{flex:1;display:flex;flex-direction:column;min-height:0}.alerts-page .queries-results-layout:not(:has(.queries-filters)){flex:1;display:flex;min-height:0}.alerts-page .queries-results-layout:not(:has(.queries-filters))>.queries-results-content{flex:1}
+.alerts-page .queries-divider{margin:16px 0}.alerts-page .queries-results-header{min-height:40px}.alerts-page .queries-results-header h2{font-size:15px;font-weight:500;line-height:24px}.alerts-empty-state{flex:1;display:flex;align-items:center;justify-content:center;min-height:200px;margin:0 0 32px;text-align:center;color:var(--text-2)}.alerts-empty-block{display:flex;flex-direction:column;align-items:center;height:160px}.alerts-empty-state>.icon,.alerts-empty-state>.icon svg{display:block;width:64px;height:64px}.alerts-empty-state>.icon{margin-bottom:16px;color:var(--text-3)}.alerts-empty-state h3{margin:0;font-size:18px;font-weight:600;line-height:24px;color:var(--text-2)}.alerts-empty-state div{line-height:20px}
+.alerts-state-default{background:var(--tag-default-soft);color:var(--tag-default)}.alerts-state-lemon{background:var(--tag-lemon-soft);color:var(--tag-lemon)}.alerts-state-lime{background:var(--tag-lime-soft);color:var(--tag-lime)}.alerts-state-pink{background:var(--tag-pink-soft);color:var(--tag-pink)}.alerts-state-coral{background:var(--tag-coral-soft);color:var(--tag-coral)}
+@media(max-width:700px){.alerts-filters{top:65px;max-height:calc(100vh - 80px)}}
+.alerts-select{position:relative;display:block}.alerts-select select{appearance:none;width:100%;padding-right:32px}.alerts-select .icon{position:absolute;right:12px;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--text-2);pointer-events:none}.alerts-select .icon svg{display:block;width:16px;height:16px}
+.alerts-filters .queries-status-star{color:var(--tag-lemon-soft)}.alerts-filters .queries-status-content label,.alerts-filters .queries-owner-content label{gap:4px}
+@media(max-width:700px){.alerts-filters .queries-filters-done{margin-top:22px}.alerts-filters{padding-bottom:30px}.alerts-filters .queries-filter-content[aria-label="Evaluation status"] label{min-height:28.75px}}
+@media(max-width:700px){.alerts-filters .queries-owner-content input[type=text]{margin:4px 0}.alerts-filters .queries-owner-content{padding-bottom:5px}}
+/* empty state in the real drawing: 64 px magnifying glass and 18 px title */
+.alerts-page .alerts-empty-state .alerts-empty-block svg{display:block;width:64px;height:64px;min-width:64px;margin:0 auto 16px;color:var(--text-3)}.alerts-page .alerts-empty-state .alerts-empty-block h3{margin:0;font-size:18px;font-weight:600;line-height:24px;color:var(--text-2)}
+/* DAT-277: Status chip menu and unsolicited Owner filter message */
+.alerts-status-menu{display:flex;flex-direction:column;min-width:180px;padding:4px 0}.alerts-status-menu .menu-item{display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer}.alerts-status-menu .menu-item:hover{background:var(--surface-2)}
+.queries-filter-empty{margin:4px 0;font-size:12px;color:var(--text-2)}

@@ -1,0 +1,5 @@
+item_id,title,category,unit_id,condition,insured_value,is_example,sample_label
+EX-I003,Example electrical control panel,Equipment,EX-U03,Needs inspection,23000.00,true,Fictional foundation sample
+EX-I004,Example reservoir drawing,Document,EX-U03,Humidity sensitive,1500.00,true,Fictional foundation sample
+EX-I005,Example porcelain insulator,Component,EX-U02,Stable,950.00,true,Fictional foundation sample
+EX-I006,Example pumping station photograph,Photograph,EX-U01,Humidity sensitive,600.00,true,Fictional foundation sample

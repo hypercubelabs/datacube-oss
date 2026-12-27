@@ -1,0 +1,46 @@
+import test,{before,after} from 'node:test'; import assert from 'node:assert/strict'; import {randomBytes} from 'node:crypto';
+import {createTestDb} from '@datacube/db/pg-helpers'; import type {TestDb} from '@datacube/db/pg-helpers'; import type {Database} from '@datacube/db';
+import {createIdentityService,grantMembership} from '@datacube/identity'; import {TestIdp} from '@datacube/identity/testing'; import {createSearchService} from '@datacube/search'; import {publishPolicy} from '@datacube/policy'; import {adminContext} from '@datacube/runs/testing'; import {buildApp} from '../../src/app.ts'; import settings from '../../src/modules/settings.ts'; import {notificationEnabled} from '@datacube/settings'; import type {FastifyInstance} from 'fastify';
+const T='settings-tenant', WS='settings-ws'; let db:TestDb, app:Database,idp:TestIdp,api:FastifyInstance; const token:Record<string,string>={}; const errors:unknown[]=[];
+const prefs={theme:'dark',locale:'pt-BR',timezone:'America/Sao_Paulo',dateFormat:'dd/MM/yyyy',shortcuts:{search:'Ctrl+K'}};
+const workspace={name:'Meu Workspace',defaultTimezone:'America/Sao_Paulo',queryLimits:{timeoutSeconds:30,maxRows:100},trashRetentionDays:30,creationPermissions:{}};
+const call=(method:'GET'|'PUT',url:string,who?:string,body?:unknown,headers:Record<string,string>={})=>api.inject({method,url,headers:{...(who?{authorization:`Bearer ${token[who]}`}:{ }),...headers},...(body===undefined?{}:{payload:body as object})});
+before(async()=>{db=await createTestDb();app=db.openApp(6);idp=await TestIdp.start();const key=randomBytes(32);await app.withTenant(T,async s=>{const c=adminContext(T,WS);for(const [id,groups] of [['reader',['readers']],['writer',['admin']],['plain',[]]] as [string,string[]][])await grantMembership(s,c,{workspaceId:WS,subjectId:id,subjectKind:'human',groups});await publishPolicy(s,c,{policyId:'reader-project',workspaceId:WS,subject:{kind:'group',id:'readers'},resource:{kind:'project',id:WS},operations:['read']});await publishPolicy(s,c,{policyId:'writer-project',workspaceId:WS,subject:{kind:'human',id:'writer'},resource:{kind:'project',id:WS},operations:['write']});});for(const who of ['reader','writer','plain'])token[who]=await idp.token({sub:who,tenant:T,workspace:WS,scope:'datacube.read'});api=buildApp({modules:[settings],context:{readiness:[],db:app,security:{identity:createIdentityService({config:idp.config()}),policy:{versionKey:key},search:createSearchService({cursorKey:randomBytes(32),policyVersionKey:key})}},onError:e=>errors.push(e)});});
+after(async()=>{await api.close();await idp.stop();await db.drop();assert.deepEqual(errors,[]);});
+test('HTTP settings close identity, policy and CAS and register audit',async()=>{
+ assert.equal((await call('GET','/v1/preferences')).statusCode,401);
+ assert.equal((await call('PUT','/v1/preferences','reader',{...prefs,subjectId:'other'},{'if-match':'"1"','idempotency-key':'bad-subject'})).statusCode,400);
+ assert.equal((await call('GET','/v1/workspace-settings','reader')).statusCode,404);
+ assert.equal((await call('PUT','/v1/workspace-settings','writer',workspace,{'if-match':'"1"','idempotency-key':'write-no-read'})).statusCode,404);
+ assert.equal((await call('PUT','/v1/workspace-settings','reader',workspace,{'if-match':'"1"','idempotency-key':'not-admin'})).statusCode,404);
+ await app.withTenant(T,s=>publishPolicy(s,adminContext(T,WS),{policyId:'writer-read',workspaceId:WS,subject:{kind:'human',id:'writer'},resource:{kind:'project',id:WS},operations:['read']}));
+ assert.equal((await call('GET','/v1/workspace-settings','writer')).statusCode,200);
+ const ok=await call('PUT','/v1/workspace-settings','writer',workspace,{'if-match':'"1"','idempotency-key':'ok'});assert.equal(ok.statusCode,200,ok.body);assert.equal(ok.headers.etag,'"2"');
+ assert.equal((await call('PUT','/v1/workspace-settings','writer',workspace,{'if-match':'"1"','idempotency-key':'stale'})).statusCode,409);
+ const audit=await db.admin.query("SELECT decision FROM fundacao.audit WHERE tenant_id=$1 AND operation='fundacao.workspace-settings.write' ORDER BY occurred_at",[T]);assert.ok(audit.rows.some(r=>r.decision==='denied'));assert.ok(audit.rows.some(r=>r.decision==='allowed'));
+});
+test('Tess preferences (panel and approval mode) follow the person; old customers do not delete them; values outside the list are refused',async()=>{
+ const first=await call('GET','/v1/preferences','plain');assert.equal(first.statusCode,200);assert.equal(first.json().tessPanelView,undefined);
+ const saved=await call('PUT','/v1/preferences','plain',{...prefs,tessPanelView:'docked',tessApprovalMode:'auto',tessReplyLanguage:'en'},{'if-match':first.headers.etag as string,'idempotency-key':'tess-prefs'});
+ assert.equal(saved.statusCode,200,saved.body);assert.equal(saved.json().tessPanelView,'docked');assert.equal(saved.json().tessApprovalMode,'auto');assert.equal(saved.json().tessReplyLanguage,'en');
+ const read=await call('GET','/v1/preferences','plain');assert.equal(read.json().tessPanelView,'docked');assert.equal(read.json().tessApprovalMode,'auto');
+ const old=await call('PUT','/v1/preferences','plain',{...prefs,theme:'light'},{'if-match':read.headers.etag as string,'idempotency-key':'tess-prefs-old'});
+ assert.equal(old.statusCode,200,old.body);assert.equal(old.json().tessApprovalMode,'auto','client without fields does not delete the choice');assert.equal(old.json().tessReplyLanguage,'en','or the language of Tess');
+ assert.equal((await call('PUT','/v1/preferences','plain',{...prefs,tessReplyLanguage:'fr'},{'if-match':old.headers.etag as string,'idempotency-key':'tess-prefs-bad'})).statusCode,400);
+});
+test('SET-05: e-mail notifications are only of the person, with default connected, without erasing by old client, and the sender query',async()=>{
+ const first=await call('GET','/v1/preferences','reader');assert.equal(first.statusCode,200);assert.equal(first.json().notifications,undefined);
+ assert.equal(await app.withTenant(T,s=>notificationEnabled(s,WS,'reader','modelVersions')),true,'no recorded preference valley connected');
+ assert.equal((await call('PUT','/v1/preferences','reader',{...prefs,notifications:{dashboardSubscriptions:true}},{'if-match':first.headers.etag as string,'idempotency-key':'notify-bad'})).statusCode,400);
+ assert.equal((await call('PUT','/v1/preferences','reader',{...prefs,notifications:{dashboardSubscriptions:true,modelVersions:'no'}},{'if-match':first.headers.etag as string,'idempotency-key':'notify-bad2'})).statusCode,400);
+ const saved=await call('PUT','/v1/preferences','reader',{...prefs,notifications:{dashboardSubscriptions:false,modelVersions:true}},{'if-match':first.headers.etag as string,'idempotency-key':'notify-ok'});
+ assert.equal(saved.statusCode,200,saved.body);assert.deepEqual(saved.json().notifications,{dashboardSubscriptions:false,modelVersions:true});
+ const replay=await call('PUT','/v1/preferences','reader',{...prefs,notifications:{dashboardSubscriptions:false,modelVersions:true}},{'if-match':first.headers.etag as string,'idempotency-key':'notify-ok'});assert.equal(replay.statusCode,200);assert.equal(replay.headers.etag,saved.headers.etag);
+ assert.equal((await call('PUT','/v1/preferences','reader',{...prefs,notifications:{dashboardSubscriptions:true,modelVersions:true}},{'if-match':first.headers.etag as string,'idempotency-key':'notify-stale'})).statusCode,409);
+ const old=await call('PUT','/v1/preferences','reader',{...prefs,theme:'light'},{'if-match':saved.headers.etag as string,'idempotency-key':'notify-old'});
+ assert.equal(old.statusCode,200,old.body);assert.deepEqual(old.json().notifications,{dashboardSubscriptions:false,modelVersions:true},'client without field does not delete the choice');
+ assert.equal((await call('GET','/v1/preferences','plain')).json().notifications,undefined,'one person\'s choice does not appear for another');
+ assert.equal(await app.withTenant(T,s=>notificationEnabled(s,WS,'reader','dashboardSubscriptions')),false);
+ assert.equal(await app.withTenant(T,s=>notificationEnabled(s,WS,'reader','modelVersions')),true);
+ assert.equal(await app.withTenant(T,s=>notificationEnabled(s,WS,'plain','dashboardSubscriptions')),true,'someone else follows the pattern');
+});

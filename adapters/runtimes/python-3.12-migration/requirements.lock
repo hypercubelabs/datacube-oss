@@ -1,0 +1,3 @@
+# Runtime isolado para análise e conversão estáticas. Roda sem resolver dependências.
+# https://pypi.org/project/sqlglot/30.27.0/ (MIT, wheel puro Python).
+sqlglot==30.27.0 --hash=sha256:b630686fc167762e20960ad3d007ad03d81af0a804c9f7d117f1fe06433c839e

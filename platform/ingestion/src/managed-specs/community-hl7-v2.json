@@ -1,0 +1,47 @@
+{
+  "specVersion": 1,
+  "id": "community-hl7-v2",
+  "version": "1.0.0",
+  "connector": "managed:community-hl7-v2",
+  "title": "HL7 v2",
+  "vendor": "HL7",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": "hl7-v2",
+  "auth": {
+    "kind": "none",
+    "fields": [
+      {
+        "name": "volume_id",
+        "label": "Volume",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "directory",
+        "label": "Directory",
+        "secret": false,
+        "required": false,
+        "pattern": null
+      }
+    ]
+  },
+  "egress": {
+    "kind": "none",
+    "domains": []
+  },
+  "outputDomains": [
+    "health",
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "15m",
+    "hourly",
+    "daily",
+    "weekly"
+  ],
+  "docs": null
+}

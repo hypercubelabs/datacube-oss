@@ -1,0 +1,20 @@
+import test,{before,after} from 'node:test';
+import assert from 'node:assert/strict';
+import { unzip } from '@datacube/notebooks';
+import { publishPolicy } from '@datacube/policy';
+import { adminContext } from '@datacube/runs/testing';
+import { dat100World,A,WS } from './dat100-world.ts';
+import type {Dat100World} from './dat100-world.ts';
+let w:Dat100World;before(async()=>{w=await dat100World();});after(async()=>w?.close());
+test('folder export includes notebook/arquivo and omits notebook without reading; DBC and Rmd',async()=>{
+ const notebook=await w.notebook('Exportável');
+ assert.equal((await w.call('POST','/v1/files',{name:'nota.md',parentId:w.home,content:'# Arquivo'})).statusCode,201);
+ const result=await w.call('GET',`/v1/folders/${w.home}/export?format=source-zip`);assert.equal(result.statusCode,200,result.body);
+ const entries=unzip(result.rawPayload);assert.ok(entries.some(e=>e.name.endsWith('.py')));assert.ok(entries.some(e=>e.name==='nota.md'&&e.content.toString()==='# Arquivo'));
+ const dbc=await w.call('GET',`/v1/notebooks/${notebook.ref.id}/export?format=dbc`);assert.equal(dbc.statusCode,200,dbc.body);assert.equal(JSON.parse(unzip(dbc.rawPayload)[0]!.content.toString()).commands.length,3);
+ const rmd=await w.call('GET',`/v1/notebooks/${notebook.ref.id}/export?format=rmd`);assert.equal(rmd.statusCode,200);assert.match(rmd.body,/```\{python\}/);
+ await w.app.withTenant(A,s=>publishPolicy(s,adminContext(A,WS),{policyId:'conflicting-export-read',workspaceId:WS,subject:{kind:'human',id:'ana'},resource:{kind:'notebook',id:notebook.ref.id},operations:['read'],rowFilterDigest:'sha256:'+'f'.repeat(64)}));
+ assert.equal((await w.call('GET',`/v1/notebooks/${notebook.ref.id}`)).statusCode,404);
+ const filtered=await w.call('GET',`/v1/folders/${w.home}/export?format=source-zip`);assert.equal(filtered.statusCode,200,filtered.body);assert.deepEqual(unzip(filtered.rawPayload).map(x=>x.name),['nota.md']);
+ assert.equal((await w.call('GET',`/v1/folders/${w.home}/export?format=html-zip`,undefined,'bob')).statusCode,404);
+});

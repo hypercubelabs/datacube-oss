@@ -1,0 +1,108 @@
+{
+  "specVersion": 1,
+  "id": "databricks-atlassian-audit-logs",
+  "version": "1.0.0",
+  "connector": "managed:databricks-atlassian-audit-logs",
+  "title": "Atlassian Audit Logs",
+  "vendor": "Atlassian",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "base_url",
+        "label": "Organization URL (https://api.atlassian.com/admin/v1/orgs/<org_id>)",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "token",
+        "label": "Organization API key",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.atlassian.com"
+    ]
+  },
+  "outputDomains": [
+    "logs",
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "events",
+      "path": "/events",
+      "method": "GET",
+      "pagination": {
+        "kind": "link",
+        "param": null,
+        "limitParam": null,
+        "nextPath": "links.next",
+        "pageSize": null
+      },
+      "cursorField": "time",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "data",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "time",
+          "type": "timestamp",
+          "nullable": false,
+          "path": "attributes.time"
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "nullable": true,
+          "path": "attributes.action"
+        },
+        {
+          "name": "actor_id",
+          "type": "string",
+          "nullable": true,
+          "path": "attributes.actor.id"
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "15m",
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developer.atlassian.com/cloud/admin/organization/rest/api-group-events/",
+  "baseUrl": null,
+  "headers": []
+}

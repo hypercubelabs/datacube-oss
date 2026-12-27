@@ -1,0 +1,12 @@
+{
+  "image": "python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+  "memoryLimit": 536870912,
+  "cpu": 1,
+  "offline": true,
+  "result": {
+    "treeDigest": "sha256:417b5151d1cbae03cde6d641db40e3f8034ee44bbe5f9fd88ea9f1227f737e56",
+    "peak": 74256384
+  },
+  "oom": false,
+  "scope": "Complete semantic bundle recipe from fixed image and verified cache, not full distribution build."
+}

@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {documentParsingSandbox,mediaSandboxExtractor,managedMediaSandbox,createAdmissionLock} from '../../src/media-extraction.ts';
+import type {DockerClient} from '../../src/docker-client.ts';
+import {DockerError} from '../../src/docker-client.ts';
+import {profileFromAdapter} from '../../src/profiles.ts';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import type {SandboxArgs,SandboxRunner} from '../../src/sandbox.ts';
+import type {RuntimeProfile} from '../../src/profiles.ts';
+const profile={digest:'sha256:'+'a'.repeat(64)} as RuntimeProfile;
+const input={bytes:Buffer.from('fictional archive'),mimeType:'application/pdf',mode:'auto' as const,language:'pt' as const};
+test('media stays a closed framed job; native refusal is retained without exposing process output',async()=>{
+ let captured:SandboxArgs|undefined;
+ const runner:SandboxRunner=async args=>{captured=args;return {outcome:'ok',value:{segments:[{index:0,text:'archive',method:'embedded'}],extractorVersion:'media-v1'},exitCode:0,durationMs:1};};
+ const result=await mediaSandboxExtractor(runner,profile,'media-test').extract(input);
+ assert.equal(result.extractorVersion,'media-v1/'+profile.digest);assert.equal(captured?.job.source,'media-extraction-v1');
+ assert.deepEqual(captured?.job.secrets,{});assert.deepEqual(Object.keys(captured!.job.files!),['media.dat']);
+ assert.equal(captured?.memoryBytes,512*1024**2);assert.equal(captured?.timeoutMs,210000);
+ const refusal:SandboxRunner=async()=>({outcome:'ok',value:{extractionError:'unsupported'},exitCode:0,durationMs:1});
+ await assert.rejects(mediaSandboxExtractor(refusal,profile,'media-test').extract(input),e=>e instanceof Error&&e.message==='media extraction failed'&&(e as {code?:string}).code==='unsupported');
+ await assert.rejects(mediaSandboxExtractor(runner,undefined,'media-test').extract(input),e=>(e as {code?:string}).code==='unavailable');
+});
+test('media cleanup retains physical ownership after a failed delete; admission waits for the claim reservation',async()=>{
+ let present=true,removals=0;
+ const client={async listManaged(worker:string){assert.equal(worker,'media-test');return present?['owned-container']:[];},async remove(id:string){assert.equal(id,'owned-container');if(++removals===1)throw Error('temporary Docker failure');present=false;}} as unknown as DockerClient;
+ const physical=managedMediaSandbox(client,'media-test');assert.equal(await physical.reconcile(),false);assert.equal(present,true);assert.equal(await physical.reconcile(),true);
+ const admit=createAdmissionLock();let complete!:()=>void,reserving=false;
+ const claim=admit(()=>new Promise<void>(resolve=>{complete=()=>{reserving=true;resolve();};}));
+ await Promise.resolve();const media=admit(async()=>{assert.equal(reserving,true);});complete();await Promise.all([claim,media]);
+ const root=fileURLToPath(new URL('../../../../',import.meta.url));
+ const realProfile=profileFromAdapter(JSON.parse(readFileSync(new URL('../../../../adapters/engines/media-extraction/adapter.json',import.meta.url),'utf8')),root);
+ let now=0;const uncertainClient={async create(){throw new DockerError('create response lost',502);},async listManaged(){return [];}} as unknown as DockerClient;
+ const uncertain=managedMediaSandbox(uncertainClient,'media-test',()=>now);
+ await assert.rejects(mediaSandboxExtractor(uncertain.runner,realProfile,'media-test').extract(input));
+ assert.equal(await uncertain.reconcile(),false);now=60001;assert.equal(await uncertain.reconcile(),true);
+});
+
+test('document parsing is a closed one-file job and each failure stays with its file',async()=>{
+ let captured:SandboxArgs|undefined;
+ const ok:SandboxRunner=async args=>{captured=args;return {outcome:'ok',value:{elements:[{index:0,page:1,type:'page_text',text:'a',markdown:'a',method:'embedded'}],extractorVersion:'docparse-v1'},exitCode:0,durationMs:1};};
+ const parse=documentParsingSandbox(ok,profile,'media-test'),input2={bytes:Buffer.from('x'),mimeType:'application/pdf',mode:'auto' as const,language:'auto' as const};
+ const result=await parse(input2);assert.equal(result.ok,true);assert.equal(captured?.job.source,'document-parsing-v1');assert.deepEqual(Object.keys(captured!.job.files!),['doc.dat']);
+ const refuse:SandboxRunner=async()=>({outcome:'ok',value:{extractionError:'ocr_unavailable'},exitCode:0,durationMs:1});
+ assert.deepEqual(await documentParsingSandbox(refuse,profile,'media-test')(input2),{ok:false,error:'ocr_unavailable'});
+ const timeout:SandboxRunner=async()=>({outcome:'timeout',value:null,exitCode:null,durationMs:1} as never);
+ assert.deepEqual(await documentParsingSandbox(timeout,profile,'media-test')(input2),{ok:false,error:'timeout'});
+ assert.deepEqual(await documentParsingSandbox(ok,undefined,'media-test')(input2),{ok:false,error:'unavailable'});
+ const partial:SandboxRunner=async()=>({outcome:'ok',value:{elements:[],extractorVersion:'docparse-v1',incomplete:{error:'time budget exceeded',fromPage:5}},exitCode:0,durationMs:1});
+ const cut=await documentParsingSandbox(partial,profile,'media-test')(input2);assert.equal(cut.ok&&cut.incomplete?.fromPage,5);
+});

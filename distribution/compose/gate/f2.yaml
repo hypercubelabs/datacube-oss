@@ -1,0 +1,107 @@
+# Composite complement used only by the F2 gate (`datacube gate f2`, DAT-52): the same as F1 (test transmitter and vault key) plus `modelo-sintetico` (synthetic destination of Tess, no real key) and DATACUBE_MODEL_LOCAL_HOSTS pointing to it. NOT part of the compact profile and not included in compact.yaml: CLI o
+# joins with `-f` (DATACUBE_COMPOSE_EXTRA variable) during the gate and strips it at the end.
+#
+# Why: Compact installation does not yet bring IdP (Dex, ADR-21 in validation), so no protected route responds (503) and the acceptance suite would not have any way to
+# authenticate. During the gate the API starts to rely on a JWKS TESTE served by `idp-teste` (the private key only exists in the state of the gate and is deleted in the
+# end) and receive the master key from the secret vault of this round (for SEC-05). At the end the API is recreated without this file and returns to normal configuration.
+#
+# Two external volumes that CLI has created before: DATACUBE_GATE_SHARED_VOLUME (only the Public JWKS; idp-teste mounts this and nothing else) and DATACUBE_GATE_VAULT_VOLUME (the master
+# key of the vault of this round, mode 0600 and owner of the API user; only the API mounts it). idp-teste never sees the key to the vault.
+services:
+  idp-teste:
+    # Same image as API (already built by `up`): no new image to download. It only serves /jwks.json, from a read-only file.
+    image: datacube-api:local
+    pull_policy: never
+    restart: "no"
+    user: "1000:1000"
+    command:
+      - node
+      - -e
+      - |
+        const fs = require('node:fs');
+        require('node:http').createServer((request, response) => {
+          if (request.url !== '/jwks.json') { response.writeHead(404).end(); return; }
+          try {
+            response.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'max-age=30' }).end(fs.readFileSync('/shared/jwks.json'));
+          } catch {
+            response.writeHead(503).end();
+          }
+        }).listen(9099, '0.0.0.0');
+    volumes:
+      - gate_shared:/shared:ro
+    networks:
+      - internal
+    mem_limit: 64m
+    memswap_limit: 64m
+    cpus: 0.25
+    pids_limit: 32
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9099/jwks.json').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 3s
+
+  modelo-sintetico:
+    # Same image as API: no new image. The script is the neighbor file (read only). The path is relative to the Compose
+    # project folder, the one of the first -f (compose/compact.yaml), and not this file.
+    image: datacube-api:local
+    pull_policy: never
+    restart: "no"
+    user: "1000:1000"
+    command: [node, /gate/modelo-sintetico.mjs]
+    volumes:
+      - ./gate/modelo-sintetico.mjs:/gate/modelo-sintetico.mjs:ro
+    networks:
+      - internal
+    mem_limit: 64m
+    memswap_limit: 64m
+    cpus: 0.25
+    pids_limit: 32
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/__f2/observed').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 3s
+
+  api:
+    environment:
+      # Identity: the test emitter (tenant, workspace and scope clims as in DAT-30 test IdP).
+      DATACUBE_OIDC_ISSUER: https://idp.test.invalid/dex
+      DATACUBE_OIDC_AUDIENCE: datacube-api
+      DATACUBE_OIDC_JWKS_URI: http://idp-teste:9099/jwks.json
+      DATACUBE_OIDC_ALLOW_INSECURE_HTTP: "true"
+      # Secret vault of this round (SEC-05): without it the definition that declares secret is refused on admission.
+      DATACUBE_SECRET_KEY_FILE: /vault/secret-key
+      # Synthetic Tess destination (only this host:porta; the cloud continues to be untargeted).
+      DATACUBE_MODEL_LOCAL_HOSTS: modelo-sintetico:8080
+    volumes:
+      - gate_vault:/vault:ro
+    depends_on:
+      idp-teste:
+        condition: service_healthy
+      modelo-sintetico:
+        condition: service_healthy
+
+volumes:
+  gate_shared:
+    external: true
+    name: "${DATACUBE_GATE_SHARED_VOLUME:?execute pelo CLI (datacube gate f2)}"
+  gate_vault:
+    external: true
+    name: "${DATACUBE_GATE_VAULT_VOLUME:?execute pelo CLI (datacube gate f2)}"
+
+networks:
+  internal:
+    internal: true

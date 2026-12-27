@@ -1,0 +1,47 @@
+{
+  "specVersion": 1,
+  "id": "community-microsoft-teams",
+  "version": "1.0.0",
+  "connector": "managed:community-microsoft-teams",
+  "title": "Microsoft Teams",
+  "vendor": "Microsoft",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "graph.microsoft.com",
+      "login.microsoftonline.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://learn.microsoft.com/graph/api/resources/teams-api-overview",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Paging link is in the @odata.nextLink key, which the REST runtime cannot read."
+}

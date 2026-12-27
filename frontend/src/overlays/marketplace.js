@@ -1,0 +1,8 @@
+import {phrase} from '../core/i18n.js';
+import {marketplaceProviderForm} from '../components/marketplace-provider-form.js';
+import {S} from '../core/store.js';
+import {esc} from '../core/utils.js';
+import {marketplaceAccessForm} from '../components/marketplace-access-form.js';
+import {marketplaceImage} from '../components/marketplace-cards.js';
+import {partnerConnectDialog} from '../components/partner-connect.js';
+export function marketplaceOverlay(){if(S.ui.overlay?.type==='marketplaceDetail'&&S.ui.marketplace?.partner)return partnerConnectDialog(S.ui.marketplace.partner);if(S.ui.overlay?.type==='marketplaceAccess'){const u=S.ui.marketplace||{};return u.providerForm||u.listingForm?marketplaceProviderForm(u):marketplaceAccessForm(u.accessForm);}const item=S.ui.marketplace?.detail;if(!item)return '';return `<div class="modal-wrap" data-modal-root><section class="modal marketplace-detail" role="dialog" aria-modal="true" aria-labelledby="marketplace-detail-title"><h2 id="marketplace-detail-title">${esc(item.name)}</h2>${item.kind==='product'?`<div class="marketplace-detail-provider">${marketplaceImage(item.logoKey,item.provider)}${esc(item.provider||'')}</div>`:''}<p>${esc(item.description||'')}</p>${item.product?`<p>${phrase`Product: ${esc(item.product)}`}</p>`:''}${item.category?`<p>${phrase`Category: ${esc(item.category)}`}</p>`:''}${item.kind==='product'?`<p>${item.free?phrase('Free'):''}</p><p class="muted">${phrase`Product details and installation are unavailable in this preview.`}</p>`:''}<footer><button class="btn" data-a="closeOverlay">${phrase`Close`}</button></footer></section></div>`;}

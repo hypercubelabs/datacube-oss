@@ -1,0 +1,239 @@
+{
+  "specVersion": 1,
+  "id": "databricks-sendgrid",
+  "version": "1.0.0",
+  "connector": "managed:databricks-sendgrid",
+  "title": "SendGrid",
+  "vendor": "Twilio SendGrid",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "API key",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.sendgrid.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "marketing_lists",
+      "path": "/v3/marketing/lists",
+      "method": "GET",
+      "pagination": {
+        "kind": "link",
+        "param": null,
+        "limitParam": "page_size",
+        "nextPath": "_metadata.next",
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "result",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "contact_count",
+          "type": "integer",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "single_sends",
+      "path": "/v3/marketing/singlesends",
+      "method": "GET",
+      "pagination": {
+        "kind": "link",
+        "param": null,
+        "limitParam": "page_size",
+        "nextPath": "_metadata.next",
+        "pageSize": 100
+      },
+      "cursorField": "updated_at",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "result",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "templates",
+      "path": "/v3/templates",
+      "method": "GET",
+      "pagination": {
+        "kind": "link",
+        "param": null,
+        "limitParam": "page_size",
+        "nextPath": "_metadata.next",
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "result",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "generations",
+          "value": "dynamic"
+        }
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "generation",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "updated_at",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "bounces",
+      "path": "/v3/suppression/bounces",
+      "method": "GET",
+      "pagination": {
+        "kind": "offset",
+        "param": "offset",
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 500
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "email"
+      ],
+      "itemsPath": null,
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "created",
+          "type": "integer",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://www.twilio.com/docs/sendgrid/api-reference",
+  "baseUrl": "https://api.sendgrid.com",
+  "headers": []
+}

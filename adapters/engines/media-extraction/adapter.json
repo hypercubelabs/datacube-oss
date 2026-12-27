@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "engine": {
+    "id": "media-extraction",
+    "dialect": "media-extraction",
+    "runtimeDigest": "sha256:c69fa27284969d0793ab9f70d58c859a97ef803e0cadb14845b693b9bf7c6ffc"
+  },
+  "runtime": {
+    "image": "ghcr.io/ggml-org/whisper.cpp@sha256:9aed528c9436a6bc1cf18d9656e06f1c710bc8b3b8ef00c365dc793166d6d5e7",
+    "platform": "linux/amd64",
+    "workerDir": "workers/python",
+    "mountPoint": "/opt/datacube-worker",
+    "command": ["python3", "-I", "-B", "/opt/datacube-worker/media_worker.py"],
+    "user": "65534:65534",
+    "libs": {
+      "package": "datacube-media-extraction",
+      "version": "1",
+      "dir": "adapters/engines/media-extraction/libs",
+      "mountPoint": "/opt/datacube-media-libs",
+      "lock": "adapters/engines/media-extraction/wheels.lock.json",
+      "treeDigest": "sha256:9be67ef3715ff110c865137518a15e758e439033d51304f989fe7e8aa3214658"
+    }
+  },
+  "sandbox": {
+    "pidsLimit": 32,
+    "tmpfsBytes": 67108864,
+    "maxMemoryBytes": 536870912,
+    "minMemoryBytes": 536870912,
+    "nanoCpus": 1000000000,
+    "stdinMaxBytes": 65536,
+    "stderrTailBytes": 2048
+  }
+}

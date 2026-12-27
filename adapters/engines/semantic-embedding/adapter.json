@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "engine": {
+    "id": "semantic-embedding",
+    "dialect": "semantic-embedding",
+    "runtimeDigest": "sha256:4208defe52ce7564ffc1f3f9f9fa888c4e43a8e702edb944d24537d8b23400a9"
+  },
+  "runtime": {
+    "image": "python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+    "platform": "linux/amd64",
+    "workerDir": "workers/python",
+    "mountPoint": "/opt/datacube-worker",
+    "command": [
+      "python3",
+      "-I",
+      "-B",
+      "/opt/datacube-worker/semantic_worker.py"
+    ],
+    "user": "65534:65534",
+    "libs": {
+      "package": "datacube-semantic-embedding",
+      "version": "1",
+      "dir": "adapters/engines/semantic-embedding/libs",
+      "mountPoint": "/opt/datacube-semantic-libs",
+      "lock": "adapters/engines/semantic-embedding/wheels.lock.json",
+      "treeDigest": "sha256:417b5151d1cbae03cde6d641db40e3f8034ee44bbe5f9fd88ea9f1227f737e56"
+    }
+  },
+  "sandbox": {
+    "pidsLimit": 32,
+    "tmpfsBytes": 16777216,
+    "maxMemoryBytes": 536870912,
+    "minMemoryBytes": 536870912,
+    "nanoCpus": 1000000000,
+    "stdinMaxBytes": 65536,
+    "stderrTailBytes": 2048
+  }
+}

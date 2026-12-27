@@ -1,0 +1,3 @@
+import type { TenantSession } from '@datacube/db';
+import { indexUpsert } from '@datacube/search';
+export async function rebuildSearchIndex(s: TenantSession, workspaceId: string): Promise<number> { const rows=(await s.query<{automation_id:string;owner_subject_id:string;spec:{name:string};revision:number;created_at:Date}>("SELECT automation_id,owner_subject_id,spec,revision,created_at FROM acoes.automations WHERE tenant_id=$1 AND workspace_id=$2",[s.tenantId,workspaceId])).rows; for(const r of rows) await indexUpsert(s,{workspaceId,kind:'alert',id:r.automation_id,version:String(r.revision),title:r.spec.name,snippet:'alert',ownerSubjectId:r.owner_subject_id,updatedAt:r.created_at,sourceRevision:r.revision,authorization:{revalidateCheck:'alert'}}); return rows.length; }

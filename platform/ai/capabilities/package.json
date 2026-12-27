@@ -1,0 +1,14 @@
+{
+  "name": "@datacube/ai-capabilities",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "exports": { ".": "./src/index.mjs" },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "check": "node scripts/generate.mjs --check",
+    "test:unit": "node --test test/unit/*.test.mjs"
+  },
+  "devDependencies": { "@datacube/api": "0.0.0", "@datacube/contracts-ts": "0.0.0", "fastify": "5.12.7" }
+}

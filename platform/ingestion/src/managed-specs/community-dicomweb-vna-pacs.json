@@ -1,0 +1,61 @@
+{
+  "specVersion": 1,
+  "id": "community-dicomweb-vna-pacs",
+  "version": "1.0.0",
+  "connector": "managed:community-dicomweb-vna-pacs",
+  "title": "DICOMweb VNA/PACS",
+  "vendor": "DICOM",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": "dicomweb",
+  "auth": {
+    "kind": "basic",
+    "fields": [
+      {
+        "name": "base_url",
+        "label": "Base URL",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "username",
+        "label": "Username",
+        "secret": false,
+        "required": false,
+        "pattern": null
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "secret": true,
+        "required": false,
+        "pattern": null
+      },
+      {
+        "name": "token",
+        "label": "Token",
+        "secret": true,
+        "required": false,
+        "pattern": null
+      }
+    ]
+  },
+  "egress": {
+    "kind": "destination",
+    "domains": []
+  },
+  "outputDomains": [
+    "health",
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "15m",
+    "hourly",
+    "daily",
+    "weekly"
+  ],
+  "docs": null
+}

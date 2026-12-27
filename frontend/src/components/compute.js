@@ -1,0 +1,23 @@
+import {phrase} from '../core/i18n.js';
+import {esc} from '../core/utils.js';
+import {skeleton} from '../shell/skeletons.js';
+
+export const COMPUTE_TABS=Object.freeze([
+  ['serverless',phrase('Serverless')],['sql-warehouses','SQL warehouses'],['ai-search','AI Search'],
+]);
+const text=value=>typeof value==='string'||typeof value==='number'?String(value):'—';
+const icon=(name,icons)=>typeof icons?.[name]==='string'?icons[name]:'';
+function tabs(active){return `<div class="compute-tabs" role="tablist" aria-label="${phrase`Compute`}">${COMPUTE_TABS.map(([value,label])=>`<button type="button" role="tab" aria-selected="${active===value}" aria-controls="compute-panel-${value}" id="compute-tab-${value}" data-a="computeTab" data-value="${value}">${label}</button>`).join('')}</div>`;}
+function table(rows,ui){const icons=ui.icons||{};return `<div class="compute-table-scroll"><div role="table" class="compute-table" aria-label="${phrase`Serverless compute`}"><div role="row" class="compute-table-header"><div role="columnheader" style="flex:2 1 0%">${phrase`Name`}</div><div role="columnheader">${phrase`Type`}</div><div role="columnheader">${phrase`Creator`}</div><div role="columnheader" class="compute-actions-column"></div></div>${rows.map(row=>`<div role="row" class="compute-table-row"><div role="cell" style="flex:2 1 0%">${esc(text(row?.name))}</div><div role="cell">${esc(text(phrase(row?.type)))}</div><div role="cell">${esc(text(row?.creator))}</div><div role="cell" class="compute-actions-column"><button class="icon-btn" aria-label="${phrase`Actions`}" aria-haspopup="menu" aria-expanded="${!!row?.id&&ui.openActions===row.id}" data-a="computeActions" data-id="${esc(text(row?.id))}">${icon('more',icons)}</button></div></div>`).join('')}</div>${pagination(ui,icons)}</div>`;}
+function pagination(ui,icons){const page=ui.page||{};return `<div class="compute-pagination"><button class="btn" data-a="computePage" data-value="previous" ${page.previous?'':'disabled'}>${icon('chevronLeft',icons)}${phrase`Previous`}</button><button class="btn" data-a="computePage" data-value="next" ${page.next?'':'disabled'}>${phrase`Next`}${icon('chevronRight',icons)}</button><button class="compute-page-size" role="combobox" aria-label="${phrase`Select page size`}" aria-haspopup="listbox" aria-expanded="${!!page.open}" data-a="computePageSize" data-value="${esc(text(page.size||20))}">${esc(text(page.size||20))} / ${phrase`page`}${icon('chevronDown',icons)}</button></div>`;}
+function serverless({state,data,ui}){const rows=Array.isArray(data?.serverless)?data.serverless:[];if(state==='loading')return skeleton(phrase('Loading serverless compute'));if(state==='error')return `<div class="compute-message" role="alert"><p>${esc(text(ui.error||phrase('Unable to load serverless compute.')))}</p><button class="btn" data-a="computeRetry">${phrase`Try again`}</button></div>`;if(state==='empty')return `<div class="compute-message" role="status">${phrase`No serverless compute found.`}</div>`;return table(rows,ui);}
+/**
+ * * Pure hanging Compute view. data.serverless is supplied by root; no computer operation is invoked.
+ * Callbacks: computeTab(tab), computeActions(id), computePage(previous|next),
+ * computePageSize(size), computeRetry. Closed source menus/dialogs deliberately have no inferred contents.
+ */
+export function computeView({state='loading',ui={},data={},panel=null,header=null}={}){
+ const active=COMPUTE_TABS.some(([id])=>id===ui.tab)?ui.tab:'serverless';
+ const body=panel??(active==='serverless'?serverless({state,data,ui}):`<div class="compute-message" role="status">${phrase`This Compute tab has not been captured for Datacube.`}</div>`);
+ return `<section class="compute-page" aria-labelledby="compute-title"><header class="compute-header"><h1 id="compute-title">${esc(header?.title||'Compute - '+(COMPUTE_TABS.find(([id])=>id===active)?.[1]||phrase('Serverless')))}</h1>${header?.description===''?'':'<p>'+esc(header?.description||phrase('Manage serverless compute usage across your workspace.'))+' <a class="text-link" href="'+esc(header?.learnMore||'https://datacube.hypercubelabs.xyz/docs/features/compute/')+`" target="_blank" rel="noreferrer">${phrase`Learn more`}`+icon('externalLink',ui.icons||{})+'</a></p>'}</header>${tabs(active)}<div id="compute-panel-${active}" class="compute-panel" role="tabpanel" aria-labelledby="compute-tab-${active}">${body}</div></section>`;
+}

@@ -1,0 +1,19 @@
+// Subconjunto wire-compatible da API pública Dex v2: somente gestão local de senhas.
+// Fonte do contrato: https://github.com/dexidp/dex/blob/v2.46.1/api/v2/api.proto
+syntax = "proto3";
+package api;
+message Password { string email = 1; bytes hash = 2; string username = 3; string user_id = 4; }
+message CreatePasswordReq { Password password = 1; }
+message CreatePasswordResp { bool already_exists = 1; }
+message UpdatePasswordReq { string email = 1; bytes new_hash = 2; string new_username = 3; }
+message UpdatePasswordResp { bool not_found = 1; }
+message ListPasswordReq {}
+message ListPasswordResp { repeated Password passwords = 1; }
+message VerifyPasswordReq { string email = 1; string password = 2; }
+message VerifyPasswordResp { bool verified = 1; bool not_found = 2; }
+service Dex {
+  rpc CreatePassword(CreatePasswordReq) returns (CreatePasswordResp);
+  rpc UpdatePassword(UpdatePasswordReq) returns (UpdatePasswordResp);
+  rpc ListPasswords(ListPasswordReq) returns (ListPasswordResp);
+  rpc VerifyPassword(VerifyPasswordReq) returns (VerifyPasswordResp);
+}

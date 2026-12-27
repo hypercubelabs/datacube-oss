@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "engine": {
+    "id": "python-sandbox",
+    "methods": ["capabilities", "validate", "submit", "status", "cancel", "collect"],
+    "dialect": "python",
+    "types": ["string", "decimal", "integer", "boolean", "timestamp", "date", "binary", "geometry", "null"],
+    "tableOperations": ["read", "append", "replace_snapshot", "snapshot_cas"],
+    "streaming": false,
+    "gpu": false,
+    "udf": true,
+    "isolation": "sandbox",
+    "runtimeDigest": "sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49"
+  },
+  "runtime": {
+    "prepareProtocol": "datacube.prepare.v1",
+    "image": "python@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+    "platform": "linux/amd64",
+    "workerDir": "workers/python",
+    "mountPoint": "/opt/datacube-worker",
+    "command": ["python", "-I", "-B", "/opt/datacube-worker/worker.py"],
+    "user": "10001:10001"
+  },
+  "sandbox": {
+    "pidsLimit": 32,
+    "tmpfsBytes": 16777216,
+    "maxMemoryBytes": 2147483648,
+    "nanoCpus": 1000000000,
+    "stdinMaxBytes": 16777216,
+    "stderrTailBytes": 2048
+  }
+}

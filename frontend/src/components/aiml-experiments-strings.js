@@ -1,0 +1,21 @@
+import {phrase} from '../core/i18n.js';
+export const experimentDemoText=Object.freeze({
+ runs:phrase('Runs'),models:phrase('Models'),traces:phrase('Traces'),info:phrase('Info'),permissions:phrase('Permissions'),menu:phrase('Open header dropdown menu'),back:phrase('Back to experiments'),
+ allTime:phrase('All time'),active:phrase('State: Active'),datasets:phrase('Datasets'),sort:phrase('Sort: Created'),columns:phrase('Columns'),group:phrase('Group by'),newRun:phrase('New run'),
+ runName:phrase('Run Name'),created:phrase('Created'),dataset:phrase('Dataset'),duration:phrase('Duration'),source:phrase('Source'),matching:phrase('matching runs'),compare:phrase('Compare'),rename:phrase('Rename'),delete:phrase('Delete'),tags:phrase('Tags'),
+ search:'metrics.rmse < 1 and params.model = "tree"',searchLabel:phrase('Filter runs'),select:phrase('Select all runs'),selectRun:phrase('Select run'),
+ noRuns:phrase('No runs logged'),noRunsText:phrase('No runs have been logged yet.'),noMatches:phrase('No matching runs'),noMatchText:phrase('Try a different run name.'),
+ overview:phrase('Overview'),modelMetrics:phrase('Model metrics'),systemMetrics:phrase('System metrics'),artifacts:phrase('Artifacts'),description:phrase('Description'),noDescription:phrase('No description'),
+ metrics:phrase('Metrics'),parameters:phrase('Parameters'),metric:phrase('Metric'),parameter:phrase('Parameter'),value:phrase('Value'),searchMetrics:phrase('Search metrics'),searchParameters:phrase('Search parameters'),
+ about:phrase('About this run'),createdAt:phrase('Created at'),createdBy:phrase('Created by'),experimentId:phrase('Experiment ID'),status:phrase('Status'),finished:phrase('Finished'),runId:phrase('Run ID'),loggedModels:phrase('Logged models'),registeredPrompts:phrase('Registered prompts'),registeredModels:phrase('Registered models'),none:phrase('None'),
+ compareTitle:n=>phrase`Comparing ${n} Runs from 1 Experiment`,visuals:phrase('Visualizations'),parallel:phrase('Parallel Coordinates Plot'),scatter:phrase('Scatter Plot'),box:phrase('Box Plot'),contour:phrase('Contour Plot'),
+ details:phrase('Run details'),diff:phrase('Show diff only'),startTime:phrase('Start Time:'),endTime:phrase('End Time:'),durationLabel:phrase('Duration:'),runIdLabel:phrase('Run ID:'),runNameLabel:phrase('Run Name:'),
+ xAxis:phrase('X-axis:'),yAxis:phrase('Y-axis:'),step:phrase('Step'),noArtifacts:phrase('No common artifacts to display.'),noRunArtifacts:phrase('No artifacts logged'),noTraces:phrase('No traces recorded'),
+ noTracesText:phrase('This tab displays all the traces logged to this experiment.'),noModels:phrase('Track and compare versions of your models'),noModelsText:phrase('Track every version of your model to understand how quality changes over time.'),createVersion:phrase('Create model version'),
+ modelName:phrase('Model name'),loggedFrom:phrase('Logged from'),sourceRun:phrase('Source run'),path:phrase('Path:'),artifactLocation:phrase('Artifact Location:'),close:phrase('Close'),autoRefresh:phrase('Auto-refresh'),configure:phrase('Configure charts'),addChart:phrase('Add chart'),addSection:phrase('Add section'),
+ intro:phrase('MLflow 3 is available!'),introText:phrase('Featuring unified ML and agent observability, evaluation, and monitoring, improved model logging, prompt versioning, enhanced LLM scorers, advanced tracing, and beyond.'),
+ chartSearch:phrase('Search metric charts'),clearSelection:phrase('Clear selection'),copy:phrase('Copy'),emptyMetric:phrase('No matching metrics'),emptyParameter:phrase('No matching parameters'),
+ tableView:phrase('Table view'),chartView:phrase('Chart view'),comparisonView:phrase('Comparison view'),selectParameters:phrase('Parameters:'),selectMetrics:phrase('Metrics:'),clearAll:phrase('Clear All'),
+ experimentModels:phrase('Models'),filterTraces:phrase('Search traces by id, request, or response'),filters:phrase('Filters'),time:phrase('Time: Last 7 days'),requestTime:phrase('Sort: Request time'),actions:phrase('Actions'),sessions:phrase('Group by session'),
+ invalidFilter:phrase('Check the metric or parameter filter expression.'),
+});

@@ -1,0 +1,23 @@
+import {store,OWNER} from '../core/store.js';
+import {resources} from './resources.js';
+import {runsService} from './runs.js';
+import {runAccess,runAssetAccess} from './run-access.js';
+export const JOB_TYPES=new Set(['Job','ETL pipeline','ETL Pipeline','Pipeline','Ingestion pipeline']);
+const text=value=>typeof value==='string'||typeof value==='number'?String(value):'';
+const values=value=>Array.isArray(value)?value:[];
+const pipeline=type=>type!=='Job';
+const activeStatus=status=>['Active','Running','Pending','Queued','Waiting'].includes(status);
+const matchesStatus=(status,filter)=>!filter||filter==='Active'&&activeStatus(status)||filter==='Completed'&&!activeStatus(status)||status===filter;
+const tags=value=>values(value).map(tag=>typeof tag==='string'?tag:tag&&typeof tag.key==='string'?tag.key+(typeof tag.value==='string'&&tag.value?': '+tag.value:''):'').filter(Boolean);
+async function readable(signal){signal?.throwIfAborted();await new Promise((resolve,reject)=>{const aborted=()=>{clearTimeout(timer);signal.removeEventListener('abort',aborted);reject(signal.reason);},timer=setTimeout(()=>{signal?.removeEventListener('abort',aborted);resolve();},100);signal?.addEventListener('abort',aborted,{once:true});});signal?.throwIfAborted();if(store.error())throw store.error();return store.get();}
+function safeRunCount(data,id){return data.runs.filter(row=>{if(row.resourceId!==id)return false;try{return !runAccess(data,row).metadataOnly;}catch{return false;}}).length;}
+function assets(data){return resources.list().filter(r=>JOB_TYPES.has(r.type)).flatMap(r=>{try{const access=runAssetAccess(data,r.id);if(access.metadataOnly)return [];return [{id:text(r.id),name:text(r.name),type:r.type,typeLabel:r.type,owner:text(r.owner),tags:tags(r.tags),runAs:text(r.runAs)||text(r.owner),trigger:text(r.trigger),recentRunsLabel:safeRunCount(data,r.id)?safeRunCount(data,r.id)+' local runs':'—',favorite:values(data.favorites).includes(r.id)}];}catch{return [];}});}
+function assetType(item,type){return type==='all'||!type||((type==='pipelines')===pipeline(item.type));}
+function includesSelections(selections,value){return !values(selections).length||values(selections).includes(value);}
+function filterAssets(items,filters){const query=text(filters.query).trim().toLowerCase();return items.filter(item=>assetType(item,filters.assetType)&&(!query||[item.name,item.id].some(value=>value.toLowerCase().includes(query)))&&(filters.access!=='owned_by_me'||item.owner===OWNER)&&(filters.access!=='only_favorites'||item.favorite)&&includesSelections(filters.runAs,item.runAs)&&(!values(filters.tags).length||values(filters.tags).every(tag=>item.tags.includes(tag)))).sort((a,b)=>a.name.localeCompare(b.name)*(filters.sortDirection==='descending'?-1:1));}
+function runProjection(data){const byId=new Map(assets(data).map(item=>[item.id,item]));return values(data.runs).filter(run=>run&&typeof run==='object').map(run=>{const item=byId.get(run.resourceId);if(!item&&!JOB_TYPES.has(run.type))return null;const milliseconds=Number(run.duration);return {id:text(run.id),resourceId:text(run.resourceId),startTime:text(run.startedAt),name:text(run.name)||item?.name||'—',type:item?.type||run.type,runAs:text(run.runAs)||item?.runAs||'—',launched:text(run.launchedBy)||'—',duration:Number.isFinite(milliseconds)?milliseconds+' ms':'—',status:text(run.status),errorCode:text(run.errorCode),runParameters:'—'};}).filter(Boolean);}
+export const jobsService={
+ async list(filters={}){const data=await readable(filters.signal);return filterAssets(assets(data),filters);},
+ async listRuns(filters={}){const result=await runsService.list(filters);return result.items.map(item=>({id:item.id,resourceId:item.resourceId,name:item.name,type:item.assetType,runAs:item.runAs,startTime:item.startedAt,duration:item.duration+' ms',status:item.status,errorCode:item.errorCode,runParameters:'—'}));},
+ options(field,{runs=false}={}){if(store.error())throw store.error();if(runs&&field==='runStatus')return ['Active','Completed','Succeeded','Failed','Skipped'].map(value=>({id:value,label:value}));const data=store.get(),items=runs?data.runs.flatMap(row=>{try{return [runsService.getCurrent(row.id)];}catch{return [];}}).filter(Boolean):assets(data);if(field==='names')return runs?[...new Map(items.filter(item=>item.resourceIdSafe).map(item=>[item.resourceIdSafe,{id:item.resourceIdSafe,label:item.name}])).values()]:[...new Map(assets(data).map(item=>[item.id,{id:item.id,label:item.name}])).values()];const options=items.flatMap(item=>field==='tags'?item.tags:[item[field]]).filter(value=>typeof value==='string'&&value&&value!=='—');return [...new Set(options)].sort().map(value=>({id:value,label:value}));}
+};

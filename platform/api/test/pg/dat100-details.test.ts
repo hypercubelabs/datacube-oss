@@ -1,0 +1,21 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { publishPolicy } from '@datacube/policy';
+import { adminContext } from '@datacube/runs/testing';
+import { dat100World, A, WS } from './dat100-world.ts';
+import type { Dat100World } from './dat100-world.ts';
+let w: Dat100World;
+before(async () => { w = await dat100World(); });
+after(async () => w?.close());
+test('description and metadata in the list and item; reader does not write', async () => {
+  const notebook = await w.notebook('Detalhes'), id = notebook.ref.id;
+  const before = await w.call('GET', `/v1/assets/${id}`);
+  const saved = await w.call('PATCH', `/v1/assets/${id}`, { description: 'Descrição compartilhada' }, 'ana', { 'if-match': before.headers.etag as string });
+  assert.equal(saved.statusCode, 200, saved.body);
+  assert.equal(saved.json().createdBy, 'ana'); assert.equal(saved.json().language, 'python'); assert.ok(saved.json().sizeBytes > 0);
+  const list = await w.call('GET', `/v1/folders/${w.home}/items`);
+  assert.equal(list.json().items.find((i: any) => i.ref.id === id).description, 'Descrição compartilhada');
+  await w.app.withTenant(A, s => publishPolicy(s, adminContext(A, WS), { policyId: 'details-bob', workspaceId: WS, subject: { kind: 'human', id: 'bob' }, resource: { kind: 'notebook', id }, operations: ['read'] }));
+  assert.equal((await w.call('PATCH', `/v1/assets/${id}`, { description: 'indevido' }, 'bob', { 'if-match': saved.headers.etag as string })).statusCode, 404);
+  assert.equal((await w.call('GET', `/v1/assets/${id}`)).json().description, 'Descrição compartilhada');
+});

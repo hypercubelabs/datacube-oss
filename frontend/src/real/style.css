@@ -1,0 +1,10 @@
+@import '../styles/components/spinner.css';
+.auth-pending{display:flex;justify-content:center;padding:8px 0}
+/* The application locks the document scroll. Access forms need to roll on low screens. */
+#gate{position:fixed;inset:0;overflow:auto}
+#surface{height:100%;min-height:0}[hidden]{display:none!important}
+.notice{position:fixed;z-index:150;top:12px;left:50%;transform:translateX(-50%);max-width:min(90vw,560px);padding:12px 16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm);font-size:13px}
+.notice.error{border-color:var(--red);color:var(--red)}
+.auth-page{border:0;border-radius:0;grid-column:auto;grid-row:auto;scrollbar-gutter:auto}
+/* Reload: app background, no card; the big hexagon appears on time, as in the reference. */
+.auth-loading{min-height:100vh;display:grid;place-items:center;background:var(--bg,var(--surface,#fff))}

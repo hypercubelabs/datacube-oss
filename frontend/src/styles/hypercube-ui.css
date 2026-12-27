@@ -1,0 +1,246 @@
+/* The shell uses the components of Hypercube IU with the grid and controls of Datacube. */
+.shell-hc .topbar,
+.shell-hc > main {
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.shell-hc > #main-content:focus {
+  outline: none;
+}
+
+.shell-hc .sidebar.side {
+  padding: 0 0 var(--s-3);
+  background: var(--surface);
+  border: 0;
+  scrollbar-gutter: auto;
+  user-select: auto;
+}
+
+.shell-hc .side-top {
+  padding: var(--s-2) var(--s-2) var(--s-1);
+}
+
+.shell-hc .hc-switch {
+  min-height: var(--h-lg);
+  border-radius: var(--r-sm) !important;
+}
+
+.shell-hc .hc-switch-logo,
+.shell-hc .hc-switch > .icon {
+  flex-shrink: 0;
+}
+
+.shell-hc .hc-switch-name small {
+  font-size: var(--fs-xs);
+}
+
+:root[data-brand='datacube'][data-theme] .shell-hc .sidebar .sitem.on {
+  background: var(--brand-signal);
+  color: var(--on-signal);
+  box-shadow: none;
+}
+
+.shell-hc .sidebar .sitem.on .icon {
+  color: inherit;
+}
+
+.shell-hc .sidebar .sitem {
+  width: auto;
+}
+
+.shell-hc .sidebar .sitem[aria-disabled='true'] {
+  pointer-events: auto;
+}
+
+.shell-hc .sidebar .nav-group-title > span {
+  font-family: var(--font);
+  font-weight: 600;
+}
+
+.shell-hc .sidebar .new-button {
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.shell-hc .new-button > span,
+.shell-hc .sitem > span:not(.icon) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+  .shell-hc .sidebar.side {
+    position: static;
+    width: auto;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+  }
+
+  html[data-collapsed='true'] .shell-hc .hc-switch {
+    justify-content: center;
+  }
+
+  html[data-collapsed='true'] .shell-hc .hc-switch > :not(.hc-switch-logo) {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .shell-hc.mobile-open .sidebar.side {
+    display: flex;
+    width: min(280px, calc(100vw - var(--s-3)));
+    visibility: visible;
+    transform: none;
+    border: 1px solid var(--border);
+  }
+}
+
+.home .search-card.panel,
+.home .wn-card.panel {
+  border-radius: var(--r-lg) !important;
+}
+
+.home .search-actions .btn-primary {
+  border-radius: var(--r-full) !important;
+}
+
+.home #home-resources .btn-secondary {
+  border-radius: var(--r-sm) !important;
+}
+
+/* Primitives used by SQL, ML, Catalog, Foundry and account renderers. The
+   selector also covers dialogues mounted outside #app. */
+:root[data-brand='datacube'] :is(.btn, .ac-btn, .ap-btn, .lb-btn, .gwk-select-face, .form-control, .ac-select) {
+  border-radius: var(--r-sm);
+}
+:root[data-brand='datacube'] :is(.btn, .ac-btn, .ap-btn, .lb-btn):not(.pill) {
+  font-size: var(--fs);
+}
+:root[data-brand='datacube'] :is(.btn.primary, .btn-primary, .ac-btn.primary, .ac-btn.ac-primary,
+    .ap-btn.primary, .lb-btn.primary, .mgn-btn.primary, .discover-primary, .marketplace-primary,
+    .ws-create.primary, .compute-ai-form-confirm, .warehouse-permission-add):not(:disabled, [aria-disabled='true']) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--r-full);
+}
+:root[data-brand='datacube'] :is(.btn.primary, .btn-primary, .ac-btn.primary, .ac-btn.ac-primary,
+    .ap-btn.primary, .lb-btn.primary, .mgn-btn.primary, .discover-primary, .marketplace-primary,
+    .ws-create.primary, .compute-ai-form-confirm, .warehouse-permission-add):not(:disabled, [aria-disabled='true']):hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+:root[data-brand='datacube'] :is(.btn.primary, .btn-primary) .icon {
+  color: inherit;
+}
+:root[data-brand='datacube'] :is(.panel, .dx-card, .afd-card, .dq-card, .lb-card, .one-card, .ap-banner) {
+  border-radius: var(--r-lg);
+  border-color: var(--border);
+}
+:root[data-brand='datacube'] :is(.popover, .dx-menu, .ac-menu, .lb-pop, .modal, .dx-modal, .ac-modal, .lb-modal) {
+  border-radius: var(--r-lg);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+:root[data-brand='datacube'] .empty-state .es-h {
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+:root[data-brand='datacube'] :is(.gwk-title, .dx-head-t, .ac-heading) h1 {
+  font-size: var(--fs-2xl);
+}
+
+/* The applications with own navigation have the same theme as workspace. */
+:root[data-brand='datacube'][data-theme] .ap-shell {
+  --ap-text: var(--text);
+  --ap-muted: var(--text-3);
+  --ap-surface: var(--surface);
+  --ap-primary: var(--primary);
+  --ap-accent: var(--accent-ink);
+  --ap-border: var(--border);
+}
+:root[data-brand='datacube'][data-theme] :is(.lb-shell, .lb-modal-wrap) {
+  --lb-bg: var(--bg);
+  --lb-surface: var(--surface);
+  --lb-input: var(--surface);
+  --lb-text: var(--text);
+  --lb-muted: var(--text-3);
+  --lb-line: var(--border);
+  --lb-line-strong: var(--border-strong);
+  --lb-hover: var(--surface-2);
+  --lb-active: var(--accent-soft);
+  --lb-accent: var(--accent-ink);
+  --lb-accent-h: var(--text);
+  --lb-on-accent: var(--on-primary);
+  --lb-pop: var(--surface);
+  --lb-shadow: var(--shadow-pop);
+}
+:root[data-brand='datacube'][data-theme] .one-shell {
+  font-family: var(--font);
+  --one-bg: var(--bg);
+  --one-fg: var(--text);
+  --one-muted: var(--text-3);
+  --one-line: var(--border);
+  --one-card: var(--surface);
+  --one-card-line: var(--border);
+  --one-chip: var(--surface);
+  --one-menu: var(--surface);
+  --one-pill: var(--primary);
+  --one-pill-fg: var(--on-primary);
+  --one-hover: var(--surface-2);
+  --one-shadow: var(--shadow-pop);
+}
+:root[data-brand='datacube'][data-theme] :is(.ac-sidebar, .one-nav, .lb-nav, .ap-nav) {
+  background-color: var(--bg-side);
+}
+:root[data-brand='datacube'][data-theme] :is(.ac-sidebar, .one-nav, .lb-nav, .ap-nav) .sitem:is(.active, [aria-current='page']) {
+  background: var(--brand-signal);
+  color: var(--on-signal);
+  box-shadow: none;
+  border-radius: var(--r-sm);
+}
+
+/* An action and its menu use the same height and a dividing edge. */
+:root[data-brand='datacube'] .run-group>.btn.primary{
+  min-height:28px;
+  height:28px;
+  padding:0 var(--s-2);
+  border-radius:var(--r-xs);
+}
+:root[data-brand='datacube'] .run-group>.btn:first-child:not(:only-child){
+  border-start-end-radius:0;
+  border-end-end-radius:0;
+}
+:root[data-brand='datacube'] .run-group>.btn+button.btn{
+  width:28px;
+  padding:0;
+  border-start-start-radius:0;
+  border-end-start-radius:0;
+  border-inline-start:1px solid color-mix(in srgb,var(--on-primary) 32%,var(--primary));
+}
+:root[data-brand='datacube'] :is(.authoring-toolbar,.workspace-header) .btn{
+  gap:var(--s-2);
+}
+.authoring-toolbar .language-chip[aria-haspopup="menu"]{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--s-1);
+}
+.authoring-toolbar .language-chip[aria-haspopup="menu"] .icon{
+  width:12px;
+  height:12px;
+}
+.authoring-tabs>a.authoring-context{
+  flex:0 0 auto;
+  color:var(--text);
+  text-decoration:none;
+}
+.authoring-tabs>a.authoring-context:is(:hover,[aria-current="page"]){
+  background:var(--surface-3);
+}
+.authoring-tabs>.authoring-tab-list{
+  flex:1 1 auto;
+  overflow:auto;
+}

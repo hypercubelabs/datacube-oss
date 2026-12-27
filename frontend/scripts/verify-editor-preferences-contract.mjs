@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+let bytes=JSON.stringify({version:1,extension:{keep:true},preferences:{theme:'dark',editorSettings:{future_extension:{nested:[1,2]}}},resources:[{id:'query',type:'Query',folder:'Home',content:'SELECT 1',queryOptions:{future:{keep:true}}}]});
+let fail=false,writes=0;
+globalThis.localStorage={getItem:()=>bytes,setItem:(key,value)=>{if(fail)throw Error('Quota');bytes=value;writes++;}};
+globalThis.CustomEvent=class{constructor(type,init={}){this.type=type;this.detail=init.detail;}};const listeners=new Map();let notifications=0;
+globalThis.window={addEventListener:(name,fn)=>{if(!listeners.has(name))listeners.set(name,new Set());listeners.get(name).add(fn);},removeEventListener:(name,fn)=>listeners.get(name)?.delete(fn),dispatchEvent(event){if(event.type==='local:state')notifications++;for(const fn of [...(listeners.get(event.type)||[])])fn(event);return true;}};
+globalThis.fetch=()=>{throw Error('Network forbidden');};
+const {editorPreferences}=await import('../src/services/editor-preferences.js');
+const {queryOptions}=await import('../src/services/query-options.js');
+const {sqlStatements}=await import('../src/services/sql-statements.js');
+editorPreferences.set('editorFontSize','18px');
+assert.deepEqual(JSON.parse(bytes).preferences.editorSettings.future_extension,{nested:[1,2]});
+const prefs=editorPreferences.get();prefs.editorFontSize='30px';assert.equal(editorPreferences.get().editorFontSize,'18px');
+queryOptions.set('query','limit1000',false);
+assert.deepEqual(JSON.parse(bytes).resources[0].queryOptions.future,{keep:true});
+assert.deepEqual(JSON.parse(bytes).extension,{keep:true});
+const before=bytes;fail=true;assert.throws(()=>editorPreferences.set('wordWrap',false),/Quota/);assert.equal(bytes,before);fail=false;
+const reset=value=>{bytes=JSON.stringify(value);window.dispatchEvent({type:'storage',key:'databricks.local.v1'});};
+reset({version:1,preferences:{editorSettings:{readOnly:true}},resources:[]});
+let count=writes;assert.throws(()=>editorPreferences.set('wordWrap',false),/read-only/);assert.equal(writes,count);
+reset({version:1,preferences:{},resources:[{id:'folder',type:'Folder',folder:'Home',canEdit:false},{id:'query',type:'Query',folder:'folder',queryOptions:{}}]});
+count=writes;assert.throws(()=>queryOptions.set('query','limit1000',false),/read-only/);assert.equal(writes,count);
+reset({version:1,preferences:{},resources:[{id:'query',type:'Query',folder:'Home',private:true}]});
+assert.throws(()=>queryOptions.set('query','limit1000',false),/unavailable/);assert.equal(writes,count);
+reset({version:1,preferences:{editorSettings:{wordWrap:'invalid'}},resources:[{id:'query',type:'Query',folder:'Home'}]});
+const unchanged=bytes;assert.throws(()=>queryOptions.set('query','lineNumbers',false),/invalid/);assert.equal(bytes,unchanged);
+reset({version:1,preferences:{readonly:true},resources:[{id:'query',type:'Query',folder:'Home'}]});
+count=writes;assert.throws(()=>queryOptions.set('query','lineNumbers',false),/read-only/);assert.equal(writes,count);
+assert.deepEqual(sqlStatements("SELECT ';'; -- note\n SELECT 2 /* ; */").map(x=>x.text),["SELECT ';'",'SELECT 2']);
+assert.throws(()=>sqlStatements("SELECT 'open"),/Close/);
+// Silent external bytes are authoritative before the queued storage event.
+const goodPrefs={version:1,preferences:{theme:'dark',editorSettings:{sqlKeywordCase:'None',future_extension:{keep:true}}},resources:[],opaque:{keep:true}};
+reset(goodPrefs);const external=mutate=>{const data=JSON.parse(bytes);mutate(data);bytes=JSON.stringify(data);};
+let reentered=0;const onRefresh=()=>{reentered++;editorPreferences.get();};window.addEventListener('local:state',onRefresh);external(data=>data.preferences.editorSettings.sqlKeywordCase='Uppercase');const silentBytes=bytes,silentWrites=writes;assert.equal(editorPreferences.get().sqlKeywordCase,'Uppercase');assert.equal(bytes,silentBytes);assert.equal(writes,silentWrites);assert.equal(reentered,1,'Fresh notification may reenter a read without recursion');window.removeEventListener('local:state',onRefresh);assert.ok(notifications>0);
+external(data=>{data.preferences.editorSettings.sqlCommaPosition='Beginning';data.opaque.external='preserve';});editorPreferences.set('wordWrap',false);assert.equal(editorPreferences.get().sqlCommaPosition,'Beginning');assert.equal(JSON.parse(bytes).opaque.external,'preserve');assert.deepEqual(JSON.parse(bytes).preferences.editorSettings.future_extension,{keep:true});
+for(const target of ['root','preferences','settings'])for(const flag of ['private','hidden','canView','accessible','readOnly','protected','canEdit']){reset(goodPrefs);external(data=>{const row=target==='root'?data:target==='preferences'?data.preferences:data.preferences.editorSettings;row[flag]=!['canView','accessible','canEdit'].includes(flag);});const held=bytes,beforeWrites=writes;if(['private','hidden','canView','accessible'].includes(flag))assert.throws(()=>editorPreferences.get(),undefined,target+'.'+flag);else assert.equal(editorPreferences.get().sqlKeywordCase,'None');assert.throws(()=>editorPreferences.set('wordWrap',false));assert.equal(bytes,held);assert.equal(writes,beforeWrites);}
+for(const target of ['root','preferences','settings'])for(const value of [{private:true},{canView:false},{private:'invalid'},{canEdit:'invalid'}]){reset(goodPrefs);external(data=>{const row=target==='root'?data:target==='preferences'?data.preferences:data.preferences.editorSettings;row.permissions=value;});const held=bytes;assert.throws(()=>editorPreferences.get());assert.throws(()=>editorPreferences.set('wordWrap',false));assert.equal(bytes,held);}
+reset(goodPrefs);external(data=>{data.permissions=[];data.preferences.permissions=[];});assert.equal(editorPreferences.get().sqlKeywordCase,'None','Shared ACL arrays are compatible');
+reset(goodPrefs);bytes='{broken';const corrupt=bytes;assert.throws(()=>editorPreferences.get());assert.equal(bytes,corrupt);bytes=JSON.stringify(goodPrefs);assert.equal(editorPreferences.get().sqlKeywordCase,'None','A repaired document can be read without writing or requiring an unrelated refresh');
+console.log('Editor preferences contract passed: extension preservation, atomic quota, readonly/private refusal, and quoted SQL boundaries.');

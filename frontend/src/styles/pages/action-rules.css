@@ -1,0 +1,16 @@
+/* DAT-112: uses the same tokens on the dark and light themes. */
+.ar-rule header,.ar-condition-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ar-property{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.ar-condition{border-left:2px solid var(--border);padding:8px 0 8px 12px;margin:8px 0;overflow-wrap:anywhere}
+.ar-condition-head>span{display:flex;gap:4px;flex-wrap:wrap}
+.ar-rule .dx-btnrow{margin-top:8px}
+/* DAT-248: Form sections (editor list and preview) and cell with online editing in Object Explorer. */
+.ar-section header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ar-section header .dx-rowact{margin-left:auto}
+.ar-section-preview{border-top:1px solid var(--border);padding:8px 0}
+.ar-section-preview>summary{cursor:pointer;font-weight:600;padding:4px 0}
+.dx-cell-edit{display:flex;align-items:center;gap:4px;min-width:0}
+.dx-cell-edit .dx-ibtn{opacity:.6}
+.dx-cell-edit:hover .dx-ibtn,.dx-cell-edit .dx-ibtn:focus-visible{opacity:1}
+.dx-inline-edit{display:flex;align-items:center;gap:4px;min-width:0}
+.dx-inline-edit .dx-input{min-width:0;flex:1}

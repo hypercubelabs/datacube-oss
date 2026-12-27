@@ -1,0 +1,23 @@
+{
+  "actionId": "example-propose-inspection",
+  "parameters": [
+    { "name": "reading", "kind": "object", "typeId": "example-climate-reading", "required": true }
+  ],
+  "rules": [
+    {
+      "kind": "modifyObject",
+      "target": "reading",
+      "properties": { "inspection_status": { "static": { "type": "string", "value": "Inspection proposed" } } }
+    }
+  ],
+  "submissionCriteria": [
+    {
+      "condition": { "left": { "parameter": "reading", "property": "inspection_status" }, "operator": "is not", "right": { "static": { "type": "string", "value": "Inspection proposed" } } },
+      "failureMessage": "An inspection was already proposed for this example reading."
+    }
+  ],
+  "separationOfDuties": false,
+  "proposalTtlSeconds": 900,
+  "approvalTtlSeconds": 300,
+  "timeoutSeconds": 10
+}

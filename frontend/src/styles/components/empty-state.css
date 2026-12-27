@@ -1,0 +1,5 @@
+.es-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;max-width:400px;margin:48px auto 0;color:var(--text-2);font-size:13px;line-height:20px}
+.es-empty h3{margin:0;font-size:18px;font-weight:600;line-height:24px;color:var(--text-2)}
+.es-empty p{margin:0}.es-empty .btn{margin-top:8px}
+.es-art{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.es-row{display:flex;align-items:center;gap:8px}.es-row i{width:16px;height:16px;border-radius:50%;background:var(--border-strong)}.es-row b{width:96px;height:12px;border-radius:6px;background:var(--border)}

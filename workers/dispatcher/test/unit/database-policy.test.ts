@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { loadProfiles } from '../../src/profiles.ts';
+import { buildCreateBody, validateCreateBody } from '../../src/docker-policy.ts';
+test('output socket is opt-in, fixed font in daemon and read-only mount', () => {
+  const root = fileURLToPath(new URL('../../../../', import.meta.url));
+  assert.equal(loadProfiles(root, { libs: 'trust' }).some(p => p.engineId === 'database-python'), false);
+  const source = '/var/lib/docker/volumes/fixture_database_egress/_data/database-egress.sock';
+  const profiles = loadProfiles(root, { libs: 'trust', database: true, databaseSocket: source });
+  const profile = profiles.find(p => p.engineId === 'database-python')!;
+  const body: any = buildCreateBody(profile, { memoryBytes: 268435456, worker: 'test' }, 'attempt');
+  assert.equal(body.HostConfig.NetworkMode, 'none');
+  assert.equal(body.NetworkDisabled, true);
+  assert.ok(body.HostConfig.Binds.includes(`${source}:/run/datacube/database-egress.sock:ro`));
+  assert.ok(validateCreateBody(body, profiles).ok);
+  const index = body.HostConfig.Binds.findIndex((s: string) => s.startsWith(source));
+  body.HostConfig.Binds[index] = `${source}:/run/datacube/database-egress.sock:rw`;
+  assert.equal(validateCreateBody(body, profiles).ok, false);
+  body.HostConfig.Binds[index] = '/client/socket:/run/datacube/database-egress.sock:ro';
+  assert.equal(validateCreateBody(body, profiles).ok, false);
+});

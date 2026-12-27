@@ -1,0 +1,14 @@
+{
+  "purpose": "Synthetic DAT-148 reader fixtures; PyArrow 21.0.0; no user data.",
+  "generator": "PyArrow table of typed fictional EX-I/EX-E rows, decimal128(38,18), UTC timestamp(us), dates, booleans, binary and nulls.",
+  "pyarrowWheelSha256": "cf56ec8b0a5c8c9d7021d6fd754e688104f9ebebf1bf4449613c9531f5346a18",
+  "files": {
+    "dat148-join-append-snappy.parquet": "fd15e99646501e6eabe8d6229aea3a679c83e0486f327ec45144d16b1623569b",
+    "dat148-join-base-snappy.parquet": "3a447a8b74f21689240f82ee09de959e924f1896a220b4b77ff51094e88967a1",
+    "dat148-values-snappy.parquet": "2c34f01eeeb8459c90666132d3a4d63db79831f11e86e8fb5aabf78963cfae17",
+    "dat148-values-zstd.parquet": "c22160fa13e8517d458aae1654f1c968c9a7ffc76809c0030bcd5668281fbb96",
+    "dat148-dictionary-limit.parquet": "3fbf31b1b2fa67546cf4e0dfa42febedfa4a52dd902caa34b542279808eca528",
+    "dat148-schema-decimal.parquet": "5dbc4c8e6f0d4ae4acf1b020d2e5d1097748ea5b9295a37594265e8a39742a10"
+  },
+  "additionalGenerator": "PyArrow 21.0.0: dictionary-limit has 1100 repeated 20,000-character strings, Snappy dictionary encoding; schema-decimal contains schema decimal128(10,2) value 12.00."
+}

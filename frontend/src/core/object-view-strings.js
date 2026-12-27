@@ -1,0 +1,23 @@
+import {phrase} from './i18n.js';
+export const OBJECT_VIEW=Object.freeze({
+  loading:phrase('Loading object view'),failed:phrase('The object view could not be loaded. Refresh and try again.'),noAccess:phrase('This object or its content is not available to you.'),
+  changed:phrase('The view or object type changed. Your draft is still here. Cancel and reload before publishing again.'),
+  invalidLayout:phrase('Review tab names and widget settings. A view supports up to 12 tabs and 30 widgets per tab.'),
+  tabLimit:phrase('A view supports up to 12 tabs.'),widgetLimit:phrase('A tab supports up to 30 widgets.'),nameLimit:phrase('Use a tab name of up to 128 characters and a widget title of up to 256 characters.'),
+  publish:phrase('Save & publish'),cancel:phrase('Cancel'),saved:phrase('Object view published'),editing:phrase('Changes are visible only in this preview until you publish.'),
+  readonly:phrase('You can view this page, but its configuration cannot be edited in this session.'),refresh:phrase('Refresh'),version:n=>n===0?phrase('Standard view'):phrase`Published version ${n}`,
+  reset:phrase('Restore default'),resetHint:phrase('Replace your draft with the standard view? Publish it to share the change.'),empty:phrase('This tab has no available widgets.'),
+  configure:phrase('Configure object view'),openObject:phrase('Open an object to configure its view'),noObjects:phrase('No readable object is available to preview this type.'),
+  fullView:phrase('Full view'),panelView:phrase('Panel view'),panelUnavailable:phrase('Panel configuration is not available yet.'),
+  type:'Widget',title:phrase('Title'),width:phrase('Width'),fields:phrase('Properties'),allFields:phrase('All readable properties'),property:phrase('Media property'),relation:phrase('Link type'),allLinks:phrase('All readable links'),
+  none:phrase('No available choice'),unsupported:phrase('This widget is not available for real objects yet.'),
+  mediaEmpty:phrase('No file is assigned to this property.'),mediaUnavailable:phrase('The file is not available or no longer matches this object.'),mediaLoad:phrase('Load image'),mediaRefresh:phrase('Reload image'),
+  mediaHint:phrase('Images are loaded on request. PNG, JPEG, GIF and WebP, up to 16 MiB.'),file:phrase('Open file in Catalog'),mediaFailed:phrase('The image could not be loaded. Refresh the object and try again.'),
+  comments:phrase('Comments'),newComment:phrase('Write a comment'),post:phrase('Post comment'),reply:phrase('Reply'),edit:phrase('Edit'),remove:phrase('Delete'),resolve:phrase('Resolve'),reopen:phrase('Reopen'),
+  open:phrase('Open##state'),resolved:phrase('Resolved'),all:phrase('All'),noComments:phrase('No comments in this view.'),deleted:phrase('Comment deleted'),edited:phrase('Edited'),commentFailed:phrase('Comments could not be loaded. Refresh and try again.'),
+  more:phrase('Load more'),moreComments:phrase('More comments are available.'),commentSaved:phrase('Comment saved'),commentRemoved:phrase('Comment deleted'),deleteHint:phrase('Delete this comment? Other comments in the thread stay available.'),
+  textRequired:phrase('Enter a comment of up to 2,000 characters.'),commentReadonly:phrase('The server will check whether you can change this comment.'),
+  linksLoading:phrase('Loading linked objects'),linksFailed:phrase('Linked objects could not be loaded. Refresh and try again.'),linksMore:phrase('Load more linked objects'),
+  linksEmpty:phrase('No linked objects in this view.'),
+  unavailable:phrase('This widget is unavailable with the current type or access.'),
+});

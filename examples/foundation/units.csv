@@ -1,0 +1,4 @@
+unit_id,name,city,latitude,longitude,is_example,sample_label
+EX-U01,Example River Museum,Example City,-23.55,-46.63,true,Fictional foundation sample
+EX-U02,Example Energy Museum,Example Town,-23.26,-47.30,true,Fictional foundation sample
+EX-U03,Example Collection Reserve,Example City,-23.56,-46.64,true,Fictional foundation sample

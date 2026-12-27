@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "profile": "compact",
+  "note": "F2 medida no PC (DAT-53, 29/10/2026): todos os serviços ativos com a instalação 8470 atualizada pelo comando oficial, sem complementos locais. A reserva agregada worker de 512 MiB comporta dois workers efêmeros de 256 MiB (Python e DuckDB), criados pelo proxy; backup é exclusivo com os workers. vmMemoryMiB inclui a reserva agregada dos workers.",
+  "limitMiB": 6144,
+  "reservesMiB": {
+    "vmDaemon": 1024,
+    "margin": 480
+  },
+  "services": {
+    "postgres": {
+      "memoryMiB": 768,
+      "state": "active"
+    },
+    "api": {
+      "memoryMiB": 512,
+      "state": "active"
+    },
+    "dashboard-renderer": {
+      "memoryMiB": 384,
+      "state": "active"
+    },
+    "otel-collector": {
+      "memoryMiB": 128,
+      "state": "active"
+    },
+    "gateway": {
+      "memoryMiB": 32,
+      "state": "active"
+    },
+    "idp": {
+      "memoryMiB": 128,
+      "state": "active"
+    },
+    "polaris": {
+      "memoryMiB": 768,
+      "state": "active"
+    },
+    "seaweedfs": {
+      "memoryMiB": 384,
+      "state": "active"
+    },
+    "dispatcher": {
+      "memoryMiB": 384,
+      "state": "active"
+    },
+    "worker": {
+      "memoryMiB": 512,
+      "state": "planned"
+    },
+    "backup": {
+      "memoryMiB": 512,
+      "state": "planned",
+      "exclusiveWith": "worker"
+    },
+    "socket-proxy": {
+      "memoryMiB": 128,
+      "state": "active"
+    },
+    "egress": {
+      "memoryMiB": 256,
+      "state": "active"
+    },
+    "egress-notifications": {
+      "memoryMiB": 128,
+      "state": "active"
+    },
+    "egress-git": {
+      "memoryMiB": 128,
+      "state": "active"
+    }
+  },
+  "transient": {
+    "bootstrap": {
+      "memoryMiB": 192
+    },
+    "polaris-bootstrap": {
+      "memoryMiB": 448
+    },
+    "storage-init": {
+      "memoryMiB": 128
+    },
+    "restore": {
+      "memoryMiB": 256
+    },
+    "restore-finish": {
+      "memoryMiB": 192
+    },
+    "admin": {
+      "memoryMiB": 128
+    },
+    "runtime-register": {
+      "memoryMiB": 128
+    },
+    "runtime-init": {
+      "memoryMiB": 256
+    },
+    "lakebase-bootstrap": {
+      "memoryMiB": 128
+    },
+    "idp-verify": {
+      "memoryMiB": 128
+    }
+  },
+  "optionalRuntimes": {
+    "appsMemoryMiB": 256,
+    "appsMaxRunning": 1,
+    "appsNanoCpus": 1000000000,
+    "lakebaseMemoryMiB": 256,
+    "lakebaseIngressMemoryMiB": 64,
+    "lakebaseArchiverMemoryMiB": 128,
+    "note": "Apps opt-in: um contêiner persistente de256MiB, adicional ao worker512. Datacube Database gerenciado: PG256MiB mais entrada TCP64MiB mais arquivador de WAL (e motor de restauração no tempo)128MiB. Apps sozinho6400/6400MiB plano/limite; com Lakebase6848/6848. Datacube Database mantém448MiB após off com histórico, preservando plano de dados e backup; API/entrada fecham. Instalação nova com ambos off não soma reserva. Doctor soma as opções sem alterar Docker/WSL ou a quota worker512."
+  },
+  "measured": {
+    "peakSumMiB": 1472,
+    "note": "Soma dos picos MEDIDOS de todos os serviços ativos no PC (Windows, Docker Desktop), DAT-53 em 29/10/2026: docker stats a cada segundo da atualização da 8470 pelo datacube up até o fim do roteiro F2 no navegador (login mantido, ingestão de CSV com publicação do snapshot, amostra e consulta SQL no DuckDB, 1244 amostras). Polaris 391, dispatcher 198, PostgreSQL 181, SeaweedFS 157, API 132, coletor 116, porteiro de modelos 102, proxy do Docker 98, porteiro de notificações 74, Dex 15, gateway 8. O pico inclui o cache de arquivos que o Docker conta no contêiner. Os workers efêmeros (pico amostrado 28) ficam na reserva worker. Substitui a base F1 de 602 MiB (CI) mais a provisão F2 não medida de 960 MiB. Base do requisito de RAM do doctor, que NÃO é o teto do plano. O renderer tem provisão pelo teto até a próxima medição conjunta.",
+    "unmeasuredAllowanceMiB": 384
+  },
+  "requirements": {
+    "vmMemoryMiB": 6144,
+    "hostAvailableRamMiB": 2320,
+    "comfortRamMiB": 3712,
+    "diskFreeGiB": 6,
+    "composeMin": "2.20.0",
+    "port": 8470
+  }
+}

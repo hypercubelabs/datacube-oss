@@ -1,0 +1,2520 @@
+[
+  {
+    "name": "Dashboard contador",
+    "schema": "DashboardWidget",
+    "data": {
+      "id": "sales",
+      "title": "Vendas",
+      "kind": "counter",
+      "query": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "query",
+        "id": "sales",
+        "version": "1"
+      },
+      "mapping": {
+        "value": "amount"
+      }
+    }
+  },
+  {
+    "name": "Dashboard gráfico bar",
+    "schema": "DashboardWidget",
+    "data": {
+      "id": "sales",
+      "title": "Vendas",
+      "kind": "bar",
+      "query": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "query",
+        "id": "sales",
+        "version": "1"
+      },
+      "mapping": {
+        "x": "region",
+        "y": [
+          "amount"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Dashboard gráfico line",
+    "schema": "DashboardWidget",
+    "data": {
+      "id": "sales",
+      "title": "Vendas",
+      "kind": "line",
+      "query": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "query",
+        "id": "sales",
+        "version": "1"
+      },
+      "mapping": {
+        "x": "region",
+        "y": [
+          "amount"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Ingestão: substituir explicitamente a tabela existente",
+    "schema": "ConnectorRequest",
+    "data": {
+      "name": "Pedidos",
+      "adapter": "file",
+      "classification": "internal",
+      "dedupeKeys": [],
+      "schemaDrift": "new_version",
+      "file": {
+        "format": "csv",
+        "encoding": "utf-8",
+        "separator": ";",
+        "decimalSeparator": ",",
+        "thousandsSeparator": ".",
+        "dateFormat": "dd/mm/yyyy",
+        "multilineFields": false,
+        "columns": [
+          {
+            "column": {
+              "name": "order_id",
+              "type": "string",
+              "nullable": false
+            },
+            "source": "Número do Pedido",
+            "sensitive": false,
+            "pattern": "^P-[0-9]{5}$",
+            "allowed": [
+              "P-00001",
+              "P-00002"
+            ],
+            "min": "0",
+            "max": "100000",
+            "exclusiveMin": "0"
+          },
+          {
+            "column": {
+              "name": "amount",
+              "type": "decimal",
+              "nullable": false,
+              "precision": 12,
+              "scale": 2
+            },
+            "sensitive": true
+          }
+        ]
+      },
+      "destination": {
+        "catalog": "workspace",
+        "schema": "default",
+        "table": "pedidos",
+        "mode": "replace"
+      }
+    }
+  },
+  {
+    "name": "Execução: saída com substituição completa explícita",
+    "schema": "ExecutionSpec",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "execution-spec",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "definitionDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "runtime": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "runtime",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "runtimeDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "engineCapability": "sql-read-v1",
+      "inputs": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshotId": "snapshot-001",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ],
+      "outputs": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "schema": {
+            "columns": [
+              {
+                "name": "amount",
+                "type": "decimal",
+                "nullable": false,
+                "precision": 24,
+                "scale": 2
+              }
+            ],
+            "schemaVersion": "v1"
+          },
+          "expectedSnapshot": "snapshot-001",
+          "operation": "replace_snapshot"
+        }
+      ],
+      "parameters": {
+        "amount": {
+          "type": "decimal",
+          "value": "12345678901234567890.25"
+        }
+      },
+      "principal": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "subjectId": "synthetic-subject",
+        "subjectKind": "human",
+        "groups": [
+          "fixture-readers"
+        ],
+        "purpose": "contract-validation",
+        "sessionExpiresAt": "2026-10-22T12:00:00Z"
+      },
+      "policyVersion": "policy-v1",
+      "budget": {
+        "cpuMillis": 1000,
+        "memoryBytes": 1048576,
+        "timeoutSeconds": 30,
+        "inputBytes": 1024,
+        "outputBytes": 1024,
+        "egressHosts": [],
+        "maxCalls": 3
+      },
+      "secrets": [
+        {
+          "provider": "synthetic-vault",
+          "id": "secret-reference-only",
+          "revision": "r1"
+        }
+      ],
+      "retention": {
+        "class": "snapshot",
+        "retainUntil": "2026-10-22T12:00:00Z",
+        "legalHold": false,
+        "deletionLedgerRequired": true
+      },
+      "idempotencyKey": "fixture-key-001",
+      "externalEffects": "forbidden"
+    }
+  },
+  {
+    "name": "Conector de arquivo: sem credencial, com parâmetros brasileiros e destino",
+    "schema": "ConnectorSpec",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "connector",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "adapter": "file",
+      "mode": "incremental",
+      "source": "upload:file",
+      "secret": null,
+      "cursor": null,
+      "offset": null,
+      "watermark": null,
+      "deletePolicy": "tombstone",
+      "dedupeKeys": [
+        "id"
+      ],
+      "schemaDrift": "nullable_addition",
+      "delivery": "at_least_once",
+      "stableOffsets": false,
+      "permissions": [
+        "read"
+      ],
+      "name": "Pedidos",
+      "dataset": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "dataset",
+        "id": "dataset-001",
+        "version": "1"
+      },
+      "file": {
+        "format": "csv",
+        "encoding": "utf-8",
+        "separator": ";",
+        "decimalSeparator": ",",
+        "thousandsSeparator": ".",
+        "dateFormat": "dd/mm/yyyy",
+        "multilineFields": false,
+        "columns": [
+          {
+            "column": {
+              "name": "order_id",
+              "type": "string",
+              "nullable": false
+            },
+            "source": "Número do Pedido",
+            "sensitive": false,
+            "pattern": "^P-[0-9]{5}$",
+            "allowed": [
+              "P-00001",
+              "P-00002"
+            ],
+            "min": "0",
+            "max": "100000",
+            "exclusiveMin": "0"
+          },
+          {
+            "column": {
+              "name": "amount",
+              "type": "decimal",
+              "nullable": false,
+              "precision": 12,
+              "scale": 2
+            },
+            "sensitive": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Recibo publicado: sem amostra, com snapshot e linhagem",
+    "schema": "IngestionReceipt",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "ingestion",
+        "id": "ing-001",
+        "version": "1"
+      },
+      "connector": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "connector",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "dataset": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "dataset",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "fileName": "pedidos.csv",
+      "size": 2048,
+      "format": "csv",
+      "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "state": "published",
+      "reason": null,
+      "note": "9 linhas publicadas; 1 foi para a quarentena.",
+      "createdAt": "2026-10-21T12:00:00Z",
+      "updatedAt": "2026-10-21T12:00:00Z",
+      "subjectId": "synthetic-subject",
+      "rows": {
+        "total": 10,
+        "accepted": 9,
+        "quarantined": 1
+      },
+      "quarantine": [],
+      "datasetVersion": "v1",
+      "schemaVersion": "1.0",
+      "drift": null,
+      "decision": null,
+      "duplicateOf": null,
+      "validationRun": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "run",
+        "id": "run-001",
+        "version": "v1"
+      },
+      "publishRun": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "run",
+        "id": "run-002",
+        "version": "v1"
+      },
+      "snapshot": {
+        "resource": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "dataset",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "snapshotId": "snapshot-001",
+        "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "lineage": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "lineage",
+        "id": "lin-001",
+        "version": "1"
+      },
+      "revision": 1
+    }
+  },
+  {
+    "name": "Recibo duplicado: aponta o recibo anterior, sem contagem",
+    "schema": "IngestionReceipt",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "ingestion",
+        "id": "ing-001",
+        "version": "1"
+      },
+      "connector": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "connector",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "dataset": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "dataset",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "fileName": "pedidos.csv",
+      "size": 2048,
+      "format": "csv",
+      "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "state": "duplicate",
+      "reason": null,
+      "note": "Arquivo idêntico a um envio anterior; nada foi duplicado.",
+      "createdAt": "2026-10-21T12:00:00Z",
+      "updatedAt": "2026-10-21T12:00:00Z",
+      "subjectId": "synthetic-subject",
+      "rows": {
+        "total": null,
+        "accepted": null,
+        "quarantined": null
+      },
+      "quarantine": [],
+      "datasetVersion": null,
+      "schemaVersion": null,
+      "drift": null,
+      "decision": null,
+      "duplicateOf": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "ingestion",
+        "id": "ing-000",
+        "version": "1"
+      },
+      "validationRun": null,
+      "publishRun": null,
+      "snapshot": null,
+      "lineage": null,
+      "revision": 1
+    }
+  },
+  {
+    "name": "Política em modo fixo com um modelo por tipo",
+    "schema": "RoutingPolicy",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "routing-policy",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "mode": "fixed",
+      "automaticEnabled": false,
+      "allowedModels": [
+        {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "model",
+          "id": "synthetic-001",
+          "version": "v1"
+        }
+      ],
+      "allowedDeciders": [],
+      "regions": [
+        "local"
+      ],
+      "retention": "none",
+      "externalContextAllowed": false,
+      "decider": null,
+      "minimumConfidence": 0.8,
+      "fallback": "local_rules",
+      "decisionTimeoutMillis": 3000,
+      "budgetUsd": "0",
+      "rules": {
+        "pinnedByMode": {
+          "ask": "model",
+          "explain": "model",
+          "act": "model"
+        }
+      }
+    }
+  },
+  {
+    "name": "Invocação com uso que o provedor não informou: não medido, nada estimado",
+    "schema": "ModelInvocation",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "model-invocation",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "agent": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "agent",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "conversation": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "conversation",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "mode": "ask",
+      "provider": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "provider",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "model": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "model",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "modelRevision": "synthetic-v1",
+      "reproducibility": "pinned",
+      "parameters": {
+        "amount": {
+          "type": "decimal",
+          "value": "12345678901234567890.25"
+        }
+      },
+      "promptTemplate": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "template",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "sources": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "citationId": "source-001",
+          "locator": "row:synthetic-001",
+          "policyVersion": "policy-v1",
+          "kind": "dataset",
+          "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ],
+      "memoryIds": [],
+      "policyVersion": "policy-v1",
+      "routing": {
+        "selected": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "model",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "candidates": [
+          {
+            "model": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "model",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "score": 1,
+            "confidence": 1
+          }
+        ],
+        "decider": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "decider",
+          "id": "local-rules",
+          "version": "v1"
+        },
+        "reason": "rules",
+        "policyVersion": "policy-v1",
+        "costUsd": "0",
+        "latencyMillis": 1
+      },
+      "budget": {
+        "cpuMillis": 1000,
+        "memoryBytes": 1048576,
+        "timeoutSeconds": 30,
+        "inputBytes": 1024,
+        "outputBytes": 1024,
+        "egressHosts": [],
+        "maxCalls": 3
+      },
+      "attempts": [
+        {
+          "model": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "model",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "provider": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "provider",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "state": "succeeded",
+          "latencyMillis": 1
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null,
+        "costKind": "not_measured"
+      },
+      "state": "succeeded",
+      "answer": "Synthetic amount [source-001]",
+      "stepsRead": [
+        {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "dataset",
+          "id": "synthetic-001",
+          "version": "v1"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Invocação aceita sem tentativa ou resposta inventada",
+    "schema": "ModelInvocation",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "model-invocation",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "agent": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "agent",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "conversation": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "conversation",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "mode": "ask",
+      "provider": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "provider",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "model": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "model",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "modelRevision": "synthetic-v1",
+      "reproducibility": "pinned",
+      "parameters": {
+        "amount": {
+          "type": "decimal",
+          "value": "12345678901234567890.25"
+        }
+      },
+      "promptTemplate": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "template",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "sources": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshot": {
+            "resource": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "dataset",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "snapshotId": "snapshot-001",
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "citationId": "source-001",
+          "locator": "row:synthetic-001",
+          "policyVersion": "policy-v1",
+          "kind": "dataset",
+          "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ],
+      "memoryIds": [],
+      "policyVersion": "policy-v1",
+      "routing": {
+        "selected": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "model",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "candidates": [
+          {
+            "model": {
+              "tenantId": "tenant-fixture",
+              "workspaceId": "workspace-fixture",
+              "kind": "model",
+              "id": "synthetic-001",
+              "version": "v1"
+            },
+            "score": 1,
+            "confidence": 1
+          }
+        ],
+        "decider": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "decider",
+          "id": "local-rules",
+          "version": "v1"
+        },
+        "reason": "rules",
+        "policyVersion": "policy-v1",
+        "costUsd": "0",
+        "latencyMillis": 1
+      },
+      "budget": {
+        "cpuMillis": 1000,
+        "memoryBytes": 1048576,
+        "timeoutSeconds": 30,
+        "inputBytes": 1024,
+        "outputBytes": 1024,
+        "egressHosts": [],
+        "maxCalls": 3
+      },
+      "attempts": [],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": "0",
+        "costKind": "observed"
+      },
+      "state": "accepted",
+      "stepsRead": [
+        {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "dataset",
+          "id": "synthetic-001",
+          "version": "v1"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Double como texto repr",
+    "schema": "TypedValue",
+    "data": {
+      "type": "double",
+      "value": "1.5e-07"
+    }
+  },
+  {
+    "name": "Problem de consulta com a mensagem do motor",
+    "schema": "Problem",
+    "data": {
+      "type": "https://datacube.example.invalid/problems/forbidden",
+      "title": "Operação recusada",
+      "status": 422,
+      "code": "invalid_schema",
+      "requestId": "req-001",
+      "retryable": false,
+      "details": [
+        {
+          "field": "run.function",
+          "reason": "invalid"
+        }
+      ],
+      "errorClass": "binder",
+      "message": "Binder Error: Referenced column \"x\" not found in FROM clause!"
+    }
+  },
+  {
+    "name": "Data civil",
+    "schema": "TypedValue",
+    "data": {
+      "type": "date",
+      "value": "2026-10-21"
+    }
+  },
+  {
+    "name": "Binário base64",
+    "schema": "TypedValue",
+    "data": {
+      "type": "binary",
+      "encoding": "base64",
+      "value": "AQID"
+    }
+  },
+  {
+    "name": "Geometria WKT com CRS explícito",
+    "schema": "TypedValue",
+    "data": {
+      "type": "geometry",
+      "encoding": "wkt",
+      "crs": "EPSG:4326",
+      "value": "POINT (0 0)"
+    }
+  },
+  {
+    "name": "ObjectTypeRequest: metadados opcionais",
+    "schema": "ObjectTypeRequest",
+    "data": {
+      "typeId": "order",
+      "identifierProperty": "id",
+      "properties": [
+        {
+          "column": {
+            "name": "id",
+            "type": "string",
+            "nullable": false
+          },
+          "owner": "source",
+          "derivation": null
+        },
+        {
+          "column": {
+            "name": "priority",
+            "type": "integer",
+            "nullable": true
+          },
+          "owner": "operational",
+          "derivation": null
+        },
+        {
+          "column": {
+            "name": "late",
+            "type": "boolean",
+            "nullable": true
+          },
+          "owner": "derived",
+          "derivation": {
+            "function": "is_after",
+            "arguments": [
+              "operationalDate",
+              "promisedDate"
+            ]
+          }
+        }
+      ],
+      "interfaces": [],
+      "relations": [
+        {
+          "name": "customer",
+          "sourceProperty": "customerId",
+          "targetType": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object-type",
+            "id": "customer",
+            "version": "v1"
+          },
+          "cardinality": "one",
+          "onDelete": "restrict"
+        }
+      ],
+      "projection": {
+        "dataset": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "dataset",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "strategy": "materialized"
+      },
+      "displayName": "Pedido",
+      "pluralName": "Pedidos",
+      "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "icon": "cube",
+      "color": "#6366F1",
+      "groups": [
+        "logistics"
+      ]
+    }
+  },
+  {
+    "name": "ObjectTypeVersion: metadados opcionais",
+    "schema": "ObjectTypeVersion",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "object-type",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "identifierProperty": "amount",
+      "properties": [
+        {
+          "column": {
+            "name": "amount",
+            "type": "decimal",
+            "nullable": false,
+            "precision": 24,
+            "scale": 2
+          },
+          "owner": "source",
+          "source": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "expressionDigest": null
+        }
+      ],
+      "interfaces": [],
+      "relations": [],
+      "policyVersion": "policy-v1",
+      "projection": {
+        "source": {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshotId": "snapshot-001",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "strategy": "materialized",
+        "watermark": "2026-10-21T12:00:00Z"
+      },
+      "displayName": "Pedido",
+      "pluralName": "Pedidos",
+      "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "icon": "cube",
+      "color": "#6366F1",
+      "groups": [
+        "logistics"
+      ]
+    }
+  },
+  {
+    "name": "ObjectTypeRequest: chaves da propriedade",
+    "schema": "ObjectTypeRequest",
+    "data": {
+      "typeId": "order",
+      "identifierProperty": "id",
+      "properties": [
+        {
+          "column": {
+            "name": "id",
+            "type": "string",
+            "nullable": false
+          },
+          "owner": "source",
+          "derivation": null,
+          "visibility": "prominent",
+          "editable": false,
+          "searchable": false,
+          "required": true,
+          "sensitive": true
+        },
+        {
+          "column": {
+            "name": "priority",
+            "type": "integer",
+            "nullable": true
+          },
+          "owner": "operational",
+          "derivation": null
+        },
+        {
+          "column": {
+            "name": "late",
+            "type": "boolean",
+            "nullable": true
+          },
+          "owner": "derived",
+          "derivation": {
+            "function": "is_after",
+            "arguments": [
+              "operationalDate",
+              "promisedDate"
+            ]
+          }
+        }
+      ],
+      "interfaces": [],
+      "relations": [
+        {
+          "name": "customer",
+          "sourceProperty": "customerId",
+          "targetType": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object-type",
+            "id": "customer",
+            "version": "v1"
+          },
+          "cardinality": "one",
+          "onDelete": "restrict"
+        }
+      ],
+      "projection": {
+        "dataset": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "dataset",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "strategy": "materialized"
+      }
+    }
+  },
+  {
+    "name": "ObjectTypeRequest: chaves do tipo",
+    "schema": "ObjectTypeRequest",
+    "data": {
+      "typeId": "order",
+      "identifierProperty": "id",
+      "properties": [
+        {
+          "column": {
+            "name": "id",
+            "type": "string",
+            "nullable": false
+          },
+          "owner": "source",
+          "derivation": null
+        },
+        {
+          "column": {
+            "name": "priority",
+            "type": "integer",
+            "nullable": true
+          },
+          "owner": "operational",
+          "derivation": null
+        },
+        {
+          "column": {
+            "name": "late",
+            "type": "boolean",
+            "nullable": true
+          },
+          "owner": "derived",
+          "derivation": {
+            "function": "is_after",
+            "arguments": [
+              "operationalDate",
+              "promisedDate"
+            ]
+          }
+        }
+      ],
+      "interfaces": [],
+      "relations": [
+        {
+          "name": "customer",
+          "sourceProperty": "customerId",
+          "targetType": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object-type",
+            "id": "customer",
+            "version": "v1"
+          },
+          "cardinality": "one",
+          "onDelete": "restrict"
+        }
+      ],
+      "projection": {
+        "dataset": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "dataset",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "strategy": "materialized"
+      },
+      "searchEnabled": false,
+      "objectViewsEnabled": false,
+      "timeSeriesEnabled": false,
+      "geoEnabled": true,
+      "geoProperties": {
+        "latitude": "lat",
+        "longitude": "lon"
+      },
+      "sourceSync": "manual"
+    }
+  },
+  {
+    "name": "ObjectTypeRequest: porcentagem e link",
+    "schema": "ObjectTypeRequest",
+    "data": {
+      "typeId": "order",
+      "identifierProperty": "id",
+      "properties": [
+        {
+          "column": {
+            "name": "id",
+            "type": "string",
+            "nullable": false
+          },
+          "owner": "source",
+          "derivation": null,
+          "valueFormatting": {
+            "kind": "percent"
+          }
+        },
+        {
+          "column": {
+            "name": "priority",
+            "type": "integer",
+            "nullable": true
+          },
+          "owner": "operational",
+          "derivation": null
+        },
+        {
+          "column": {
+            "name": "late",
+            "type": "boolean",
+            "nullable": true
+          },
+          "owner": "derived",
+          "derivation": {
+            "function": "is_after",
+            "arguments": [
+              "operationalDate",
+              "promisedDate"
+            ]
+          }
+        }
+      ],
+      "interfaces": [],
+      "relations": [
+        {
+          "name": "customer",
+          "sourceProperty": "customerId",
+          "targetType": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object-type",
+            "id": "customer",
+            "version": "v1"
+          },
+          "cardinality": "one",
+          "onDelete": "restrict"
+        }
+      ],
+      "projection": {
+        "dataset": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "dataset",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "strategy": "materialized"
+      }
+    }
+  },
+  {
+    "name": "ObjectTypeVersion: chaves da propriedade",
+    "schema": "ObjectTypeVersion",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "object-type",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "identifierProperty": "amount",
+      "properties": [
+        {
+          "column": {
+            "name": "amount",
+            "type": "decimal",
+            "nullable": false,
+            "precision": 24,
+            "scale": 2
+          },
+          "owner": "source",
+          "source": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "expressionDigest": null,
+          "visibility": "prominent",
+          "editable": false,
+          "searchable": false,
+          "required": true,
+          "sensitive": true
+        }
+      ],
+      "interfaces": [],
+      "relations": [],
+      "policyVersion": "policy-v1",
+      "projection": {
+        "source": {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshotId": "snapshot-001",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "strategy": "materialized",
+        "watermark": "2026-10-21T12:00:00Z"
+      }
+    }
+  },
+  {
+    "name": "ObjectTypeVersion: chaves do tipo",
+    "schema": "ObjectTypeVersion",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "object-type",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "identifierProperty": "amount",
+      "properties": [
+        {
+          "column": {
+            "name": "amount",
+            "type": "decimal",
+            "nullable": false,
+            "precision": 24,
+            "scale": 2
+          },
+          "owner": "source",
+          "source": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "expressionDigest": null
+        }
+      ],
+      "interfaces": [],
+      "relations": [],
+      "policyVersion": "policy-v1",
+      "projection": {
+        "source": {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshotId": "snapshot-001",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "strategy": "materialized",
+        "watermark": "2026-10-21T12:00:00Z"
+      },
+      "searchEnabled": false,
+      "objectViewsEnabled": false,
+      "timeSeriesEnabled": false,
+      "geoEnabled": true,
+      "geoProperties": {
+        "latitude": "lat",
+        "longitude": "lon"
+      },
+      "sourceSync": "manual"
+    }
+  },
+  {
+    "name": "ObjectTypeVersion: porcentagem e link",
+    "schema": "ObjectTypeVersion",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "object-type",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "identifierProperty": "amount",
+      "properties": [
+        {
+          "column": {
+            "name": "amount",
+            "type": "decimal",
+            "nullable": false,
+            "precision": 24,
+            "scale": 2
+          },
+          "owner": "source",
+          "source": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "expressionDigest": null,
+          "valueFormatting": {
+            "kind": "percent"
+          }
+        }
+      ],
+      "interfaces": [],
+      "relations": [],
+      "policyVersion": "policy-v1",
+      "projection": {
+        "source": {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshotId": "snapshot-001",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "strategy": "materialized",
+        "watermark": "2026-10-21T12:00:00Z"
+      }
+    }
+  },
+  {
+    "name": "Run: resultado do cache",
+    "schema": "Run",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "run",
+        "id": "run-001",
+        "version": "v1"
+      },
+      "state": "running",
+      "specDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "attemptIds": [
+        "attempt-001"
+      ],
+      "activeAttemptId": "attempt-001",
+      "correlation": {
+        "requestId": "req-001",
+        "traceId": "trace-001",
+        "runId": "run-001",
+        "attemptId": "attempt-001"
+      },
+      "createdAt": "2026-10-21T12:00:00Z",
+      "revision": 1,
+      "from_result_cache": true,
+      "cache_origin_statement_id": "origin-run"
+    }
+  },
+  {
+    "name": "ResultPage: resultado do cache",
+    "schema": "ResultPage",
+    "data": {
+      "run": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "run",
+        "id": "run-001",
+        "version": "v1"
+      },
+      "schema": {
+        "columns": [
+          {
+            "name": "amount",
+            "type": "decimal",
+            "nullable": false,
+            "precision": 24,
+            "scale": 2
+          }
+        ],
+        "schemaVersion": "v1"
+      },
+      "rows": [
+        [
+          {
+            "type": "decimal",
+            "value": "12345678901234567890.25"
+          }
+        ]
+      ],
+      "page": {
+        "nextCursor": null,
+        "filterDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "order": "id:asc",
+        "expiresAt": "2026-10-22T12:00:00Z",
+        "limit": 100,
+        "partial": false
+      },
+      "policyVersion": "policy-v1",
+      "snapshot": {
+        "resource": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "dataset",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "snapshotId": "snapshot-001",
+        "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "expiresAt": "2026-10-22T12:00:00Z",
+      "byteLimit": 1024,
+      "from_result_cache": true,
+      "cache_origin_statement_id": "origin-run"
+    }
+  },
+  {
+    "name": "QueryHistoryItem: resultado do cache",
+    "schema": "QueryHistoryItem",
+    "data": {
+      "run": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "run",
+        "id": "run-001",
+        "version": "1"
+      },
+      "query": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "query",
+        "id": "query-001",
+        "version": "1"
+      },
+      "queryName": "Vendas por região",
+      "sql": "SELECT amount FROM synthetic_measurements",
+      "subjectId": "synthetic-subject",
+      "status": "succeeded",
+      "createdAt": "2026-10-21T12:00:00Z",
+      "startedAt": "2026-10-21T12:00:00Z",
+      "finishedAt": "2026-10-22T12:00:00Z",
+      "durationMs": 86400000,
+      "rowCount": 3,
+      "error": null,
+      "from_result_cache": true,
+      "cache_origin_statement_id": "origin-run"
+    }
+  },
+  {
+    "name": "Run: nome, tipo e quem rodou",
+    "schema": "Run",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "run",
+        "id": "run-001",
+        "version": "v1"
+      },
+      "state": "running",
+      "specDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "attemptIds": [
+        "attempt-001"
+      ],
+      "activeAttemptId": "attempt-001",
+      "correlation": {
+        "requestId": "req-001",
+        "traceId": "trace-001",
+        "runId": "run-001",
+        "attemptId": "attempt-001"
+      },
+      "createdAt": "2026-10-21T12:00:00Z",
+      "revision": 1,
+      "name": "Pedidos por região",
+      "definitionKind": "query",
+      "runAs": "synthetic-subject"
+    }
+  },
+  {
+    "name": "Run: arquivo sem leitura",
+    "schema": "Run",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "run",
+        "id": "run-001",
+        "version": "v1"
+      },
+      "state": "running",
+      "specDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "attemptIds": [
+        "attempt-001"
+      ],
+      "activeAttemptId": "attempt-001",
+      "correlation": {
+        "requestId": "req-001",
+        "traceId": "trace-001",
+        "runId": "run-001",
+        "attemptId": "attempt-001"
+      },
+      "createdAt": "2026-10-21T12:00:00Z",
+      "revision": 1,
+      "name": null,
+      "definitionKind": "notebook",
+      "runAs": "synthetic-subject"
+    }
+  },
+  {
+    "name": "QueryHistoryItem: consulta sem arquivo e run de outra pessoa",
+    "schema": "QueryHistoryItem",
+    "data": {
+      "run": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "run",
+        "id": "run-001",
+        "version": "1"
+      },
+      "query": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "query",
+        "id": "query-001",
+        "version": "1"
+      },
+      "queryName": null,
+      "sql": "SELECT amount FROM synthetic_measurements",
+      "subjectId": "synthetic-subject",
+      "status": "succeeded",
+      "createdAt": "2026-10-21T12:00:00Z",
+      "startedAt": "2026-10-21T12:00:00Z",
+      "finishedAt": "2026-10-22T12:00:00Z",
+      "durationMs": 86400000,
+      "rowCount": null,
+      "error": null
+    }
+  },
+  {
+    "name": "QueryHistoryItem: run com Query profile",
+    "schema": "QueryHistoryItem",
+    "data": {
+      "run": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "run",
+        "id": "run-001",
+        "version": "1"
+      },
+      "query": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "query",
+        "id": "query-001",
+        "version": "1"
+      },
+      "queryName": "Vendas por região",
+      "sql": "SELECT amount FROM synthetic_measurements",
+      "subjectId": "synthetic-subject",
+      "status": "succeeded",
+      "createdAt": "2026-10-21T12:00:00Z",
+      "startedAt": "2026-10-21T12:00:00Z",
+      "finishedAt": "2026-10-22T12:00:00Z",
+      "durationMs": 86400000,
+      "rowCount": 3,
+      "error": null,
+      "hasProfile": true
+    }
+  },
+  {
+    "name": "QueryHistoryItem: trecho do SQL Editor",
+    "schema": "QueryHistoryItem",
+    "data": {
+      "run": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "run",
+        "id": "run-001",
+        "version": "1"
+      },
+      "query": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "query",
+        "id": "sample-editor-0123456789abcdef",
+        "version": "1"
+      },
+      "queryName": "Vendas por região",
+      "sql": "SELECT amount FROM synthetic_measurements",
+      "subjectId": "synthetic-subject",
+      "status": "succeeded",
+      "createdAt": "2026-10-21T12:00:00Z",
+      "startedAt": "2026-10-21T12:00:00Z",
+      "finishedAt": "2026-10-22T12:00:00Z",
+      "durationMs": 86400000,
+      "rowCount": 3,
+      "error": null,
+      "originQuery": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "query",
+        "id": "query-001",
+        "version": "1"
+      }
+    }
+  },
+  {
+    "name": "QueryRequest: cache desabilitado",
+    "schema": "QueryRequest",
+    "data": {
+      "query": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "query",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "parameters": {
+        "amount": {
+          "type": "decimal",
+          "value": "12345678901234567890.25"
+        }
+      },
+      "inputs": [
+        {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshotId": "snapshot-001",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ],
+      "budget": {
+        "cpuMillis": 1000,
+        "memoryBytes": 1048576,
+        "timeoutSeconds": 30,
+        "inputBytes": 1024,
+        "outputBytes": 1024,
+        "egressHosts": [],
+        "maxCalls": 3
+      },
+      "use_cached_result": false
+    }
+  },
+  {
+    "schema": "ObjectTypeRequest",
+    "name": "ObjectTypeRequest: implementação pinada",
+    "data": {
+      "typeId": "order",
+      "identifierProperty": "id",
+      "properties": [
+        {
+          "column": {
+            "name": "id",
+            "type": "string",
+            "nullable": false
+          },
+          "owner": "source",
+          "derivation": null
+        },
+        {
+          "column": {
+            "name": "priority",
+            "type": "integer",
+            "nullable": true
+          },
+          "owner": "operational",
+          "derivation": null
+        },
+        {
+          "column": {
+            "name": "late",
+            "type": "boolean",
+            "nullable": true
+          },
+          "owner": "derived",
+          "derivation": {
+            "function": "is_after",
+            "arguments": [
+              "operationalDate",
+              "promisedDate"
+            ]
+          }
+        }
+      ],
+      "interfaces": [],
+      "relations": [
+        {
+          "name": "customer",
+          "sourceProperty": "customerId",
+          "targetType": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object-type",
+            "id": "customer",
+            "version": "v1"
+          },
+          "cardinality": "one",
+          "onDelete": "restrict"
+        }
+      ],
+      "projection": {
+        "dataset": {
+          "tenantId": "tenant-fixture",
+          "workspaceId": "workspace-fixture",
+          "kind": "dataset",
+          "id": "synthetic-001",
+          "version": "v1"
+        },
+        "strategy": "materialized"
+      },
+      "interfaceImplementations": [
+        {
+          "interface": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object-interface",
+            "id": "collection_item",
+            "version": "v1"
+          },
+          "properties": {
+            "code": "id"
+          },
+          "links": {},
+          "actions": {
+            "update_priority": {
+              "definition": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "action",
+                "id": "update-priority",
+                "version": "v1"
+              },
+              "receiverParameter": "target",
+              "parameters": {
+                "priority": "new_priority"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "schema": "ObjectTypeVersion",
+    "name": "ObjectTypeVersion: implementação pinada",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "object-type",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "identifierProperty": "amount",
+      "properties": [
+        {
+          "column": {
+            "name": "amount",
+            "type": "decimal",
+            "nullable": false,
+            "precision": 24,
+            "scale": 2
+          },
+          "owner": "source",
+          "source": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "expressionDigest": null
+        }
+      ],
+      "interfaces": [],
+      "relations": [],
+      "policyVersion": "policy-v1",
+      "projection": {
+        "source": {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshotId": "snapshot-001",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "strategy": "materialized",
+        "watermark": "2026-10-21T12:00:00Z"
+      },
+      "interfaceImplementations": [
+        {
+          "interface": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "object-interface",
+            "id": "collection_item",
+            "version": "v1"
+          },
+          "properties": {
+            "code": "id"
+          },
+          "links": {},
+          "actions": {
+            "update_priority": {
+              "definition": {
+                "tenantId": "tenant-fixture",
+                "workspaceId": "workspace-fixture",
+                "kind": "action",
+                "id": "update-priority",
+                "version": "v1"
+              },
+              "receiverParameter": "target",
+              "parameters": {
+                "priority": "new_priority"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "schema": "ObjectTypeVersion",
+    "name": "ObjectTypeVersion: falha de projeção sem conteúdo privado",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "object-type",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "identifierProperty": "amount",
+      "properties": [
+        {
+          "column": {
+            "name": "amount",
+            "type": "decimal",
+            "nullable": false,
+            "precision": 24,
+            "scale": 2
+          },
+          "owner": "source",
+          "source": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "expressionDigest": null
+        }
+      ],
+      "interfaces": [],
+      "relations": [],
+      "policyVersion": "policy-v1",
+      "projection": {
+        "source": {
+          "resource": {
+            "tenantId": "tenant-fixture",
+            "workspaceId": "workspace-fixture",
+            "kind": "dataset",
+            "id": "synthetic-001",
+            "version": "v1"
+          },
+          "snapshotId": "snapshot-001",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "strategy": "materialized",
+        "watermark": "2026-10-21T12:00:00Z",
+        "failure": {
+          "code": "duplicate_key",
+          "attempts": 1,
+          "failedAt": "2026-10-21T12:00:00Z",
+          "nextAttemptAt": "2026-10-21T12:00:00Z"
+        }
+      }
+    }
+  },
+  {
+    "schema": "ActionLocation",
+    "name": "Action ainda fora de pastas",
+    "data": {
+      "folder": null,
+      "path": null
+    }
+  },
+  {
+    "schema": "UserEvaluationInput",
+    "name": "Evals: pergunta de agente sem variáveis",
+    "data": {
+      "kind": "studio",
+      "prompt": "Find the example photograph.",
+      "variables": []
+    }
+  },
+  {
+    "schema": "UserEvaluationSuiteDefinition",
+    "name": "Evals: suíte vazia antes de configurar casos",
+    "data": {
+      "name": "Research assistant tests (example)",
+      "target": {
+        "kind": "logic",
+        "id": "research-example"
+      },
+      "cases": []
+    }
+  },
+  {
+    "schema": "UserEvaluationEvaluator",
+    "name": "Evals: string exata vazia",
+    "data": {
+      "kind": "exact",
+      "expected": ""
+    }
+  },
+  {
+    "schema": "UserEvaluationRunRequest",
+    "name": "Evals: somente um caso selecionado",
+    "data": {
+      "version": "v2",
+      "caseIds": [
+        "find-note"
+      ]
+    }
+  },
+  {
+    "schema": "LogicBinding",
+    "name": "Logic: literal tipado",
+    "data": {
+      "literal": {
+        "type": "string",
+        "value": "Example"
+      }
+    }
+  },
+  {
+    "schema": "LogicBinding",
+    "name": "Logic: referência anterior",
+    "data": {
+      "blockId": "summary",
+      "path": [
+        "title"
+      ]
+    }
+  },
+  {
+    "schema": "LogicBlock",
+    "name": "Logic: consulta com projeção explícita",
+    "data": {
+      "id": "items",
+      "kind": "object-query",
+      "objectType": {
+        "tenantId": "example-tenant",
+        "workspaceId": "example-workspace",
+        "kind": "object-type",
+        "id": "items",
+        "version": "v1"
+      },
+      "select": [
+        "title"
+      ],
+      "filters": [],
+      "limit": 10
+    }
+  },
+  {
+    "schema": "LogicBlock",
+    "name": "Logic: busca semântica",
+    "data": {
+      "id": "documents",
+      "kind": "semantic-search",
+      "indexIds": [
+        {
+          "tenantId": "example-tenant",
+          "workspaceId": "example-workspace",
+          "kind": "semantic-index",
+          "id": "index-example",
+          "version": "r1"
+        }
+      ],
+      "query": "{{question}}",
+      "maxChunks": 3
+    }
+  },
+  {
+    "schema": "LogicBlock",
+    "name": "Logic: proposta com parâmetros tipados",
+    "data": {
+      "id": "cession",
+      "kind": "action-proposal",
+      "definition": {
+        "tenantId": "example-tenant",
+        "workspaceId": "example-workspace",
+        "kind": "action",
+        "id": "cession-example",
+        "version": "v1"
+      },
+      "parameters": {
+        "summary": {
+          "blockId": "summary"
+        }
+      }
+    }
+  },
+  {
+    "schema": "LogicFunctionDefinition",
+    "name": "Logic: rascunho vazio",
+    "data": {
+      "name": "New Logic",
+      "inputs": [],
+      "blocks": [],
+      "output": {
+        "blockId": null
+      }
+    }
+  },
+  {
+    "schema": "LogicFunctionDefinition",
+    "name": "Logic: entrada objeto com propriedades",
+    "data": {
+      "name": "Research summary (example)",
+      "description": "Fictional contract example.",
+      "inputs": [
+        {
+          "id": "item",
+          "name": "Item",
+          "kind": "object",
+          "required": true,
+          "objectType": {
+            "tenantId": "example-tenant",
+            "workspaceId": "example-workspace",
+            "kind": "object-type",
+            "id": "items",
+            "version": "v1"
+          },
+          "select": [
+            "title"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "summary",
+          "kind": "llm",
+          "instruction": "Summarize {{question}}."
+        }
+      ],
+      "output": {
+        "blockId": "summary"
+      }
+    }
+  },
+  {
+    "name": "TessMessageStep: run_sql com tabela",
+    "schema": "TessMessageStep",
+    "data": {
+      "id": "inv-001.0",
+      "kind": "tool",
+      "title": "Executar SQL",
+      "state": "done",
+      "toolName": "run_sql",
+      "input": "{\"sql\":\"SELECT 1\"}",
+      "output": "1 row",
+      "startedAt": "2026-10-27T12:00:00.000Z",
+      "durationMs": 12,
+      "sources": [],
+      "table": {
+        "columns": [
+          "total_pedidos"
+        ],
+        "rows": [
+          [
+            "1000"
+          ]
+        ],
+        "total": 1,
+        "truncated": false,
+        "runId": "run-001"
+      }
+    }
+  },
+  {
+    "name": "TessMessageStep: find_tables com nomes",
+    "schema": "TessMessageStep",
+    "data": {
+      "id": "inv-001.0",
+      "kind": "search",
+      "title": "Encontrar tabelas",
+      "state": "done",
+      "toolName": "find_tables",
+      "input": "{\"query\":\"pedidos\"}",
+      "output": "0 fontes",
+      "startedAt": "2026-10-27T12:00:00.000Z",
+      "durationMs": 12,
+      "sources": [],
+      "found": [
+        "workspace.default.pedidos"
+      ]
+    }
+  },
+  {
+    "name": "Conversation: campos da Tess global",
+    "schema": "Conversation",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-a",
+        "workspaceId": "main",
+        "kind": "conversation",
+        "id": "c-1",
+        "version": "r3"
+      },
+      "agent": {
+        "tenantId": "tenant-a",
+        "workspaceId": "main",
+        "kind": "agent",
+        "id": "tess",
+        "version": "r1"
+      },
+      "subjectId": "alice",
+      "instructionVersion": "r1",
+      "state": "active",
+      "revision": 3,
+      "title": "Pedidos",
+      "summary": "Resumo",
+      "pinned": true,
+      "approvalMode": "ask",
+      "titleSource": "model",
+      "createdAt": "2026-10-27T12:00:00.000Z",
+      "updatedAt": "2026-10-27T12:00:00.000Z",
+      "messages": [
+        {
+          "id": "m-1",
+          "role": "assistant",
+          "content": "Resposta",
+          "invocation": null,
+          "sources": [],
+          "feedback": "good",
+          "followUps": [
+            "E em novembro?"
+          ],
+          "steps": [
+            {
+              "id": "inv-001.0",
+              "kind": "search",
+              "title": "Buscar memórias",
+              "state": "done",
+              "toolName": "memory_recall",
+              "input": "{\"query\":\"pedidos\"}",
+              "output": "0 fontes",
+              "startedAt": "2026-10-27T12:00:00.000Z",
+              "durationMs": 12,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "AgentRequest: esforço baixo",
+    "schema": "AgentRequest",
+    "data": {
+      "mode": "ask",
+      "conversation": {
+        "tenantId": "tenant-a",
+        "workspaceId": "main",
+        "kind": "conversation",
+        "id": "c-1",
+        "version": "r1"
+      },
+      "prompt": "Oi",
+      "sources": [],
+      "budget": {
+        "cpuMillis": 1000,
+        "memoryBytes": 1048576,
+        "timeoutSeconds": 30,
+        "inputBytes": 1024,
+        "outputBytes": 1024,
+        "egressHosts": [],
+        "maxCalls": 3
+      },
+      "effort": "low"
+    }
+  },
+  {
+    "schema": "DatabaseConnectionRequest",
+    "name": "Teradata com host, porta TLS e usuário",
+    "data": {
+      "name": "Vendas na Teradata",
+      "driver": "teradata",
+      "host": "td.example.com",
+      "port": 443,
+      "database": "sales",
+      "username": "reader",
+      "password": {
+        "provider": "local",
+        "id": "source-teradata",
+        "revision": "1"
+      }
+    }
+  },
+  {
+    "schema": "DatabaseDriver",
+    "name": "Teradata instalado",
+    "data": {
+      "driver": "teradata",
+      "state": "installed",
+      "version": "20.0.0.75",
+      "reason": null,
+      "accepted": [
+        {
+          "version": "20.0.0.75",
+          "file": "teradatasql-20.0.0.75-py3-none-any.whl",
+          "wheelSha256": "3ebc30d317564a09702569869ecbf00872d12802a5c746c05e7937260f14ce01"
+        }
+      ]
+    }
+  },
+  {
+    "schema": "DatabaseConnectionRequest",
+    "name": "Snowflake com par de chaves (host derivado)",
+    "data": {
+      "name": "Vendas no Snowflake",
+      "driver": "snowflake",
+      "account": "myorg-myaccount",
+      "warehouse": "COMPUTE_WH",
+      "role": "ANALYST",
+      "database": "SALES",
+      "username": "reader",
+      "auth": "key_pair",
+      "password": {
+        "provider": "local",
+        "id": "source-snowflake",
+        "revision": "1"
+      }
+    }
+  },
+  {
+    "schema": "DatabaseConnectionRequest",
+    "name": "Snowflake com senha",
+    "data": {
+      "name": "Vendas no Snowflake",
+      "driver": "snowflake",
+      "account": "myorg-myaccount",
+      "database": "SALES",
+      "username": "reader",
+      "auth": "password",
+      "password": {
+        "provider": "local",
+        "id": "source-snowflake",
+        "revision": "1"
+      }
+    }
+  },
+  {
+    "schema": "DatabaseConnectionRequest",
+    "name": "BigQuery com service account",
+    "data": {
+      "name": "Vendas no BigQuery",
+      "driver": "bigquery",
+      "database": "my-gcp-project",
+      "auth": "service_account_json",
+      "password": {
+        "provider": "local",
+        "id": "source-bigquery",
+        "revision": "1"
+      }
+    }
+  },
+  {
+    "schema": "DatabaseConnection",
+    "name": "conexão BigQuery sem username",
+    "data": {
+      "name": "Vendas no BigQuery",
+      "driver": "bigquery",
+      "database": "my-gcp-project",
+      "auth": "service_account_json",
+      "password": {
+        "provider": "local",
+        "id": "source-bigquery",
+        "revision": "1"
+      },
+      "ref": {
+        "tenantId": "tenant-a",
+        "workspaceId": "ws-1",
+        "kind": "database-connection",
+        "id": "connection-2",
+        "version": "1"
+      },
+      "host": "bigquery.googleapis.com",
+      "port": 443,
+      "ownerSubjectId": "ana",
+      "revision": 1,
+      "createdAt": "2026-11-10T12:00:00Z"
+    }
+  },
+  {
+    "schema": "DatabaseOperation",
+    "name": "teste recusado pelo provedor",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-a",
+        "workspaceId": "ws-1",
+        "kind": "database-ingestion",
+        "id": "operation-1",
+        "version": "1"
+      },
+      "connection": {
+        "tenantId": "tenant-a",
+        "workspaceId": "ws-1",
+        "kind": "database-connection",
+        "id": "connection-1",
+        "version": "1"
+      },
+      "kind": "test",
+      "state": "failed",
+      "run": {
+        "tenantId": "tenant-a",
+        "workspaceId": "ws-1",
+        "kind": "run",
+        "id": "run-1",
+        "version": "1"
+      },
+      "revision": 1,
+      "target": null,
+      "snapshot": null,
+      "watermark": null,
+      "rows": null,
+      "failureCode": "credential_rejected",
+      "createdAt": "2026-10-23T12:00:00Z"
+    }
+  },
+  {
+    "name": "PartnerConnectionCreated: primeira resposta com o segredo",
+    "schema": "PartnerConnectionCreated",
+    "data": {
+      "connection": {
+        "id": "pc-7f2e4a1c-5b3d-4e6f-8a9b-0c1d2e3f4a5b",
+        "partner": "partner-fivetran-integration",
+        "partnerName": "Fivetran",
+        "servicePrincipal": {
+          "id": "svc-6a0c2c62-0e1a-4a0e-9d3b-2f0c1a7b9c11",
+          "name": "FIVETRAN_USER"
+        },
+        "tokenId": "2c7a9f3e-1b4d-4c8e-9f0a-6d5b4c3a2e1f",
+        "tokenExpiresAt": "2027-02-08T12:00:00Z",
+        "catalog": "workspace",
+        "schema": "default",
+        "computePool": "pool-duckdb",
+        "computePoolCreated": false,
+        "privileges": [
+          "USE CATALOG",
+          "USE SCHEMA",
+          "SELECT",
+          "CREATE TABLE"
+        ],
+        "state": "connected",
+        "endpoint": {
+          "serverHostname": "datacube.example.invalid",
+          "port": 443,
+          "httpPath": "/v1/compute-pools/pool-duckdb/sql",
+          "jdbcUrl": "jdbc:hive2://datacube.example.invalid:443/default;transportMode=http;httpPath=v1/compute-pools/pool-duckdb/sql;cookieAuth=false;ssl=true",
+          "zerobusPath": "/zerobus/v1/tables/{table}/insert"
+        },
+        "connectUrl": "https://fivetran.com/signup?source=datacube&host=datacube.example.invalid&port=443&http_path=%2Fv1%2Fcompute-pools%2Fpool-duckdb%2Fsql&catalog=workspace&schema=default&principal=FIVETRAN_USER",
+        "createdBy": "ana",
+        "createdAt": "2026-11-10T12:00:00Z",
+        "disconnectedAt": null,
+        "revision": 1,
+        "etag": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+      },
+      "secret": "dcpat.dGVuYW50LWE.2c7a9f3e-1b4d-4c8e-9f0a-6d5b4c3a2e1f.credential-synthetic",
+      "replayed": false
+    }
+  },
+  {
+    "name": "PartnerConnection: sem gateway SQL anunciado",
+    "schema": "PartnerConnection",
+    "data": {
+      "id": "pc-7f2e4a1c-5b3d-4e6f-8a9b-0c1d2e3f4a5b",
+      "partner": "partner-fivetran-integration",
+      "partnerName": "Fivetran",
+      "servicePrincipal": {
+        "id": "svc-6a0c2c62-0e1a-4a0e-9d3b-2f0c1a7b9c11",
+        "name": "FIVETRAN_USER"
+      },
+      "tokenId": "2c7a9f3e-1b4d-4c8e-9f0a-6d5b4c3a2e1f",
+      "tokenExpiresAt": "2027-02-08T12:00:00Z",
+      "catalog": "workspace",
+      "schema": "default",
+      "computePool": null,
+      "computePoolCreated": false,
+      "privileges": [
+        "USE CATALOG",
+        "USE SCHEMA",
+        "SELECT",
+        "CREATE TABLE"
+      ],
+      "state": "connected",
+      "endpoint": null,
+      "connectUrl": "https://fivetran.com/signup?source=datacube&host=datacube.example.invalid&port=443&http_path=%2Fv1%2Fcompute-pools%2Fpool-duckdb%2Fsql&catalog=workspace&schema=default&principal=FIVETRAN_USER",
+      "createdBy": "ana",
+      "createdAt": "2026-11-10T12:00:00Z",
+      "disconnectedAt": null,
+      "revision": 1,
+      "etag": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+    }
+  },
+  {
+    "name": "NotebookReadResponse: contrato legado preservado",
+    "schema": "NotebookReadResponse",
+    "data": {
+      "ref": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "notebook",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "cells": [
+        {
+          "id": "cell-001",
+          "kind": "markdown",
+          "source": "Synthetic notebook",
+          "output": null
+        }
+      ],
+      "kernelRuntime": {
+        "tenantId": "tenant-fixture",
+        "workspaceId": "workspace-fixture",
+        "kind": "runtime",
+        "id": "synthetic-001",
+        "version": "v1"
+      },
+      "dependencyDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "idleTimeoutSeconds": 300,
+      "revision": 1,
+      "state": "draft"
+    }
+  },
+  {
+    "name": "JobTask: Visual data prep",
+    "schema": "JobTask",
+    "data": {
+      "id": "preparacao",
+      "kind": "visual_preparation",
+      "visualPreparation": {
+        "id": "recipe-1"
+      }
+    }
+  },
+  {
+    "name": "FunctionParameter: tipo com maiúscula (RT_Item), DAT-140",
+    "schema": "FunctionParameter",
+    "data": {
+      "name": "item",
+      "type": "object",
+      "objectType": "RT_Item",
+      "links": []
+    }
+  }
+]

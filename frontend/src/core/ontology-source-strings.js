@@ -1,0 +1,22 @@
+import {formatNumber,phrase} from './i18n.js';
+export const SOURCES=Object.freeze({
+  title:phrase('Data sources'),add:phrase('Add data source'),remove:phrase('Remove source'),table:phrase('Published table'),choose:phrase('Select a table'),
+  note:phrase('Sources are combined by object key. Each key must occur in only one source, and every source must provide the mapped columns. Changes apply after projection.'),
+  loading:phrase('Loading data sources'),refresh:phrase('Refresh'),empty:phrase('No other published table is available.'),unavailable:phrase('Data sources could not be loaded. Refresh and try again.'),
+  changed:phrase('The type changed or the sources conflict. Refresh the type and review your selection.'),denied:phrase('You do not have permission to read or change these data sources.'),
+  failed:phrase('The change was not confirmed. Refresh and try again.'),unsupported:phrase('This type cannot be rebuilt from the information available to your session.'),
+  limit:phrase('A type can use up to ten sources.'),last:phrase('Keep at least one source.'),missing:phrase('Choose an available published table.'),saved:phrase('Data sources saved. Projection will apply the change.'),
+  removeText:name=>phrase`Remove ${name} from this type? Objects that no longer exist in another source leave the projection.`,
+  snapshot:phrase('Source snapshot'),primary:phrase('Primary source'),automatic:phrase('Sources update automatically after a new snapshot is published.'),
+  writeback:phrase('Writeback dataset'),configure:phrase('Create writeback dataset'),destination:phrase('Destination'),catalog:phrase('Catalog'),schema:phrase('Schema'),name:phrase('Table name'),
+  configureNote:phrase('Create an exclusive table for operational-property edits. Media and attachment properties are not supported, including nested values. This type will reject object creation, object deletion and link edits while writeback is enabled.'),
+  invalidName:phrase('Use a table name with lowercase letters, numbers and underscores, up to 63 characters.'),
+  configured:phrase('Writeback configured. Check its publication status below.'),notConfigured:phrase('No writeback destination is available to this session. Creating one requires full access to the type and a new table.'),
+  checkStatus:phrase('Refresh publication status'),checkHint:phrase('Refresh to check the latest publication. Local edits are visible before dataset publication completes.'),
+  sourcesChanged:phrase('Data sources changed'),writebackChanged:phrase('Writeback destination changed'),
+  statusUnavailable:phrase('Publication status could not be read. Check your access and refresh.'),statusIdle:phrase('Refresh to read publication status.'),
+  status:{local_applied:phrase('Applied locally'),pending:phrase('Waiting to publish'),publishing:phrase('Publishing'),published:phrase('Published'),failed:phrase('Publication failed')},
+  sequence:(edit,published)=>phrase`Edit sequence: ${edit} · Published sequence: ${published}`,
+  failure:{too_large:phrase`The dataset was not published because this type is over the limit of ${formatNumber(500000)} objects. Your edits stay in the ontology.`},
+  publishedSnapshot:phrase('Published snapshot'),publicationFailed:phrase('The dataset was not published. The worker will preserve the pending edits for recovery.'),
+});

@@ -1,0 +1,28 @@
+# Compact Datacube profile: a single computer. Always use by CLI (distribution/cli/datacube.*):
+# it generates the secrets, exports the variables required here and rotates migrations.
+# Each service lives in services/<name>.yaml (one file per service; other tasks add idp, worker...). The file of a service also
+# saves the transitory tools (profile tools) that exist only because of it: bootstrap (api.yaml); polaris-bootstrap and
+# storage-init (polaris.yaml). Each file is self-sufficient: declares the networks and volumes it uses (equal statements merge).
+#
+# Network:
+#   internal dead end to the internet (internal: true); only services talk to each other.
+#   model_egress / frontend_ingress internal: API → gateway and gateway → gateway, respectively.
+#   Internal notification_egress: API → notification gateway (separate office without published port).
+#   git_egress internal: API → Git gateway (separate office without published port).
+#   outbound only external network; only gateways enter it; only Tess publishes the entry in 127.0.0.1.
+name: datacube
+
+include:
+  - path: services/postgres.yaml
+  - path: services/otel-collector.yaml
+  - path: services/seaweedfs.yaml
+  - path: services/polaris.yaml
+  - path: services/api.yaml
+  - path: services/egress.yaml
+  - path: services/egress-git.yaml
+  - path: services/egress-notifications.yaml
+  - path: services/gateway.yaml
+  - path: services/backup.yaml
+  - path: services/idp.yaml
+  - path: services/dispatcher.yaml
+  - path: services/dashboard-renderer.yaml

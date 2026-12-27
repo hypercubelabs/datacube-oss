@@ -1,0 +1,68 @@
+/* Git (DAT-248, WSP-01) and bundles (WSP-02): Create Git folder dialog, Git dialogue, branch button and Settings › Linked accounts. Only color tokens. */
+.git-dialog{width:min(640px,100%)}
+.git-dialog.git-create,.git-dialog.git-credential{width:min(520px,100%)}
+.git-dialog>header h2{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+.git-form{display:flex;flex-direction:column;gap:16px}
+.modal .git-form{padding:16px 24px 24px}
+.git-form footer,.git-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px}
+.git-body{display:flex;flex-direction:column;gap:12px;padding:16px 24px 24px}
+.git-body.git-form{padding:16px 24px 24px}
+.git-body .git-form{padding:0}
+.git-loading{display:flex;align-items:center;gap:8px;color:var(--text-2)}
+.git-hint{margin:0;color:var(--text-2);font-size:var(--fs);line-height:var(--line)}
+.git-check{display:flex;align-items:center;gap:8px}
+.git-static{margin:0}
+.git-static span{color:var(--text-2)}
+.git-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.git-branch{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.git-branch select{min-height:32px;max-width:260px;border:1px solid var(--border);border-radius:var(--r-xs);padding:4px 8px;background:var(--surface)}
+.git-kebab{position:relative}
+.git-kebab-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:2;min-width:160px;padding:4px 0;background:var(--menu);border:1px solid var(--border);border-radius:var(--r-xs);box-shadow:var(--shadow-pop)}
+.git-url{margin:0;color:var(--text-2);font-size:var(--fs-xs);overflow-wrap:anywhere}
+.git-notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:8px 12px;border:1px solid var(--border);border-radius:var(--r-xs);background:var(--surface-2)}
+.git-notice p{margin:0;flex:1 1 240px}
+.git-head{display:flex;flex-direction:column;gap:2px;margin:0}
+.git-head-message{font-weight:600;overflow-wrap:anywhere}
+.git-head-meta{color:var(--text-2);font-size:var(--fs-xs)}
+.git-section-title{font-size:var(--fs);font-weight:600;margin:4px 0 0}
+.git-empty{margin:0;color:var(--text-2)}
+.git-changes{display:flex;flex-direction:column;max-height:220px;overflow:auto;border:1px solid var(--divider);border-radius:var(--r-xs)}
+.git-changes li{display:flex;align-items:center;gap:8px;min-height:28px;padding:2px 8px;border-bottom:1px solid var(--divider)}
+.git-changes li:last-child{border-bottom:0}
+.git-mark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:none;border-radius:var(--r-xs);font-size:var(--fs-xs);font-weight:600;color:var(--text-inv);background:var(--text-2)}
+.git-mark-added{background:var(--primary)}
+.git-mark-deleted,.git-mark-conflict{background:var(--red)}
+.git-path{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:var(--fs-xs)}
+.git-only summary{cursor:pointer;color:var(--text-2)}
+.git-only ul{max-height:120px;overflow:auto;margin-top:4px}
+.git-working{display:inline-flex;align-items:center;gap:6px;margin-right:auto;color:var(--text-2)}
+.git-branch-button{display:inline-flex;align-items:center;gap:6px;max-width:240px}
+.git-branch-button span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.git-default{display:inline-block;padding:0 6px;border-radius:var(--r-xs);background:var(--accent-soft);color:var(--text);font-size:var(--fs-xs)}
+.git-linked{display:flex;flex-direction:column;gap:12px}
+/* Bundles (DAT-248, WSP-02): Deployments button, target, Bundle resources, Deploy confirmation and Destroy. */
+.bundle-button{display:inline-flex;align-items:center;gap:6px}
+.bundle-target{gap:8px}
+.bundle-mode{color:var(--text-2);font-size:var(--fs-xs)}
+.bundle-resources li{flex-wrap:wrap;min-height:36px}
+.bundle-kind{flex:none;padding:0 6px;border:1px solid var(--border);border-radius:var(--r-xs);color:var(--text-2);font-size:var(--fs-xs)}
+.bundle-resource-name{flex:1 1 160px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bundle-key{color:var(--text-2);font-family:var(--mono);font-size:var(--fs-xs)}
+.bundle-state{flex:none;padding:0 6px;border-radius:var(--r-xs);font-size:var(--fs-xs);background:var(--surface-2);color:var(--text-2)}
+.bundle-state-create,.bundle-state-update{background:var(--accent-soft);color:var(--text)}
+.bundle-summary{display:flex;flex-direction:column;gap:4px;margin:0;padding-left:20px;list-style:disc}
+.bundle-state-delete{background:var(--surface-2);color:var(--red)}
+/* Round 3: Add menu from Bundle resources, Add existing job (refresh modes) and Project output window. */
+.bundle-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bundle-add-menu{min-width:220px}
+.bundle-add-menu hr{margin:4px 0;border:0;border-top:1px solid var(--divider)}
+.bundle-updates{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0}
+.bundle-radio{display:flex;align-items:flex-start;gap:8px;cursor:pointer}
+.bundle-radio>span{display:flex;flex-direction:column;gap:2px}
+.bundle-radio-label{font-weight:600}
+.bundle-output{display:flex;flex-direction:column;gap:4px}
+.bundle-log{max-height:160px;overflow:auto;padding:6px 8px;border:1px solid var(--divider);border-radius:var(--r-xs);background:var(--surface-2);font-family:var(--mono);font-size:var(--fs-xs)}
+.bundle-log-line{display:flex;gap:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bundle-log-line time{flex:none;color:var(--text-2)}
+.bundle-log-error{color:var(--red)}
+@media(max-width:600px){.git-branch select{max-width:180px}.modal .git-form,.git-body{padding:12px 16px 16px}}

@@ -1,0 +1,41 @@
+{
+  "Catalog": [
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"catalog\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 1.5l6.5 3.5L8 8.5 1.5 5zM1.5 8L8 11.5 14.5 8M1.5 11L8 14.5l6.5-3.5\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  ],
+  "Connect": [
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"plug\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5.5 1.5v3.5M10.5 1.5v3.5M3.5 5h9v3L10 11H6L3.5 8zM8 11v3.5\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"chev-down\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  ],
+  "Share": [
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic datacube-dataexplorer-1xae7v5\" data-dc=\"model\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"16\" height=\"17\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 1.5L13.63 4.75V11.25L8 14.5L2.37 11.25V4.75ZM8 5L10.6 6.5V9.5L8 11L5.4 9.5V6.5ZM5.4 6.5L8 8L10.6 6.5M8 8V11\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"chev-down\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  ],
+  "Govern": [
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"shield\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 1.5l5.5 2v4.5L8 14.5 2.5 8V3.5z\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>",
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"chev-down\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  ],
+  "Suggested": [
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"bulb\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5.5 11.5l-2-3V5L6 2h4l2.5 3v3.5l-2 3zM6 13.5h4M7 15h2\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  ],
+  "Settings": [
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"gear\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 1.5L13.63 4.75V11.25L8 14.5L2.37 11.25V4.75ZM8 5.5L10.17 6.75V9.25L8 10.5L5.83 9.25V6.75Z\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  ],
+  "Refresh catalog": [
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"refresh\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 3l4.76 2.75v5.5L8 14l-4.76-2.75v-5.5M3.24 2.5v3.25H6.5\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  ],
+  "Add data": [
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"plus\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 2.5v11M2.5 8h11\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  ],
+  "Collapse all": [
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"minus-square\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2.5 2.5h11v11h-11zM5 8h6\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  ],
+  "Add filter": [
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"sliders\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1.5 4h3.5M8 4h6.5M1.5 12h7.5M12 12h2.5M1.5 8h1.5M6 8h8.5M5 2.5h3v3h-3zM9 10.5h3v3h-3zM3 6.5h3v3h-3z\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  ],
+  "Create": [
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"chev-down\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  ],
+  "Inactive": [
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"dc-ic\" data-dc=\"stop-slash\" viewBox=\"0 0 16 16\" fill=\"none\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 1.5L13.63 4.75V11.25L8 14.5L2.37 11.25V4.75ZM3.4 12.6l9.2-9.2\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" vector-effect=\"non-scaling-stroke\"/></svg>"
+  ]
+}

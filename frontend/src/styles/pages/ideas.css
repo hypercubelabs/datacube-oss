@@ -1,0 +1,28 @@
+/* Workspace portal ideas (DAT-248 E6-20, SET-19): list of ideas with vote, filters and form on the page itself. Tokens only. */
+.ideas-page{display:flex;flex-direction:column;gap:16px;max-width:960px;padding:24px 32px 48px}
+.ideas-head h1{margin:0;font-size:22px;font-weight:600;line-height:28px;color:var(--text)}
+.ideas-head p{margin:4px 0 0;color:var(--text-2);line-height:20px}
+.ideas-add{align-self:flex-start}
+.ideas-form{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2)}
+.ideas-form h2{margin:0;font-size:15px;font-weight:600;line-height:24px}
+.ideas-form .form-field{display:flex;flex-direction:column;gap:4px;font-weight:600}
+.ideas-form input,.ideas-form textarea{font:inherit;font-weight:400;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--text)}
+.ideas-form-actions{display:flex;justify-content:flex-end;gap:8px}
+.ideas-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ideas-search{flex:1 1 240px;min-width:0}
+.ideas-filter{display:inline-flex;align-items:center;gap:6px;color:var(--text-2)}
+.ideas-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.ideas-card{display:flex;align-items:flex-start;gap:16px;padding:12px 16px;border:1px solid var(--border);border-radius:8px}
+.ideas-vote{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--text-2);font:inherit;font-size:12px;cursor:pointer}
+.ideas-vote svg{width:16px;height:16px}
+.ideas-vote strong{font-size:16px;line-height:20px;color:var(--text)}
+.ideas-vote.on{border-color:var(--brand-signal);color:var(--brand-signal)}
+.ideas-vote:disabled{cursor:not-allowed;opacity:.6}
+.ideas-body{flex:1;min-width:0}
+.ideas-body h3{margin:0;font-size:15px;font-weight:600;line-height:22px;overflow-wrap:anywhere}
+.ideas-body p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:20px}
+.ideas-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px;color:var(--text-2);font-size:12px}
+.ideas-state{display:inline-flex;padding:0 6px;border-radius:4px;background:var(--tag-default-soft);color:var(--tag-default);line-height:20px}
+.ideas-more{align-self:center}
+.ideas-page :is(button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:700px){.ideas-page{padding:16px}.ideas-card{gap:12px;padding:12px}}

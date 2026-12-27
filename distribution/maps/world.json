@@ -1,0 +1,14 @@
+{
+  "source": "https://build.protomaps.com/20261028.pmtiles",
+  "documentation": "https://docs.protomaps.com/basemaps/downloads",
+  "createdAt": "2026-10-28T04:00:00Z",
+  "format": "PMTiles v3 / Protomaps 4.15.2 / MVT",
+  "extractCommand": "pmtiles extract https://build.protomaps.com/20261028.pmtiles world.pmtiles --maxzoom=5",
+  "extractTool": "go-pmtiles v1.31.2",
+  "bytes": 15050873,
+  "sha256": "a2c06d662bf35e8efccdb5492d00390c72bc5bdd19c090f3b29e69baac7f85d9",
+  "license": "ODbL-1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "minZoom": 0,
+  "maxZoom": 5
+}

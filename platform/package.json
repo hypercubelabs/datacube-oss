@@ -1,0 +1,61 @@
+{
+  "name": "@datacube/platform",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "workspaces": [
+    "ml",
+    "contracts-ts",
+    "db",
+    "audit",
+    "identity",
+    "policy",
+    "search",
+    "catalog",
+    "ontology",
+    "actions",
+    "alerts",
+    "automate",
+    "notifications",
+    "storage",
+    "volumes",
+    "telemetry",
+    "settings",
+    "installation",
+    "secrets",
+    "ai/prompts",
+    "ai/router",
+    "ai/memory",
+    "ai/tess",
+    "ai/agents",
+    "ai/studio",
+    "ai/capabilities",
+    "runs",
+    "queries",
+    "notebooks",
+    "functions",
+    "queryhistory",
+    "ingestion",
+    "pipelines",
+    "jobs",
+    "backup",
+    "api",
+    "apps",
+    "dashboards"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:unit": "npm run test:unit --workspaces --if-present",
+    "test:db": "npm run test:db --workspaces --if-present",
+    "contracts:generate": "npm run generate --workspace @datacube/contracts-ts",
+    "contracts:check": "npm run check --workspace @datacube/contracts-ts",
+    "migrate": "npm run migrate --workspace @datacube/db"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "typescript": "5.9.3"
+  }
+}

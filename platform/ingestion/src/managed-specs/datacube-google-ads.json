@@ -1,0 +1,55 @@
+{
+  "specVersion": 1,
+  "id": "databricks-google-ads",
+  "version": "1.0.0",
+  "connector": "managed:databricks-google-ads",
+  "title": "Google Ads",
+  "vendor": "Google",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "custom",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "developer_token",
+        "label": "Developer token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "token",
+        "label": "Access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "googleads.googleapis.com",
+      "oauth2.googleapis.com",
+      "accounts.google.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://developers.google.com/google-ads/api/rest/overview",
+  "baseUrl": null,
+  "headers": [],
+  "unavailable": "Reads use POST with a GAQL query body and a secret developer-token header, which the REST runtime does not send."
+}

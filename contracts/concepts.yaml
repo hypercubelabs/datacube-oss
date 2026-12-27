@@ -1,0 +1,4389 @@
+# Initial local adapter record (ADR-17/18). DAT-17 refines v1 contracts.
+# storage lists today's real state; does not declare convergence as complete.
+# A key belongs to one concept; alias_of is just a view without storage.
+# contract points to the published schema v1; canonical_storage is the proposed destination, without implicit migration.
+version: 1
+baseline: initial
+groups:
+  - fundacao
+  - dados
+  - transformacao
+  - ontologia
+  - acoes
+  - aplicacoes
+  - tess
+  - operacao
+concepts:
+  - id: dataset
+    name: "Table or dataset"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DatasetVersion
+    api: frontend/src/services/catalog.js
+    storage:
+      - tables
+      - catalogs
+      - schemas
+      - volumes
+      - resourceTables
+      - providers
+      - shares
+      - connections
+      - externalLocations
+      - databaseInstances
+    screens:
+      - catalog
+      - discover
+      - sql-editor
+      - genie-agents
+      - alerts
+      - data-ingestion
+      - features
+      - ontology
+      - object
+      - lineage
+      - workflow-lineage
+    inventory_index: 0
+    canonical_storage: dados.datasets
+    canonical_status: proposed
+  - id: dashboard
+    name: Dashboard
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/Application
+    api: frontend/src/services/dashboards.js
+    storage: []
+    screens:
+      - dashboards
+      - object
+      - workshop
+      - quiver
+    alias_of: application
+    inventory_index: 1
+    canonical_storage: aplicacoes.applications
+    canonical_status: proposed
+  - id: application
+    name: "Application"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/Application
+    api: frontend/src/services/dx-sdk.js
+    storage:
+      - appsLocal
+      - dx.modules
+      - dx.analyses
+      - dx.devapps
+      - dx.layouts
+      - dx.ws
+    screens:
+      - marketplace
+      - workshop
+    inventory_index: 2
+    canonical_storage: aplicacoes.applications
+    canonical_status: proposed
+  - id: pipeline
+    name: "Job, pipeline or transformation"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/PipelineVersion
+    api: frontend/src/services/pipelines.js
+    storage:
+      - ingestionPipelines
+      - pipelineDrafts
+      - jobDrafts
+    screens:
+      - jobs-and-pipelines
+      - data-ingestion
+      - visual-data-prep
+      - automate
+    inventory_index: 3
+    canonical_storage: transformacao.pipelines
+    canonical_status: proposed
+  - id: schedule
+    name: Schedule / trigger
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Schedule
+    api: frontend/src/services/jobs-api.js
+    storage:
+      - schedules
+    screens:
+      - jobs-and-pipelines
+      - sql-editor
+      - alerts
+      - data-ingestion
+      - tess
+      - automate
+    inventory_index: 4
+    canonical_storage: fundacao.schedules
+    canonical_status: proposed
+  - id: execution
+    name: "Run and execution log"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Run
+    api: frontend/src/services/runs.js
+    storage:
+      - runs
+      - queryHistory
+      - activity
+      - dx.runs
+      - dx.actionRuns
+      - dx.history
+      - dx.log
+    screens:
+      - jobs-and-pipelines
+      - query-history
+      - runs
+      - aip-logic
+      - agent-studio
+      - experiments
+      - actions
+      - automate
+    inventory_index: 5
+    canonical_storage: fundacao.runs
+    canonical_status: proposed
+  - id: automation
+    name: "Alert or conditional automation"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/Automation
+    api: frontend/src/services/dx-data.js
+    storage:
+      - dx.automations
+    screens:
+      - alerts
+      - automate
+    inventory_index: 6
+    canonical_storage: acoes.automations
+    canonical_status: proposed
+  - id: sql-query
+    name: "SQL query text"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/SavedQuery
+    api: frontend/src/services/queries-api.js
+    storage:
+      - sqlSnippets
+    screens:
+      - sql-editor
+      - queries
+      - dashboards
+      - genie-agents
+      - alerts
+      - query-history
+    inventory_index: 7
+    canonical_storage: transformacao.queries
+    canonical_status: proposed
+  - id: execution-engine
+    name: "SQL engine or interpreter"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/EngineAdapter
+    api: frontend/src/services/sql.js
+    storage: []
+    screens:
+      - sql-editor
+      - dashboards
+      - alerts
+      - visual-data-prep
+      - explorer
+      - quiver
+    inventory_index: 8
+    canonical_storage: fundacao.engines
+    canonical_status: proposed
+  - id: query-history
+    name: "Query history"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Run
+    api: frontend/src/services/runs.js
+    storage: []
+    screens:
+      - compute
+      - sql-editor
+      - dashboards
+      - query-history
+    alias_of: execution
+    inventory_index: 9
+    canonical_storage: fundacao.runs
+    canonical_status: proposed
+  - id: notebook
+    name: "Editable notebook"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/Notebook
+    api: frontend/src/services/authoring.js
+    storage:
+      - authoringDrafts
+    screens:
+      - workspace
+      - sql-editor
+      - queries
+    inventory_index: 10
+    canonical_storage: transformacao.notebooks
+    canonical_status: proposed
+  - id: workspace-file
+    name: "Versioned workspace text file"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/WorkspaceFile
+    api: frontend/src/services/authoring.js
+    storage: []
+    screens: []
+    canonical_storage: fundacao.file_versions
+    canonical_status: proposed
+  - id: notebook-version
+    name: "Immutable notebook content"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/NotebookDocument
+    api: frontend/src/services/authoring.js
+    storage: []
+    screens: []
+    canonical_storage: transformacao.notebook_versions
+    canonical_status: proposed
+  - id: notebook-execution
+    name: "Ordered notebook execution plan"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/NotebookExecution
+    api: frontend/src/services/authoring.js
+    storage: []
+    screens: []
+    canonical_storage: transformacao.notebook_executions
+    canonical_status: proposed
+  - id: file-execution
+    name: "Workspace Python or SQL file execution and private results"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/FileExecution
+    api: frontend/src/services/file-executions.js
+    storage: []
+    screens: []
+    canonical_storage: transformacao.file_executions
+    canonical_status: proposed
+  - id: notebook-output
+    name: "Private output of a notebook attempt"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/NotebookOutput
+    api: frontend/src/services/authoring.js
+    storage: []
+    screens: []
+    canonical_storage: transformacao.notebook_outputs
+    canonical_status: proposed
+  - id: conversation
+    name: "Assistant conversation"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/Conversation
+    api: frontend/src/services/genie-one.js
+    storage:
+      - genieOne
+      - playgroundLocal
+      - dx.sessions
+    screens:
+      - sql-editor
+      - genie-agents
+      - playground
+      - agent-studio
+      - tess
+      - workshop
+    inventory_index: 11
+    canonical_storage: tess.conversations
+    canonical_status: proposed
+  - id: agent
+    name: Agent
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/Agent
+    api: frontend/src/services/dx-agent.js
+    storage:
+      - agentsLocal
+      - dx.agents
+      - dx.functions
+    screens:
+      - genie-agents
+      - agents
+      - agent-studio
+      - ai-gateway
+      - experiments
+      - tess
+    inventory_index: 12
+    canonical_storage: tess.agents
+    canonical_status: proposed
+  - id: logic-function
+    name: "No-code Logic function"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/LogicFunction
+    api: frontend/src/services/logic-api.js
+    storage: []
+    screens:
+      - aip-logic
+    inventory_index: 12
+    canonical_storage: tess.logic_functions
+    canonical_status: implemented
+  - id: tool
+    name: Skill / MCP / connector
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/ToolDefinition
+    api: frontend/src/services/tess-mcp-api.js
+    storage: []
+    screens:
+      - agents
+      - agent-studio
+      - ai-gateway
+      - tess
+    inventory_index: 13
+    canonical_storage: tess.tools
+    canonical_status: proposed
+  - id: model-catalog
+    name: "LLM catalog"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/Model
+    api: frontend/src/services/serving-api.js
+    storage:
+      - gatewayLocal
+    screens:
+      - playground
+      - aip-logic
+      - agent-studio
+      - ai-gateway
+      - models
+    inventory_index: 14
+    literal_patterns:
+      - id_pattern: (?:^|[./_-])(?:gpt|claude|gemini|llama|qwen|gemma|mistral|gte)(?:[0-9./_-]|$)
+    canonical_storage: tess.models
+    canonical_status: proposed
+  - id: model-endpoint
+    name: "Model endpoint"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/ModelEndpoint
+    api: frontend/src/services/serving-api.js
+    storage:
+      - servingLocal
+      - dx.endpoints
+    screens:
+      - playground
+      - aip-logic
+      - ai-gateway
+    inventory_index: 15
+    canonical_storage: tess.endpoints
+    canonical_status: implemented
+  - id: registered-model
+    name: "Registered ML model"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/RegisteredModel
+    api: frontend/src/services/models-api.js
+    storage: []
+    screens: [models]
+    canonical_storage: tess.registered_models
+    canonical_status: implemented
+  - id: registered-model-version
+    name: "Registered ML model version"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/RegisteredModelVersion
+    api: frontend/src/services/models-api.js
+    storage: []
+    screens: [models]
+    canonical_storage: tess.registered_model_versions
+    canonical_status: implemented
+  - id: registered-model-event
+    name: "Model and version activity log"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/RegisteredModelEvent
+    api: frontend/src/services/models-api.js
+    storage: []
+    screens: [models]
+    canonical_storage: tess.registered_model_events
+    canonical_status: implemented
+  - id: registered-model-trace
+    name: "Model version inference trace"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/RegisteredModelTrace
+    api: frontend/src/services/models-api.js
+    storage: []
+    screens: [models]
+    canonical_storage: tess.model_traces
+    canonical_status: implemented
+  - id: registered-model-alias
+    name: "Model version alias"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/RegisteredModel
+    api: frontend/src/services/models-api.js
+    storage: []
+    screens: [models]
+    canonical_storage: tess.registered_model_aliases
+    canonical_status: implemented
+  - id: forecast-run
+    name: "Time series forecast run"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/ForecastRun
+    api: frontend/src/services/experiments-api.js
+    storage: []
+    screens: [experiments]
+    canonical_storage: tess.forecast_runs
+    canonical_status: proposed
+  - id: ml-experiment
+    name: "ML experiment and tracked runs"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TrackingExperiment
+    api: frontend/src/services/experiments.js
+    storage:
+      - experimentsLocal
+      - modelsLocal
+      - featuresLocal
+    screens:
+      - experiments
+      - features
+      - models
+      - ai-gateway
+    inventory_index: 16
+    canonical_storage: tess.experiments
+    canonical_status: implemented
+  - id: document-agent
+    name: "Document processing agent"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/DocumentAgent
+    api: frontend/src/services/document-agents-api.js
+    storage: []
+    screens: [agents]
+    canonical_storage: tess.document_agents
+    canonical_status: implemented
+  - id: document-agent-version
+    name: "Published document agent version"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/DocumentAgentVersion
+    api: frontend/src/services/document-agents-api.js
+    storage: []
+    screens: [agents]
+    canonical_storage: tess.document_agent_versions
+    canonical_status: implemented
+  - id: document-agent-trace
+    name: "Document agent run trace"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/DocumentAgentTrace
+    api: frontend/src/services/document-agents-api.js
+    storage: []
+    screens: [agents, experiments]
+    canonical_storage: tess.document_agent_traces
+    canonical_status: implemented
+  - id: feature-definition
+    name: "Feature definition and serving from real sources"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/FeatureDefinition
+    api: frontend/src/services/features-api.js
+    storage: []
+    screens: [features]
+    canonical_storage: tess.feature_definitions
+    canonical_status: implemented
+  - id: tracking-run
+    name: "Reported ML tracking run"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TrackingRun
+    api: frontend/src/services/experiments-api.js
+    storage: []
+    screens: [experiments]
+    canonical_storage: tess.experiment_runs
+    canonical_status: implemented
+  - id: tracking-metric
+    name: "Reported metric history"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TrackingMetric
+    api: frontend/src/services/experiments-api.js
+    storage: []
+    screens: [experiments]
+    canonical_storage: tess.experiment_metrics
+    canonical_status: implemented
+  - id: tracking-artifact
+    name: "Reference to a published tracking artifact"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TrackingArtifactDetail
+    api: frontend/src/services/experiments-api.js
+    storage: []
+    screens: [experiments]
+    canonical_storage: tess.experiment_artifacts
+    canonical_status: implemented
+  - id: tracking-model-link
+    name: "Model registration from tracking"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TrackingModelLink
+    api: frontend/src/services/experiments-api.js
+    storage: []
+    screens: [experiments]
+    canonical_storage: tess.experiment_model_links
+    canonical_status: implemented
+  - id: evaluation
+    name: "Evaluation"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/UserEvaluationSuite
+    api: frontend/src/services/evaluations-api.js
+    storage: []
+    screens:
+      - aip-logic
+      - agent-studio
+      - ai-gateway
+      - experiments
+    inventory_index: 17
+    canonical_storage: tess.evaluations
+    canonical_status: implemented
+  - id: lineage
+    name: Lineage
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/Lineage
+    api: frontend/src/services/lineage-graph-api.js
+    storage: []
+    screens:
+      - catalog
+      - models
+      - explorer
+      - lineage
+      - workflow-lineage
+    inventory_index: 18
+    canonical_storage: dados.lineage
+    canonical_status: implemented
+  - id: permission
+    name: "Access and sharing permissions"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/PolicyDecision
+    api: frontend/src/services/workspace-access.js
+    storage:
+      - sqlWarehousePermissions
+      - serverlessComputePermissions
+    screens:
+      - home
+      - workspace
+      - recents
+      - catalog
+      - jobs-and-pipelines
+      - compute
+      - discover
+      - marketplace
+      - sql-editor
+      - queries
+      - dashboards
+      - genie-agents
+      - alerts
+      - query-history
+      - runs
+      - data-ingestion
+      - visual-data-prep
+      - playground
+      - agents
+      - aip-logic
+      - agent-studio
+      - ai-gateway
+      - experiments
+      - features
+      - models
+      - settings
+      - search
+      - tess
+      - lakebase
+      - apps
+      - migration-project
+      - query-snippets
+      - ontology
+      - explorer
+      - object
+      - actions
+      - automate
+      - workshop
+      - quiver
+      - vertex
+      - map
+      - lineage
+      - workflow-lineage
+    inventory_index: 19
+    canonical_storage: fundacao.policies
+    canonical_status: proposed
+  - id: workspace-group
+    name: "Workspace identity group"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/WorkspaceGroup
+    api: frontend/src/services/settings.js
+    storage: []
+    screens: []
+    canonical_storage: fundacao.workspace_groups
+    canonical_status: proposed
+  - id: workspace-invitation
+    name: "Workspace invitation"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/WorkspaceInvitation
+    api: frontend/src/services/settings.js
+    storage: []
+    screens: []
+    canonical_storage: fundacao.workspace_invitations
+    canonical_status: proposed
+  - id: workspace-support-access
+    name: "Temporary workspace support access"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/WorkspaceSupportAccess
+    api: frontend/src/services/settings.js
+    storage: []
+    screens: []
+    canonical_storage: fundacao.workspace_support_access
+    canonical_status: proposed
+  - id: identity
+    name: "User and group identity"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Session
+    api: frontend/src/services/settings.js
+    storage: []
+    screens:
+      - home
+      - workspace
+      - recents
+      - catalog
+      - jobs-and-pipelines
+      - compute
+      - discover
+      - marketplace
+      - sql-editor
+      - queries
+      - dashboards
+      - genie-agents
+      - alerts
+      - query-history
+      - runs
+      - data-ingestion
+      - visual-data-prep
+      - playground
+      - agents
+      - aip-logic
+      - agent-studio
+      - ai-gateway
+      - experiments
+      - features
+      - models
+      - settings
+      - search
+      - tess
+      - lakebase
+      - apps
+      - migration-project
+      - query-snippets
+      - ontology
+      - explorer
+      - object
+      - actions
+      - automate
+      - workshop
+      - quiver
+      - vertex
+      - map
+      - lineage
+      - workflow-lineage
+    inventory_index: 20
+    canonical_storage: fundacao.memberships
+    canonical_status: proposed
+  - id: search
+    name: Search
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/SearchPage
+    api: frontend/src/services/search.js
+    storage: []
+    screens:
+      - workspace
+      - catalog
+      - discover
+      - marketplace
+      - aip-logic
+      - explorer
+    inventory_index: 21
+    canonical_storage: fundacao.search_index
+    canonical_status: proposed
+  - id: favorites-recents
+    name: Favorites and recent items
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/FavoritesRecents
+    api: frontend/src/services/recents.js
+    storage:
+      - favorites
+      - recents
+    screens:
+      - workspace
+      - recents
+      - object
+    inventory_index: 22
+    canonical_storage: fundacao.user_activity
+    canonical_status: proposed
+  - id: discovery
+    name: Discovery (Discover and Marketplace)
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/Discovery
+    api: frontend/src/services/discover-api.js
+    storage:
+      - discover
+      - marketplace
+    screens:
+      - discover
+      - marketplace
+    inventory_index: 23
+    canonical_storage: dados.discovery
+    canonical_status: proposed
+  - id: compute
+    name: Compute / SQL Warehouses
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/ComputePool
+    api: frontend/src/services/compute.js
+    storage: []
+    screens:
+      - compute
+    inventory_index: 24
+    canonical_storage: fundacao.compute_pools
+    canonical_status: proposed
+  - id: compute-process
+    name: "Single-use compute process"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/ComputePool
+    api: frontend/src/services/compute-pools-api.js
+    storage: []
+    screens: []
+    canonical_storage: fundacao.compute_processes
+    canonical_status: proposed
+  - id: lakebase
+    name: Datacube Database
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/LakebaseProject
+    api: frontend/src/services/lakebase.js
+    storage:
+      - lakebase
+      - lakebaseProjectsLocal
+      - lakebaseProjects
+      - lakebaseBranches
+      - lakebaseDatabases
+    screens: []
+    inventory_index: 25
+    canonical_storage: dados.lakebase_projects
+    canonical_status: proposed
+  - id: hosted-app
+    name: "Hosted app with its own service identity and an isolated container without network access"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/HostedApp
+    api: frontend/src/services/hosted-apps.js
+    storage: []
+    screens: []
+    canonical_storage: aplicacoes.hosted_apps
+    canonical_status: proposed
+  - id: version
+    name: Versions and branches
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Version
+    api: frontend/src/services/resources.js
+    storage:
+      - dx.branch
+      - dx.branches
+      - dx.proposals
+    screens:
+      - workspace
+      - aip-logic
+      - ontology
+      - automate
+    inventory_index: 26
+    canonical_storage: fundacao.versions
+    canonical_status: proposed
+  - id: ontology-object
+    name: "Ontology object, type and action"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ObjectTypeVersion
+    api: frontend/src/services/dx-data.js
+    storage:
+      - dx.model
+      - dx.objects
+      - dx.orders
+      - dx.lanes
+      - dx.explorations
+      - dx.comments
+      - dx.expFolders
+    screens:
+      - ontology
+      - explorer
+      - object
+      - actions
+      - workshop
+      - quiver
+      - vertex
+      - map
+      - lineage
+    inventory_index: 27
+    canonical_storage: ontologia.objects # DAT-108: includes action_origin for persistent local edits.
+    canonical_status: proposed
+  - id: graph-view
+    name: Graph component
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/GraphView
+    api: frontend/src/services/apps-api.js
+    storage:
+      - dx.map
+      - dx.vertex
+    screens:
+      - ontology
+      - explorer
+      - quiver
+      - vertex
+      - lineage
+      - workflow-lineage
+    inventory_index: 28
+    canonical_storage: aplicacoes.graph_views
+    canonical_status: proposed
+  - id: preferences
+    name: "Preferences and configuration"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Preferences
+    api: frontend/src/services/settings.js
+    storage:
+      - preferences
+      - homePreferences
+      - homeFeedback
+      - dx.lineage
+      - localStorage:databricks.profile.local.v1
+      - localStorage:datacube.panelWidths.v1
+    screens:
+      - sql-editor
+      - lineage
+    inventory_index: 29
+    canonical_storage: fundacao.preferences
+    canonical_status: proposed
+  - id: workspace-settings
+    name: "Workspace settings"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/WorkspaceSettings
+    api: frontend/src/services/settings.js
+    storage: []
+    screens: []
+    inventory_index: 46
+    canonical_storage: fundacao.workspace_settings
+    canonical_status: proposed
+  - id: idea
+    name: "Workspace ideas portal"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Idea
+    api: frontend/src/services/ideas-api.js
+    storage: []
+    screens:
+      - ideas
+    canonical_storage: fundacao.ideas
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/ideas.ts
+    note: "DAT-248 (E6-20, SET-19). Users submit, vote and filter ideas. Administrators change their status. Settings controls availability and votes are recorded separately."
+  - id: migration-project
+    name: "Migration project"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/SqlMigrationProject
+    api: frontend/src/services/migration-projects.js
+    backend_api: platform/api/src/modules/migration-projects.ts
+    storage:
+      - migrationProjectDrafts
+      - migrationProjectDraftEpochs
+      - migrations
+    screens: []
+    inventory_index: 30
+    canonical_storage: dados.migrations
+    canonical_status: implemented
+  - id: migration-source
+    name: "Private SQL source of a migration project"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/SqlMigrationSource
+    api: frontend/src/services/migration-api.js
+    backend_api: platform/api/src/modules/migration-projects.ts
+    storage: []
+    screens: []
+    canonical_storage: dados.migration_sources
+    canonical_status: implemented
+  - id: migration-analysis
+    name: "Static analysis of SQL sources"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/SqlMigrationReport
+    api: frontend/src/services/migration-api.js
+    backend_api: platform/api/src/modules/migration-projects.ts
+    storage: []
+    screens: []
+    canonical_storage: dados.migration_analyses
+    canonical_status: implemented
+  - id: workspace-asset
+    name: "Workspace asset or folder"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/WorkspaceAsset
+    api: frontend/src/services/resources.js
+    storage:
+      - resources
+      - folders
+    screens:
+      - home
+      - workspace
+      - search
+    canonical_storage: fundacao.assets
+    canonical_status: proposed
+    backend_api: platform/catalog/src/workspace.ts
+    note: "DAT-57. Workspace tree with user home folders, shared items and query files. Tombstones and inherited read/write permissions apply to workspace items. SQL and versions belong to query resources."
+  - id: local-document
+    name: "Local adapter envelope"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/LocalDocument
+    api: frontend/src/services/resources.js
+    storage:
+      - version
+      - dx
+      - dx.v
+      - localStorage:databricks.local.v1
+    screens: []
+    canonical_storage: localStorage:databricks.local.v1
+    canonical_status: proposed
+  - id: distribution
+    name: "Installation, backup, licensing and releases"
+    group: operacao
+    contract: v1/datacube.schema.json#/$defs/Installation
+    api: frontend/src/services/settings.js
+    storage: []
+    screens: []
+    canonical_storage: operacao.installations
+    canonical_status: proposed
+routes:
+  - path: governance/data-quality-monitoring
+    group: dados
+    concepts:
+      - permission
+      - identity
+  - path: home
+    group: fundacao
+    concepts:
+      - permission
+      - identity
+      - workspace-asset
+  - path: workspace
+    group: fundacao
+    concepts:
+      - notebook
+      - permission
+      - identity
+      - search
+      - favorites-recents
+      - version
+      - workspace-asset
+  - path: recents
+    group: fundacao
+    concepts:
+      - permission
+      - identity
+      - favorites-recents
+  - path: catalog
+    group: dados
+    concepts:
+      - dataset
+      - lineage
+      - permission
+      - identity
+      - search
+  - path: data-classification
+    group: dados
+    concepts:
+      - dataset
+      - permission
+      - identity
+  - path: jobs-and-pipelines
+    group: transformacao
+    concepts:
+      - pipeline
+      - schedule
+      - execution
+      - permission
+      - identity
+  - path: compute
+    group: fundacao
+    concepts:
+      - query-history
+      - permission
+      - identity
+      - compute
+  - path: discover
+    group: dados
+    concepts:
+      - dataset
+      - permission
+      - identity
+      - search
+      - discovery
+  - path: marketplace
+    group: dados
+    concepts:
+      - application
+      - permission
+      - identity
+      - search
+      - discovery
+  - path: sql-editor
+    group: transformacao
+    concepts:
+      - dataset
+      - schedule
+      - sql-query
+      - execution-engine
+      - query-history
+      - notebook
+      - conversation
+      - permission
+      - identity
+      - preferences
+  - path: queries
+    group: transformacao
+    concepts:
+      - sql-query
+      - notebook
+      - permission
+      - identity
+  - path: dashboards
+    group: aplicacoes
+    concepts:
+      - dashboard
+      - sql-query
+      - execution-engine
+      - query-history
+      - permission
+      - identity
+  - path: genie-agents
+    group: tess
+    concepts:
+      - dataset
+      - sql-query
+      - conversation
+      - agent
+      - permission
+      - identity
+  - path: alerts
+    group: acoes
+    concepts:
+      - dataset
+      - schedule
+      - automation
+      - sql-query
+      - execution-engine
+      - permission
+      - identity
+  - path: query-history
+    group: transformacao
+    concepts:
+      - execution
+      - sql-query
+      - query-history
+      - permission
+      - identity
+  - path: runs
+    group: fundacao
+    concepts:
+      - execution
+      - permission
+      - identity
+  - path: data-ingestion
+    group: dados
+    concepts:
+      - dataset
+      - pipeline
+      - schedule
+      - permission
+      - identity
+  - path: visual-data-prep
+    group: transformacao
+    concepts:
+      - pipeline
+      - execution-engine
+      - permission
+      - identity
+  - path: playground
+    group: tess
+    concepts:
+      - conversation
+      - model-catalog
+      - model-endpoint
+      - permission
+      - identity
+  - path: agents
+    group: tess
+    concepts:
+      - document-agent
+      - document-agent-version
+      - document-agent-trace
+      - agent
+      - tool
+      - permission
+      - identity
+  - path: aip-logic
+    group: tess
+    concepts:
+      - logic-function
+      - execution
+      - model-catalog
+      - model-endpoint
+      - evaluation
+      - permission
+      - identity
+      - search
+      - version
+  - path: agent-studio
+    group: tess
+    concepts:
+      - execution
+      - conversation
+      - agent
+      - tool
+      - model-catalog
+      - evaluation
+      - permission
+      - identity
+  - path: ai-gateway
+    group: tess
+    concepts:
+      - ml-experiment
+      - agent
+      - tool
+      - model-catalog
+      - model-endpoint
+      - evaluation
+      - permission
+      - identity
+  - path: experiments
+    group: tess
+    concepts:
+      - forecast-run
+      - tracking-run
+      - tracking-metric
+      - tracking-artifact
+      - tracking-model-link
+      - execution
+      - agent
+      - ml-experiment
+      - document-agent-trace
+      - evaluation
+      - permission
+      - identity
+  - path: features
+    group: tess
+    concepts:
+      - feature-definition
+      - dataset
+      - ml-experiment
+      - permission
+      - identity
+  - path: models
+    group: tess
+    concepts:
+      - registered-model
+      - registered-model-version
+      - registered-model-trace
+      - registered-model-event
+      - registered-model-alias
+      - model-catalog
+      - ml-experiment
+      - lineage
+      - permission
+      - identity
+  - path: settings
+    group: fundacao
+    concepts:
+      - permission
+      - identity
+  - path: ideas
+    group: fundacao
+    concepts:
+      - idea
+      - permission
+      - identity
+  - path: search
+    group: fundacao
+    concepts:
+      - permission
+      - identity
+      - workspace-asset
+  - path: tess
+    group: tess
+    concepts:
+      - schedule
+      - conversation
+      - agent
+      - tool
+      - permission
+      - identity
+  - path: lakebase
+    group: dados
+    concepts:
+      - permission
+      - identity
+  - path: apps
+    group: aplicacoes
+    concepts:
+      - permission
+      - identity
+  - path: migration-project
+    group: dados
+    concepts:
+      - permission
+      - identity
+  - path: query-snippets
+    group: transformacao
+    concepts:
+      - permission
+      - identity
+  - path: ontology
+    group: ontologia
+    concepts:
+      - dataset
+      - permission
+      - identity
+      - version
+      - ontology-object
+      - graph-view
+  - path: explorer
+    group: ontologia
+    concepts:
+      - execution-engine
+      - lineage
+      - permission
+      - identity
+      - search
+      - ontology-object
+      - graph-view
+  - path: object
+    group: ontologia
+    concepts:
+      - dataset
+      - dashboard
+      - permission
+      - identity
+      - favorites-recents
+      - ontology-object
+  - path: actions
+    group: acoes
+    concepts:
+      - execution
+      - permission
+      - identity
+      - ontology-object
+  - path: approvals
+    group: acoes
+    concepts:
+      - execution
+      - permission
+      - identity
+  - path: automate
+    group: acoes
+    concepts:
+      - pipeline
+      - schedule
+      - execution
+      - automation
+      - permission
+      - identity
+      - version
+  - path: workshop
+    group: aplicacoes
+    concepts:
+      - dashboard
+      - application
+      - conversation
+      - permission
+      - identity
+      - ontology-object
+  - path: quiver
+    group: aplicacoes
+    concepts:
+      - dashboard
+      - execution-engine
+      - permission
+      - identity
+      - ontology-object
+      - graph-view
+  - path: vertex
+    group: ontologia
+    concepts:
+      - permission
+      - identity
+      - ontology-object
+      - graph-view
+  - path: map
+    group: ontologia
+    concepts:
+      - permission
+      - identity
+      - ontology-object
+  - path: lineage
+    group: transformacao
+    concepts:
+      - dataset
+      - lineage
+      - permission
+      - identity
+      - ontology-object
+      - graph-view
+      - preferences
+  - path: workflow-lineage
+    group: transformacao
+    concepts:
+      - dataset
+      - lineage
+      - permission
+      - identity
+      - graph-view
+
+v1_concepts:
+  - id: hosted-app-resource
+    name: "Resource linked to a hosted app service identity"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/HostedAppResource
+    canonical_storage: aplicacoes.hosted_app_resources
+    canonical_status: proposed
+  - id: hosted-app-resource-run
+    name: "Link between an app resource and its canonical run for cancellation and recovery"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/HostedAppResource
+    canonical_storage: aplicacoes.hosted_app_resource_runs
+    canonical_status: proposed
+  - id: hosted-app-volume-upload
+    name: "Link between an app and its canonical volume upload"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/HostedAppResource
+    canonical_storage: aplicacoes.hosted_app_volume_uploads
+    canonical_status: proposed
+  - id: hosted-app-user-consent
+    name: "User consent for a hosted app"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/HostedAppUserAuthorization
+    canonical_storage: aplicacoes.hosted_app_user_consents
+    canonical_status: proposed
+  - id: hosted-app-user-token
+    name: "Hosted app user token"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/HostedAppUserAuthorization
+    canonical_storage: aplicacoes.hosted_app_user_tokens
+    canonical_status: proposed
+  - id: hosted-app-deployment
+    name: "Hosted app deployment"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/HostedAppDeployment
+    canonical_storage: aplicacoes.hosted_app_deployments
+    canonical_status: proposed
+  - id: hosted-app-log
+    name: "Hosted app logs"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/HostedAppLogLine
+    canonical_storage: aplicacoes.hosted_app_logs
+    canonical_status: proposed
+  - id: query-snippet
+    name: "Reusable SQL snippet"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/QuerySnippet
+    api: frontend/src/services/query-snippets.js
+    canonical_storage: transformacao.query_snippets
+    canonical_status: implemented
+  - id: vector-probe
+    name: "Internal pgvector validation without a product API"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/VectorProbe
+    canonical_storage: tess.vector_probes
+    canonical_status: proposed
+  - id: conversation-message
+    name: "Conversation message"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/ConversationMessage
+    canonical_storage: tess.conversation_messages
+    canonical_status: proposed
+  - id: conversation-context-summary
+    name: "Conversation context summary"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/ConversationContextSummary
+    canonical_storage: tess.conversation_summaries
+    canonical_status: proposed
+  - id: message-feedback
+    name: "Message feedback"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/ConversationMessage
+    canonical_storage: tess.message_feedback
+    canonical_status: proposed
+  - id: agent-benchmark
+    name: "Agent benchmark"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessAgentBenchmarkCase
+    canonical_storage: tess.agent_benchmark_cases
+    canonical_status: proposed
+  - id: agent-benchmark-run
+    name: "Agent benchmark run"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessAgentBenchmarkEvaluation
+    canonical_storage: tess.agent_benchmark_runs
+    canonical_status: proposed
+  - id: platform-setting
+    name: "Platform setting"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/WorkspaceSettings
+    canonical_storage: fundacao.platform_settings
+    canonical_status: proposed
+  - id: platform-setting-history
+    name: "Platform setting history"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/WorkspaceSettings
+    canonical_storage: fundacao.platform_settings_history
+    canonical_status: proposed
+  - id: installation-admin
+    name: "Installation administrator"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/WorkspaceSettings
+    canonical_storage: fundacao.installation_admins
+    canonical_status: proposed
+  - id: workspace-registry
+    name: "Workspace registry"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/WorkspaceSettings
+    api: platform/api/src/modules/account.ts
+    canonical_storage: fundacao.workspaces
+    canonical_status: proposed
+  - id: account-feature
+    name: "Account feature"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/AccountFeatures
+    api: platform/api/src/modules/account.ts
+    canonical_storage: fundacao.account_features
+    canonical_status: proposed
+  - id: account-feature-history
+    name: "Account feature history"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/AccountFeatureHistory
+    api: platform/api/src/modules/account.ts
+    canonical_storage: fundacao.account_feature_history
+    canonical_status: proposed
+  - id: marketplace-admin
+    name: "Marketplace administrator"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/AccountRoleAssignment
+    api: platform/api/src/modules/account.ts
+    canonical_storage: fundacao.marketplace_admins
+    canonical_status: proposed
+  - id: open-sharing-share
+    name: "Open Sharing share"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingShare
+    api: platform/catalog/src/open-sharing.ts
+    canonical_storage: dados.open_shares
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/open-sharing.ts
+  - id: open-sharing-recipient
+    name: "Open Sharing recipient"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingRecipient
+    api: platform/catalog/src/open-sharing.ts
+    canonical_storage: dados.open_share_recipients
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/open-sharing.ts
+  - id: open-sharing-asset
+    name: "Shared asset"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingAssetRequest
+    api: platform/catalog/src/open-sharing-delivery.ts
+    canonical_storage: dados.open_share_assets
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/open-sharing.ts
+  - id: open-sharing-activation
+    name: "Recipient activation"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingActivation
+    api: platform/catalog/src/open-sharing-activation.ts
+    canonical_storage: dados.open_share_recipient_activations
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/open-sharing-activation.ts
+  - id: open-sharing-notebook-snapshot
+    name: "Shared notebook snapshot"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/OpenSharingNotebookPreview
+    api: platform/notebooks/src/open-sharing.ts
+    canonical_storage: transformacao.open_notebook_snapshots
+    canonical_status: proposed
+  - id: open-sharing-notebook
+    name: "Shared notebook"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingShare
+    api: platform/catalog/src/open-sharing-notebooks.ts
+    canonical_storage: dados.open_share_notebooks
+    canonical_status: proposed
+  - id: open-sharing-volume
+    name: "Shared volume"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingVolumeMember
+    api: platform/catalog/src/open-sharing-volumes.ts
+    canonical_storage: dados.open_share_volumes
+    canonical_status: proposed
+  - id: open-sharing-model
+    name: "Shared model"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingModelMember
+    api: platform/catalog/src/open-sharing-models.ts
+    canonical_storage: dados.open_share_models
+    canonical_status: proposed
+  - id: open-sharing-oidc-policy
+    name: "Open Sharing OIDC policy"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingOidcPolicy
+    api: platform/catalog/src/open-sharing-oidc.ts
+    canonical_storage: dados.open_share_recipient_oidc
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/open-sharing-oidc.ts
+  - id: open-sharing-provider
+    name: "Open Sharing provider"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingProvider
+    api: platform/catalog/src/open-sharing-providers.ts
+    canonical_storage: dados.open_sharing_providers
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/open-sharing-providers.ts
+  - id: open-sharing-catalog
+    name: "Open Sharing catalog"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingCatalog
+    api: platform/api/src/open-sharing-catalogs.ts
+    canonical_storage: dados.open_sharing_catalogs
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/open-sharing-catalogs.ts
+  - id: open-sharing-table
+    name: "Shared table"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingTable
+    api: platform/catalog/src/open-sharing-tables.ts
+    canonical_storage: dados.open_sharing_tables
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/open-sharing-catalogs.ts
+  - id: open-sharing-assignment
+    name: "Share assignment"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingDelivery
+    canonical_storage: dados.open_share_assignments
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/open-sharing.ts
+  - id: open-sharing-grant
+    name: "Access grant on a share"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingDelivery
+    canonical_storage: dados.open_share_grants
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/open-sharing.ts
+  - id: open-sharing-binding
+    name: "Share binding"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/OpenSharingDelivery
+    canonical_storage: dados.open_share_catalog_bindings
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/open-sharing.ts
+  - id: marketplace-provider
+    name: "Marketplace provider"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/MarketplaceProvider
+    api: frontend/src/services/marketplace.js
+    canonical_storage: dados.marketplace_providers
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/marketplace.ts
+  - id: marketplace-listing
+    name: "Marketplace listing"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/MarketplaceListing
+    api: frontend/src/services/marketplace.js
+    canonical_storage: dados.marketplace_listings
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/marketplace.ts
+  - id: marketplace-access
+    name: "Marketplace access request"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/MarketplaceAccess
+    api: frontend/src/services/marketplace-access.js
+    canonical_storage: dados.marketplace_access
+    canonical_status: proposed
+    backend_api: platform/api/src/modules/marketplace.ts
+  - id: marketplace-grant
+    name: "Marketplace grant"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/MarketplaceGrant
+    api: platform/api/src/marketplace/access.ts
+    canonical_storage: dados.marketplace_grants
+    canonical_status: proposed
+  - id: evaluation-run
+    name: "Evaluation run"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/UserEvaluationRun
+    canonical_storage: tess.evaluation_runs
+    canonical_status: implemented
+  - id: evaluation-case-run
+    name: "Evaluation case execution"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/UserEvaluationCaseResult
+    canonical_storage: tess.evaluation_case_runs
+    canonical_status: implemented
+  - id: logic-version
+    name: "Logic function version"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/LogicVersion
+    canonical_storage: tess.logic_versions
+    canonical_status: implemented
+  - id: logic-run
+    name: "Logic function execution"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/LogicRun
+    canonical_storage: tess.logic_runs
+    canonical_status: implemented
+  - id: runtime-version
+    name: "Runtime version"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/RuntimeVersion
+    canonical_storage: fundacao.runtime_versions
+    canonical_status: proposed
+  - id: runtime-binding
+    name: "Runtime binding"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/RuntimeBinding
+    canonical_storage: fundacao.runtime_bindings
+    canonical_status: proposed
+  - id: data-policy
+    name: "Data access policy"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DataPolicy
+    canonical_storage: dados.data_policies
+    canonical_status: proposed
+  - id: data-classification
+    name: "Data classification"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DataClassificationConfig
+    canonical_storage: dados.data_classification_configs
+    canonical_status: proposed
+  - id: data-classification-detection
+    name: "Data classification detection"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DataClassificationDetection
+    canonical_storage: dados.data_classification_detections
+    canonical_status: proposed
+  - id: data-classification-auto-tagging
+    name: "Automatic tagging by classification"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DataClassificationAutoTagging
+    canonical_storage: dados.data_classification_auto_tagging
+    canonical_status: proposed
+  - id: data-classification-scan
+    name: "Data classification scan"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DataClassificationScan
+    canonical_storage: dados.data_classification_scans
+    canonical_status: proposed
+  - id: data-classifier
+    name: Custom classifiers
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DataClassifier
+    canonical_storage: dados.data_classifiers
+    canonical_status: proposed
+  - id: marking-category
+    name: "Marking category"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/MarkingCategory
+    canonical_storage: dados.marking_categories
+    canonical_status: proposed
+  - id: marking
+    name: "Marking"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/Marking
+    canonical_storage: dados.markings
+    canonical_status: proposed
+  - id: marking-member
+    name: "Marking membership"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/MarkingMemberRequest
+    canonical_storage: dados.marking_members
+    canonical_status: proposed
+  - id: resource-marking
+    name: "Resource marking"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ResourceMarking
+    canonical_storage: dados.resource_markings
+    canonical_status: proposed
+  - id: resource-marking-removal
+    name: "Marking removal"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/MarkingRemoveRequest
+    canonical_storage: dados.resource_marking_removals
+    canonical_status: proposed
+  - id: checkpoint-rule
+    name: "Checkpoint rule"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CheckpointRule
+    canonical_storage: dados.checkpoint_rules
+    canonical_status: proposed
+  - id: checkpoint-justification
+    name: "Checkpoint justification"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/Justification
+    canonical_storage: dados.checkpoint_justifications
+    canonical_status: proposed
+  - id: governed-tag
+    name: Governed tags
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/GovernedTag
+    canonical_storage: dados.governed_tags
+    canonical_status: proposed
+  - id: catalog-function
+    name: "Catalog function"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/Function
+    canonical_storage: dados.function_names
+    canonical_status: proposed
+  - id: tag-automation
+    name: Tag Automations
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/TagAutomation
+    canonical_storage: dados.tag_automations
+    canonical_status: proposed
+  - id: tag-automation-run
+    name: "Tag automation run"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/TagAutomationRun
+    canonical_storage: dados.tag_automation_runs
+    canonical_status: proposed
+  - id: group-nesting
+    name: "Nested group membership"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/GroupNesting
+    canonical_storage: dados.group_nesting
+    canonical_status: proposed
+  - id: policy-epoch
+    name: "Policy revision counter"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/PolicyDecision
+    canonical_storage: fundacao.policy_epochs
+    canonical_status: proposed
+
+  - id: object-metadata
+    name: "Object metadata"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/ObjectTags
+    api: platform/api/src/modules/object-metadata.ts
+    storage: []
+    screens: []
+    canonical_storage: fundacao.object_metadata
+    canonical_status: proposed
+
+
+  - id: feedback
+    name: "Feedback"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Feedback
+    canonical_storage: fundacao.feedback
+    canonical_status: proposed
+  - id: idea-vote
+    name: "Idea vote"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Idea
+    canonical_storage: fundacao.idea_votes
+    canonical_status: proposed
+  - id: scheduled-job
+    name: "Scheduled job"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/Job
+    canonical_storage: jobs.jobs
+    canonical_status: proposed
+  - id: scheduled-job-run
+    name: "Scheduled job run"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/JobRun
+    canonical_storage: jobs.job_runs
+    canonical_status: proposed
+  - id: scheduled-job-task-attempt
+    name: "Job task attempt"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/JobRunTask
+    canonical_storage: jobs.task_attempts
+    canonical_status: proposed
+  - id: scheduled-job-repair
+    name: "Job repair"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/JobRunRepairRequest
+    canonical_storage: jobs.run_repairs
+    canonical_status: proposed
+  - id: declarative-pipeline
+    name: "Declarative pipeline"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/DeclarativePipeline
+    canonical_storage: transformacao.declarative_pipelines
+    canonical_status: proposed
+  - id: declarative-update
+    name: "Declarative update"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/DeclarativeUpdate
+    canonical_storage: transformacao.declarative_updates
+    canonical_status: proposed
+  - id: pipeline-execution
+    name: "Pipeline execution"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/PipelineExecution
+    canonical_storage: transformacao.pipeline_executions
+    canonical_status: proposed
+  - id: database-connection
+    name: "Database connection"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DatabaseConnection
+    canonical_storage: dados.database_connections
+    canonical_status: proposed
+  - id: database-ingestion
+    name: "Database ingestion"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DatabaseOperation
+    canonical_storage: dados.database_operations
+    canonical_status: proposed
+  - id: database-schedule
+    name: "Database ingestion schedule"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DatabaseSchedule
+    canonical_storage: dados.database_schedules
+    canonical_status: proposed
+  - id: foreign-catalog
+    name: Foreign catalog (Warehouse Federation)
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ForeignCatalog
+    canonical_storage: dados.foreign_catalogs
+    canonical_status: proposed
+  - id: foreign-table
+    name: "Foreign table"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ForeignTable
+    canonical_storage: dados.foreign_tables
+    canonical_status: proposed
+  - id: partner-connection
+    name: "Partner connection"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/PartnerConnection
+    canonical_storage: dados.partner_connections
+    canonical_status: proposed
+  - id: odata-connection
+    name: "OData connection"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ODataConnection
+    canonical_storage: dados.odata_connections
+    canonical_status: proposed
+  - id: odata-ingestion
+    name: "OData ingestion"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ODataOperation
+    canonical_storage: dados.odata_operations
+    canonical_status: proposed
+  - id: odata-schedule
+    name: "OData ingestion schedule"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ODataSchedule
+    canonical_storage: dados.odata_schedules
+    canonical_status: proposed
+  - id: custom-connector
+    name: "Custom connector"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CustomConnector
+    canonical_storage: dados.custom_connector_definitions
+    canonical_status: proposed
+  - id: custom-connection
+    name: "Custom connection"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CustomConnection
+    canonical_storage: dados.custom_connections
+    canonical_status: proposed
+  - id: ai-usage-connection
+    name: "AI usage connection"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/AiUsageConnection
+    canonical_storage: dados.ai_usage_connections
+    canonical_status: proposed
+  - id: managed-oauth-connection
+    name: "Managed OAuth connection"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ManagedOAuthStatus
+    canonical_storage: dados.managed_oauth_connections
+    canonical_status: proposed
+  - id: managed-oauth-flow
+    name: "Managed OAuth flow"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ManagedOAuthStart
+    canonical_storage: dados.managed_oauth_flows
+    canonical_status: proposed
+  - id: custom-ingestion
+    name: "Custom ingestion"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CustomOperation
+    canonical_storage: dados.custom_operations
+    canonical_status: proposed
+  - id: custom-schedule
+    name: "Custom ingestion schedule"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CustomSchedule
+    canonical_storage: dados.custom_schedules
+    canonical_status: proposed
+  - id: storage-credential
+    name: "Storage credential"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/StorageCredential
+    canonical_storage: dados.storage_credentials
+    canonical_status: proposed
+  - id: external-location
+    name: "External location"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ExternalLocation
+    canonical_storage: dados.external_locations
+    canonical_status: proposed
+  - id: catalog-secret
+    name: "Catalog secret"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CatalogSecret
+    canonical_storage: dados.catalog_secrets
+    canonical_status: proposed
+  - id: skill
+    name: "Skill"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/Skill
+    canonical_storage: dados.skills
+    canonical_status: proposed
+  - id: skill-file
+    name: "Skill file"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/SkillFileContent
+    canonical_storage: dados.skill_files
+    canonical_status: proposed
+  - id: secret-scope
+    name: "Secret scope"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/SecretScope
+    canonical_storage: dados.secret_scopes
+    canonical_status: proposed
+  - id: secret-scope-key
+    name: "Key in a secret scope"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/SecretScopeKey
+    canonical_storage: dados.secret_scope_keys
+    canonical_status: proposed
+  - id: clean-room
+    name: "Clean room"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoom
+    canonical_storage: dados.clean_rooms
+    canonical_status: proposed
+  - id: clean-room-collaborator
+    name: "Clean room collaborator"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoomCollaborator
+    canonical_storage: dados.clean_room_collaborators
+    canonical_status: proposed
+  - id: clean-room-asset
+    name: "Clean room asset"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoomAsset
+    canonical_storage: dados.clean_room_assets
+    canonical_status: proposed
+  - id: clean-room-asset-source
+    name: "Clean room asset source"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoomAssetSource
+    canonical_storage: dados.clean_room_asset_sources
+    canonical_status: proposed
+  - id: clean-room-event
+    name: "Clean room event"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoomEvent
+    canonical_storage: dados.clean_room_events
+    canonical_status: proposed
+  - id: clean-room-directory
+    name: "Clean room directory"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoomContext
+    canonical_storage: dados.clean_room_directory
+    canonical_status: proposed
+  - id: clean-room-notebook
+    name: "Clean room notebook"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoomNotebook
+    canonical_storage: dados.clean_room_notebooks
+    canonical_status: proposed
+  - id: clean-room-notebook-version
+    name: "Clean room notebook version"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoomNotebookVersion
+    canonical_storage: dados.clean_room_notebook_versions
+    canonical_status: proposed
+  - id: clean-room-notebook-review
+    name: "Clean room notebook review"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoomNotebookReview
+    canonical_storage: dados.clean_room_notebook_reviews
+    canonical_status: proposed
+  - id: clean-room-auto-approval
+    name: "Automatic approval in a clean room"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoomAutoApproval
+    canonical_storage: dados.clean_room_auto_approvals
+    canonical_status: proposed
+  - id: clean-room-run
+    name: "Clean room run"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoomRun
+    canonical_storage: dados.clean_room_runs
+    canonical_status: proposed
+  - id: clean-room-run-asset
+    name: "Asset used by a clean room run"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoomRunAsset
+    canonical_storage: dados.clean_room_run_assets
+    canonical_status: proposed
+  - id: clean-room-run-output
+    name: "Output of a clean room run"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CleanRoomRunOutput
+    canonical_storage: dados.clean_room_run_outputs
+    canonical_status: proposed
+  - id: git-folder
+    name: "Git folder"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/GitFolder
+    canonical_storage: fundacao.git_folders
+    canonical_status: proposed
+  - id: git-credential
+    name: "Git credential"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/GitCredential
+    canonical_storage: fundacao.git_credentials
+    canonical_status: proposed
+  - id: bundle-deployment
+    name: "Bundle deployment"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/BundleDeployment
+    canonical_storage: fundacao.bundle_deployments
+    canonical_status: proposed
+  - id: metastore
+    name: "Metastore"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/Metastore
+    canonical_storage: dados.metastores
+    canonical_status: proposed
+  - id: external-metadata
+    name: "External metadata"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ExternalMetadata
+    canonical_storage: dados.external_metadata
+    canonical_status: proposed
+  - id: external-lineage
+    name: "External lineage"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ExternalLineage
+    canonical_storage: dados.external_lineage
+    canonical_status: proposed
+  - id: external-volume-operation
+    name: "External volume operation"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ExternalVolumeOperation
+    canonical_storage: dados.external_volume_operations
+    canonical_status: proposed
+  - id: search-index-generation
+    name: "Search index generation"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/SearchPage
+    canonical_storage: fundacao.search_index_generations
+    canonical_status: proposed
+  - id: discover-domain
+    name: "Discover domain"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DiscoverDomainItem
+    canonical_storage: dados.discover_domains
+    canonical_status: proposed
+  - id: discover-settings
+    name: "Discover settings"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DiscoverSettings
+    canonical_storage: dados.discover_settings
+    canonical_status: proposed
+  - id: discover-knowledge-page
+    name: "Discover knowledge page"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DiscoverKnowledgePage
+    canonical_storage: dados.discover_pages
+    canonical_status: proposed
+  - id: data-classification-settings
+    name: "Data classification settings"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DataClassificationSettings
+    canonical_storage: dados.data_classification_settings
+    canonical_status: proposed
+  - id: object-storage-connection
+    name: "Object storage connection"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ObjectStorageConnection
+    canonical_storage: dados.object_storage_connections
+    canonical_status: proposed
+  - id: object-storage-operation
+    name: "Object storage operation"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ObjectStorageOperation
+    canonical_storage: dados.object_storage_operations
+    canonical_status: proposed
+  - id: object-storage-ingestion
+    name: "Object storage ingestion"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ObjectStorageIngestion
+    canonical_storage: dados.object_storage_ingestions
+    canonical_status: proposed
+  - id: object-storage-schedule
+    name: "Object storage ingestion schedule"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ObjectStorageSchedule
+    canonical_storage: dados.object_storage_schedules
+    canonical_status: proposed
+  - id: connector
+    name: Connector
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ConnectorSpec
+    canonical_storage: dados.connectors
+    canonical_status: proposed
+  - id: catalog
+    name: "Catalog"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/Catalog
+    canonical_storage: dados.catalogs
+    canonical_status: proposed
+  - id: catalog-schema
+    name: "Catalog schema"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CatalogSchema
+    canonical_storage: dados.schemas
+    canonical_status: proposed
+  - id: catalog-alias
+    name: "Catalog alias"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/Catalog
+    canonical_storage: dados.catalog_aliases
+    canonical_status: proposed
+  - id: catalog-workspace-binding
+    name: "Catalog workspace binding"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/CatalogWorkspaces
+    canonical_storage: dados.catalog_workspace_bindings
+    canonical_status: proposed
+  - id: volume
+    name: "Volume"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/Volume
+    canonical_storage: dados.volumes
+    canonical_status: proposed
+  - id: volume-entry
+    name: "Volume entry"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/VolumeEntry
+    canonical_storage: dados.volume_entries
+    canonical_status: proposed
+  - id: volume-upload
+    name: "Volume upload"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/VolumeUpload
+    canonical_storage: dados.volume_uploads
+    canonical_status: proposed
+  - id: ingestion-upload
+    name: "Ingestion upload"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/IngestionUpload
+    canonical_storage: dados.ingestion_uploads
+    canonical_status: proposed
+  - id: volume-upload-part
+    name: "Volume upload part"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/UploadPart
+    canonical_storage: dados.volume_upload_parts
+    canonical_status: proposed
+  - id: volume-cleanup
+    name: "Volume cleanup"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/Volume
+    canonical_storage: dados.volume_cleanup
+    canonical_status: proposed
+  - id: table
+    name: "Table"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/TableDetail
+    canonical_storage: dados.table_names
+    canonical_status: proposed
+  - id: dropped-table
+    name: "Dropped table"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/DroppedTable
+    canonical_storage: dados.dropped_tables
+    canonical_status: proposed
+  - id: table-column-metadata
+    name: "Table column metadata"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/TableColumnMetadata
+    canonical_storage: dados.table_column_metadata
+    canonical_status: proposed
+  - id: physical-catalog
+    name: "Physical catalog"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/IcebergBinding
+    canonical_storage: dados.physical_bindings
+    canonical_status: proposed
+  - id: result
+    name: "Query result"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ResultPage
+    canonical_storage: dados.results
+    canonical_status: proposed
+  - id: import
+    name: "Data import"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ImportPlan
+    canonical_storage: dados.imports
+    canonical_status: proposed
+  - id: zerobus-batch
+    name: Streaming REST ingestion batch
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/ZerobusInsert
+    canonical_storage: dados.zerobus_batches
+    canonical_status: proposed
+  - id: index
+    name: "Index"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/IndexDefinition
+    canonical_storage: dados.indexes
+    canonical_status: proposed
+  - id: row-filter
+    name: "Row filter"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/RowFilter
+    canonical_storage: dados.row_filters
+    canonical_status: proposed
+  - id: map-region
+    name: "Map region"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/MapRegion
+    canonical_storage: aplicacoes.map_regions
+    canonical_status: implemented
+  - id: map-drawing
+    name: "Map drawing"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/MapDrawing
+    canonical_storage: aplicacoes.map_drawings
+    canonical_status: implemented
+  - id: ontology-type-version
+    name: "Ontology type version"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ObjectTypeVersion
+    canonical_storage: ontologia.object_type_versions
+    canonical_status: proposed
+  - id: action-interface-provenance
+    name: "Action interface provenance"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/ActionProposal
+    canonical_storage: acoes.interface_proposals
+    canonical_status: implemented
+  - id: ontology-interface
+    name: "Ontology interface"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ObjectInterface
+    canonical_storage: ontologia.object_interface_versions
+    canonical_status: implemented
+  - id: ontology-interface-lifecycle
+    name: "Ontology interface lifecycle"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ObjectInterface
+    canonical_storage: ontologia.object_interface_lifecycle
+    canonical_status: implemented
+  - id: ontology-type-group
+    name: "Ontology type group"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ObjectTypeGroup
+    canonical_storage: ontologia.object_type_groups
+    canonical_status: proposed
+  - id: ontology-relation
+    name: "Ontology relationship"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/Relation
+    canonical_storage: ontologia.relations
+    canonical_status: proposed
+  - id: ontology-writeback
+    name: "Ontology writeback"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ObjectWritebackStatus
+    canonical_storage: ontologia.writeback_targets
+    canonical_status: implemented
+  - id: ontology-writeback-entry
+    name: "Writeback entry"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ObjectWritebackStatus
+    canonical_storage: ontologia.writeback_entries
+    canonical_status: implemented
+  - id: ontology-writeback-attempt
+    name: "Writeback attempt"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ObjectWritebackStatus
+    canonical_storage: ontologia.writeback_attempts
+    canonical_status: implemented
+  - id: ontology-time-series-state
+    name: "Ontology time series state"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/TimeSeriesPage
+    canonical_storage: ontologia.time_series_state
+    canonical_status: implemented
+  - id: ontology-time-series-points
+    name: "Ontology time series data points"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/TimeSeriesPage
+    canonical_storage: ontologia.time_series_points
+    canonical_status: implemented
+  - id: object-view-layout
+    name: "Object view layout"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/ObjectViewLayout
+    canonical_storage: aplicacoes.object_view_layouts
+    canonical_status: implemented
+  - id: object-view-layout-version
+    name: "Object view layout version"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/ObjectViewLayout
+    canonical_storage: aplicacoes.object_view_layout_versions
+    canonical_status: implemented
+  - id: ontology-projection
+    name: "Ontology projection"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ObjectTypeVersion
+    canonical_storage: ontologia.projection_runs
+    canonical_status: proposed
+  - id: ontology-projection-failure
+    name: "Ontology projection failure"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ObjectTypeVersion
+    canonical_storage: ontologia.projection_failures
+    canonical_status: proposed
+  - id: action
+    name: "Action"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/ActionDefinition
+    canonical_storage: acoes.actions
+    canonical_status: proposed
+  - id: action-proposal
+    name: "Action proposal"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/ActionProposal
+    canonical_storage: acoes.proposals # DAT-108: inclui rules_input, edits e read_properties.
+    canonical_status: proposed
+  - id: approval
+    name: "Approval"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/Approval
+    canonical_storage: acoes.approvals
+    canonical_status: proposed
+  - id: action-invocation
+    name: "Action invocation"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/ActionInvocation
+    canonical_storage: acoes.invocations
+    canonical_status: proposed
+  - id: action-effect-receipt
+    name: "Action effect receipt"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/ActionEffectReceipt
+    canonical_storage: acoes.action_effects
+    canonical_status: proposed
+  - id: writeback
+    name: External effect
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/Writeback
+    canonical_storage: acoes.writebacks
+    canonical_status: proposed
+  - id: provider
+    name: "Model provider"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/Provider
+    canonical_storage: tess.providers
+    canonical_status: proposed
+  - id: model-routing
+    name: "Model routing"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/RoutingPolicy
+    canonical_storage: tess.routing_policies
+    canonical_status: proposed
+  - id: hosted-data-policy
+    name: "Hosted data policy"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/HostedDataPolicy
+    canonical_storage: tess.hosted_data_policies
+    canonical_status: proposed
+  - id: model-invocation
+    name: "Model invocation"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/ModelInvocation
+    canonical_storage: tess.invocations
+    canonical_status: proposed
+  - id: gateway-rate-window
+    name: "Gateway rate limit window"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/RoutingPolicy
+    canonical_storage: tess.gateway_rate_windows
+    canonical_status: implemented
+  - id: gateway-inference-payload
+    name: "Gateway inference payload"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/AiGatewayUsagePage
+    canonical_storage: tess.inference_payload
+    canonical_status: implemented
+  - id: agent-invocation
+    name: "Agent invocation"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessInvocation
+    canonical_storage: tess.agent_invocations
+    canonical_status: proposed
+  - id: agent-invocation-event
+    name: "Agent invocation event"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessInvocationEvent
+    canonical_storage: tess.invocation_events
+    canonical_status: proposed
+  - id: tess-capability-activation
+    name: "Tess capability activation"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessCapabilityActivation
+    canonical_storage: tess.capability_activations
+    canonical_status: proposed
+  - id: tess-capability-proposal
+    name: "Tess capability proposal"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessCapabilityProposal
+    canonical_storage: tess.capability_proposals
+    canonical_status: proposed
+  - id: tess-mcp-server
+    name: "Tess MCP server"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessMcpServer
+    canonical_storage: tess.mcp_servers
+    canonical_status: proposed
+  - id: tess-mcp-tool
+    name: "Tess MCP tool"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessMcpTool
+    canonical_storage: tess.mcp_tools
+    canonical_status: proposed
+  - id: tess-mcp-connection
+    name: "Tess MCP connection"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessMcpConnection
+    canonical_storage: tess.mcp_person_connections
+    canonical_status: proposed
+  - id: tess-mcp-call
+    name: "Tess MCP call"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessMcpCall
+    canonical_storage: tess.mcp_calls
+    canonical_status: proposed
+  - id: tess-work-connection
+    name: "Tess work connection"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessConnectorService
+    canonical_storage: tess.work_connections
+    canonical_status: proposed
+  - id: tess-work-connector-setting
+    name: "Tess work connector settings"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessConnectorSetting
+    canonical_storage: tess.work_connector_settings
+    canonical_status: proposed
+  - id: tess-work-connection-flow
+    name: "Tess work connection flow"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessConnectorStart
+    canonical_storage: tess.work_connection_flows
+    canonical_status: proposed
+  - id: tess-work-connection-event
+    name: "Tess work connection event"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessConnection
+    canonical_storage: tess.work_connection_events
+    canonical_status: proposed
+  - id: tess-work-connector-read
+    name: "Tess work connector read"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessConnectorService
+    canonical_storage: tess.work_connector_reads
+    canonical_status: proposed
+  - id: tess-agent
+    name: "Tess agent"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessAgent
+    canonical_storage: tess.genie_agents
+    canonical_status: proposed
+  - id: tess-agent-conversation
+    name: "Tess agent conversation"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessAgentConversation
+    canonical_storage: tess.genie_conversations
+    canonical_status: proposed
+  - id: tess-assistant-response
+    name: "Tess assistant response"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/TessAssistantResponse
+    canonical_storage: tess.assistant_responses
+    canonical_status: proposed
+  - id: studio-agent
+    name: "Studio agent"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/StudioAgent
+    canonical_storage: tess.studio_agents
+    canonical_status: proposed
+  - id: studio-agent-version
+    name: "Studio agent version"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/StudioAgentVersion
+    canonical_storage: tess.studio_agent_versions
+    canonical_status: proposed
+  - id: studio-session
+    name: "Studio session"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/StudioSession
+    canonical_storage: tess.studio_sessions
+    canonical_status: proposed
+  - id: lakebase-activity-sample
+    name: "Datacube Database activity sample"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/LakebaseConnectionActivityHistory
+    api: platform/api/src/modules/lakebase.ts
+    canonical_storage: dados.lakebase_activity_samples
+    canonical_status: proposed
+  - id: lakebase-branch
+    name: "Datacube Database branch"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/LakebaseBranch
+    api: platform/api/src/modules/lakebase.ts
+    canonical_storage: dados.lakebase_branches
+    canonical_status: proposed
+  - id: lakebase-synced-table
+    name: "Datacube Database synced table"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/SyncedTable
+    api: platform/api/src/modules/lakebase.ts
+    canonical_storage: dados.lakebase_synced_tables
+    canonical_status: proposed
+  - id: lakebase-cdf-feed
+    name: "Datacube Database change data feed"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/LakebaseCdfFeed
+    api: platform/api/src/modules/lakebase.ts
+    canonical_storage: dados.lakebase_cdf_feeds
+    canonical_status: proposed
+  - id: lakebase-cdf-table
+    name: "Datacube Database change history table"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/LakebaseCdfTable
+    api: platform/api/src/modules/lakebase.ts
+    canonical_storage: dados.lakebase_cdf_tables
+    canonical_status: proposed
+  - id: ai-search-endpoint
+    name: "AI Search endpoint"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/AiSearchEndpoint
+    api: platform/api/src/modules/ai-search-endpoints.ts
+    canonical_storage: fundacao.ai_search_endpoints
+    canonical_status: proposed
+  - id: semantic-index
+    name: "Semantic index"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/SemanticIndex
+    canonical_storage: tess.semantic_indexes
+    canonical_status: proposed
+  - id: semantic-chunk
+    name: Derived vector segment
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/SemanticResult
+    canonical_storage: tess.semantic_chunks
+    canonical_status: proposed
+  - id: semantic-search
+    name: "Semantic search"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/SemanticSearch
+    canonical_storage: tess.semantic_searches
+    canonical_status: proposed
+  - id: media-extraction
+    name: "Media extraction"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/MediaExtraction
+    canonical_storage: tess.media_extractions
+    canonical_status: proposed
+  - id: document-parsing-job
+    name: "Document parsing job"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/DocumentParsingJob
+    canonical_storage: tess.document_parse_jobs
+    canonical_status: proposed
+  - id: media-extraction-segment
+    name: "Media extraction segment"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/MediaExtractionSegment
+    canonical_storage: tess.media_extraction_segments
+    canonical_status: proposed
+  - id: knowledge-chunk
+    name: "Knowledge chunk"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/KnowledgeChunk
+    canonical_storage: tess.knowledge_chunks
+    canonical_status: proposed
+  - id: memory
+    name: "Memory"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/Memory
+    canonical_storage: tess.memories
+    canonical_status: proposed
+  - id: memory-approval
+    name: "Memory approval"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/MemoryHistory
+    canonical_storage: tess.memory_approvals
+    canonical_status: proposed
+  - id: improvement
+    name: "Improvement"
+    group: tess
+    contract: v1/datacube.schema.json#/$defs/ImprovementProposal
+    canonical_storage: tess.improvements
+    canonical_status: proposed
+  - id: artifact
+    name: Artifact
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/ArtifactManifest
+    canonical_storage: fundacao.artifacts
+    canonical_status: proposed
+  - id: event
+    name: "Event"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/DomainEvent
+    canonical_storage: fundacao.outbox
+    canonical_status: proposed
+  - id: audit
+    name: Audit
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/AuditEvent
+    canonical_storage: fundacao.audit
+    canonical_status: proposed
+  - id: deletion
+    name: "Deletion"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/DeletionRequest
+    canonical_storage: fundacao.deletion_ledger
+    canonical_status: proposed
+  - id: idempotency
+    name: "Idempotency"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/IdempotencyReceipt
+    canonical_storage: fundacao.idempotency
+    canonical_status: proposed
+  - id: promotion
+    name: "Promotion"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/PromotionPlan
+    canonical_storage: fundacao.promotions
+    canonical_status: proposed
+  - id: api-auth-rate-limit
+    name: "API authentication rate limit"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Session
+    canonical_storage: fundacao.api_rate_limits
+    canonical_status: proposed
+  - id: session-revocation
+    name: "Session revocation"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Session
+    canonical_storage: fundacao.revocations
+    canonical_status: proposed
+  - id: bootstrap-token
+    name: "Bootstrap token"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Session
+    canonical_storage: fundacao.bootstrap_tokens
+    canonical_status: proposed
+  - id: local-account-recovery
+    name: "Local account recovery"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Session
+    canonical_storage: fundacao.local_accounts
+    canonical_status: proposed
+  - id: local-browser-setup
+    name: "Local browser setup"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Session
+    canonical_storage: fundacao.local_setup
+    canonical_status: proposed
+  - id: local-browser-session
+    name: "Local browser session"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Session
+    canonical_storage: fundacao.browser_sessions
+    canonical_status: proposed
+  - id: local-account-mfa
+    name: "Local account MFA"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Session
+    canonical_storage: fundacao.local_mfa
+    canonical_status: proposed
+  - id: local-mfa-verified-token
+    name: "Local token verified by the second factor"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Session
+    canonical_storage: fundacao.mfa_verified_tokens
+    canonical_status: proposed
+  - id: run-attempt
+    name: "Run attempt and lease"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/Attempt
+    canonical_storage: fundacao.run_attempts
+    canonical_status: proposed
+  - id: secret
+    name: "Encrypted local secret (SecretRef)"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/SecretRef
+    canonical_storage: fundacao.secrets
+    canonical_status: proposed
+  - id: restore-plan
+    name: "Restore plan"
+    group: operacao
+    contract: v1/datacube.schema.json#/$defs/RestorePlan
+    canonical_storage: operacao.restore_plans
+    canonical_status: proposed
+  - id: action-lifecycle
+    name: "Action definition lifecycle"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/ActionDefinition
+    canonical_storage: acoes.action_lifecycle
+    canonical_status: implemented
+  - id: visual-prep-recipe
+    name: Versioned visual recipe
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/VisualPrepRecipe
+    canonical_storage: transformacao.visual_preparations
+    canonical_status: proposed
+  - id: visual-prep-run
+    name: "Visual Prep run"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/VisualPrepHistory
+    canonical_storage: transformacao.visual_preparation_runs
+    canonical_status: proposed
+  - id: query-result-cache
+    name: "Authorized SQL result cache"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/QueryResultCache
+    canonical_storage: transformacao.query_result_cache
+    canonical_status: proposed
+  - id: semantic-metric
+    name: "Semantic metric"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/SemanticMetric
+    canonical_storage: transformacao.metric_views
+    canonical_status: proposed
+  - id: semantic-metric-version
+    name: "Published semantic metric version"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/MetricView
+    canonical_storage: transformacao.metric_view_versions
+    canonical_status: proposed
+  - id: oauth-client
+    name: OAuth client
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/OAuthClient
+    canonical_storage: aplicacoes.oauth_clients
+    canonical_status: proposed
+  - id: api-credential
+    name: "API credential"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/ApiCredential
+    canonical_storage: aplicacoes.credentials
+    canonical_status: proposed
+  - id: webhook
+    name: Webhook
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/Webhook
+    canonical_storage: aplicacoes.webhooks
+    canonical_status: proposed
+  - id: backup
+    name: "Backup and restore"
+    group: operacao
+    contract: v1/datacube.schema.json#/$defs/Backup
+    canonical_storage: operacao.backups
+    canonical_status: proposed
+  - id: notification-destination
+    name: "Notification destination"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/NotificationDestination
+    canonical_storage: acoes.notification_destinations
+    canonical_status: proposed
+  - id: notification-delivery
+    name: "Notification delivery queue"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/NotificationDelivery
+    canonical_storage: acoes.notification_deliveries
+    canonical_status: proposed
+  - id: notification-attempt
+    name: "Notification delivery attempt"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/NotificationAttempt
+    canonical_storage: acoes.notification_attempts
+    canonical_status: proposed
+  - id: release
+    name: Signed release
+    group: operacao
+    contract: v1/datacube.schema.json#/$defs/SignedRelease
+    canonical_storage: operacao.releases
+    canonical_status: proposed
+  - id: upgrade
+    name: "Upgrade"
+    group: operacao
+    contract: v1/datacube.schema.json#/$defs/UpgradePlan
+    canonical_storage: operacao.upgrades
+    canonical_status: proposed
+  - id: metering
+    name: "Usage measurement"
+    group: operacao
+    contract: v1/datacube.schema.json#/$defs/Metering
+    canonical_storage: operacao.metering
+    canonical_status: proposed
+  - id: budget
+    name: "Monthly spending budget"
+    group: operacao
+    contract: v1/datacube.schema.json#/$defs/UsageBudget
+    canonical_storage: operacao.budgets
+    canonical_status: implemented
+  - id: installation-update
+    name: "Installation update request"
+    group: operacao
+    contract: v1/datacube.schema.json#/$defs/InstallationUpdate
+    canonical_storage: operacao.installation_update_requests
+    canonical_status: implemented
+  - id: application-version
+    name: "Published application version"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/ApplicationVersion
+    canonical_storage: aplicacoes.application_versions
+    canonical_status: proposed
+  - id: application-widget-run
+    name: "Saved query widget run"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/AppWidgetRun
+    canonical_storage: aplicacoes.widget_runs
+    canonical_status: proposed
+  - id: dashboard-layout
+    name: "SQL dashboard pages and mappings"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/DashboardDraftRequest
+    canonical_storage: aplicacoes_dashboards.dashboard_layouts
+    canonical_status: proposed
+  - id: dashboard-layout-version
+    name: "Immutable dashboard layout version"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/DashboardVersion
+    canonical_storage: aplicacoes_dashboards.dashboard_layout_versions
+    canonical_status: proposed
+  - id: dashboard-schedule
+    name: "Published dashboard refresh schedule"
+    group: aplicacoes
+    contract: v1/datacube.schema.json#/$defs/DashboardSchedule
+    canonical_storage: aplicacoes_dashboards.dashboard_schedules
+    canonical_status: proposed
+  - id: automation-run
+    name: "Object automation run"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/AutomationRun
+    canonical_storage: acoes.automate_runs
+    canonical_status: proposed
+  - id: approval-inbox
+    name: "Unified approval inbox"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/ApprovalInboxItem
+    canonical_storage: acoes.approval_inbox_view
+    canonical_status: proposed
+  - id: object-automation
+    name: "Versioned object automation definition"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/ObjectAutomation
+    canonical_storage: acoes.automate_automations
+    canonical_status: proposed
+  - id: automation-member
+    name: "Objects that already met the automation condition"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/ObjectAutomation
+    canonical_storage: acoes.automate_members
+    canonical_status: proposed
+  - id: ontology-branch
+    name: "Ontology branch and merge proposal"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/OntologyBranch
+    canonical_storage: ontologia.ontology_branches
+    canonical_status: implemented
+  - id: ontology-branch-change
+    name: "Resource draft in an ontology branch"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/OntologyBranchChange
+    canonical_storage: ontologia.ontology_branch_changes
+    canonical_status: implemented
+  - id: ontology-branch-activity
+    name: "Ontology branch comments and reviews"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/OntologyBranchActivity
+    canonical_storage: ontologia.ontology_branch_activity
+    canonical_status: implemented
+  - id: ontology-suggestion
+    name: "Ontology suggestion"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/OntologySuggestion
+    canonical_storage: ontologia.ontology_suggestions
+    canonical_status: implemented
+  - id: query-profile
+    name: "Query operator profile measured by the execution engine"
+    group: fundacao
+    contract: v1/datacube.schema.json#/$defs/QueryProfile
+    canonical_storage: fundacao.run_profiles
+    canonical_status: implemented
+  - id: sql-alert-history
+    name: "SQL alert evaluations and notifications"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/AlertHistory
+    canonical_storage: acoes.alert_history
+    canonical_status: proposed
+  - id: sql-alert-version
+    name: "Saved SQL alert versions"
+    group: acoes
+    contract: v1/datacube.schema.json#/$defs/AlertVersion
+    canonical_storage: acoes.alert_versions
+    canonical_status: proposed
+  - id: quality-schema-monitor
+    name: "Schema quality monitor"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/QualitySchemaMonitor
+    canonical_storage: dados.quality_schema_monitors
+    canonical_status: proposed
+  - id: quality-table-scan
+    name: "Table quality scan"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/QualityTableHealth
+    canonical_storage: dados.quality_table_scans
+    canonical_status: proposed
+  - id: quality-incident
+    name: "Quality incident"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/QualityIncident
+    canonical_storage: dados.quality_incidents
+    canonical_status: proposed
+  - id: quality-profile-monitor
+    name: "Profiling monitor"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/QualityProfileMonitor
+    canonical_storage: dados.quality_profile_monitors
+    canonical_status: proposed
+  - id: quality-profile-refresh
+    name: "Profiling monitor refresh"
+    group: dados
+    contract: v1/datacube.schema.json#/$defs/QualityProfileRefresh
+    canonical_storage: dados.quality_profile_refreshes
+    canonical_status: proposed
+  - id: ontology-function
+    name: "Ontology function"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/OntologyFunction
+    canonical_storage: ontologia.functions
+    canonical_status: proposed
+  - id: ontology-property-definition
+    name: "Ontology property definition"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ValueType
+    canonical_storage: ontologia.rich_property_versions
+    canonical_status: implemented
+  - id: ontology-function-version
+    name: "Immutable published function version"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/OntologyFunctionVersion
+    canonical_storage: ontologia.function_versions
+    canonical_status: proposed
+  - id: ontology-function-consumer
+    name: "Consumers of a function version and notices"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/FunctionConsumer
+    canonical_storage: ontologia.function_consumers
+    canonical_status: proposed
+  - id: ontology-function-execution
+    name: "Function tests and calls"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/OntologyFunctionExecution
+    canonical_storage: ontologia.function_executions
+    canonical_status: proposed
+
+  - id: comment-thread
+    name: "Query or notebook comment thread"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/CommentThread
+    canonical_storage: transformacao.comment_threads
+    canonical_status: proposed
+    note: "DAT-93. One thread per kind (query or notebook) and resourceId. Thread access inherits the read permission of the underlying resource."
+  - id: comment
+    name: "Thread comment"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/Comment
+    canonical_storage: transformacao.comments
+    canonical_status: proposed
+  - id: resource-presence
+    name: "Presence heartbeat on a query or notebook"
+    group: transformacao
+    contract: v1/datacube.schema.json#/$defs/PresenceList
+    canonical_storage: transformacao.resource_presence
+    canonical_status: proposed
+    note: "DAT-93. An UNLOGGED table with a 45-second expiration shared across replicas."
+  - id: object-exploration
+    name: "Saved exploration and object list"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ObjectExploration
+    canonical_storage: ontologia.object_explorations
+    canonical_status: implemented
+    note: "DAT-248 (EXP). The exploration policy governs ownership and sharing. The list stores object IDs for the selected type."
+  - id: object-exploration-folder
+    name: "Object Explorer home directory"
+    group: ontologia
+    contract: v1/datacube.schema.json#/$defs/ObjectExplorationFolder
+    canonical_storage: ontologia.object_exploration_folders
+    canonical_status: implemented
+schema_ownership:
+  ObjectExplorationState: object-exploration
+  ObjectExplorationRequest: object-exploration
+  ObjectExploration: object-exploration
+  ObjectExplorationPage: object-exploration
+  ObjectExplorationFolderRequest: object-exploration-folder
+  ObjectExplorationFolder: object-exploration-folder
+  ObjectExplorationFolderPage: object-exploration-folder
+  ObjectAroundRequest: ontology-object
+  ObjectAroundResult: ontology-object
+  DiscoverAsset: dataset
+  DiscoverDomain: dataset
+  DiscoverOverview: dataset
+  VisualPrepNode: pipeline
+  VisualPrepDocument: pipeline
+  VisualPrepRequest: pipeline
+  VisualPrepRecipe: pipeline
+  VisualPrepPage: pipeline
+  VisualPrepPreviewRequest: pipeline
+  VisualPrepPreview: pipeline
+  VisualPrepCommand: pipeline
+  VisualPrepHistoryCommand: visual-prep-run
+  VisualPrepHistoryItem: visual-prep-run
+  VisualPrepHistory: pipeline
+  VisualPrepImportRequest: pipeline
+  VisualPrepNotebook: pipeline
+  UserEvaluationTarget: evaluation
+  UserEvaluationInput: evaluation
+  UserEvaluationEvaluator: evaluation
+  UserEvaluationCase: evaluation
+  UserEvaluationSuiteDefinition: evaluation
+  UserEvaluationSuite: evaluation
+  UserEvaluationSuitePage: evaluation
+  UserEvaluationRunRequest: evaluation-run
+  UserEvaluationCommand: evaluation-run
+  UserEvaluationRunSummary: evaluation-run
+  UserEvaluationCaseResult: evaluation-case-run
+  UserEvaluationMetrics: evaluation-run
+  UserEvaluationRun: evaluation-run
+  UserEvaluationRunPage: evaluation-run
+  LogicBinding: logic-function
+  LogicBlock: logic-function
+  LogicFunctionDefinition: logic-function
+  LogicFunction: logic-function
+  LogicFunctionPage: logic-function
+  LogicVersion: logic-version
+  LogicVersionPage: logic-version
+  LogicPublishRequest: logic-version
+  LogicRunInput: logic-run
+  LogicRunRequest: logic-run
+  LogicTraceBlock: logic-run
+  LogicRunSummary: logic-run
+  LogicRun: logic-run
+  LogicRunPage: logic-run
+  LogicProposalRequest: logic-run
+  LogicProposalResult: logic-run
+  StudioTool: studio-agent
+  StudioVariable: studio-agent
+  StudioAgentDefinition: studio-agent
+  StudioAgent: studio-agent
+  StudioAgentPage: studio-agent
+  StudioAgentVersion: studio-agent-version
+  StudioAgentVersionPage: studio-agent-version
+  StudioVariableValue: studio-session
+  StudioSessionRequest: studio-session
+  StudioMessageRequest: studio-session
+  StudioCitation: studio-session
+  StudioStep: studio-session
+  StudioTurn: studio-session
+  StudioSession: studio-session
+  StudioSessionPage: studio-session
+  SemanticSourceRequest: semantic-index
+  SemanticIndexRequest: semantic-index
+  SemanticIndex: semantic-index
+  SemanticIndexPage: semantic-index
+  SemanticSearchRequest: semantic-search
+  SemanticResult: semantic-chunk
+  SemanticSearch: semantic-search
+  MediaExtractionRequest: media-extraction
+  MediaExtraction: media-extraction
+  MediaExtractionPage: media-extraction
+  DocumentParsingRequest: document-parsing-job
+  DocumentParsingFile: document-parsing-job
+  DocumentParsingJob: document-parsing-job
+  DocumentParsingJobPage: document-parsing-job
+  MediaExtractionSegment: media-extraction-segment
+  MediaExtractionSegmentPage: media-extraction-segment
+  ObjectViewWidget: object-view-layout
+  ObjectViewLayoutRequest: object-view-layout
+  ObjectViewLayout: object-view-layout
+  TimeSeriesValueType: ontology-object
+  TimeSeriesDefinition: ontology-object
+  TimeSeriesQuery: ontology-object
+  TimeSeriesPage: ontology-object
+  TimeSeriesNumericValue: ontology-object
+  MapRegionRequest: map-region
+  MapRegionChunk: map-region
+  MapRegion: map-region
+  MapRegionPage: map-region
+  MapDrawingRequest: map-drawing
+  MapDrawing: map-drawing
+  MapDrawingPage: map-drawing
+  MapDrawingDeleted: map-drawing
+  ActionValueSource: action
+  ActionParameter: action
+  ActionInputs: action-proposal
+  ActionRule: action
+  ActionCondition: action
+  FunctionRuleArgument: action
+  ActionEffect: action
+  ActionFunctionRun: action-proposal
+  ActionEffectReceipt: action-effect-receipt
+  ActionEdit: action-proposal
+  RulesActionDefinitionRequest: action
+  ActionFormSection: action
+  ActionLocation: action
+  ActionLocationRequest: action
+  RuntimeSelection: runtime-version
+  RuntimeLibrary: runtime-version
+  RuntimeVersion: runtime-version
+  RuntimeVersionPage: runtime-version
+  RuntimeBinding: runtime-binding
+  FunctionParameter: ontology-function-version
+  FunctionOutput: ontology-function-version
+  FunctionResult: ontology-function-execution
+  FunctionArgument: ontology-function-execution
+  OntologyFunctionCreate: ontology-function
+  FunctionConfiguration: ontology-function-version
+  FunctionConsumer: ontology-function-consumer
+  OntologyFunctionDraft: ontology-function
+  OntologyFunctionDraftState: ontology-function
+  OntologyFunctionLifecycleRequest: ontology-function
+  OntologyFunctionInsights: ontology-function
+  OntologyFunction: ontology-function
+  OntologyFunctionPage: ontology-function
+  OntologyFunctionVersionRequest: ontology-function-version
+  OntologyFunctionVersion: ontology-function-version
+  OntologyFunctionVersionPage: ontology-function-version
+  OntologyFunctionExecutionRequest: ontology-function-execution
+  OntologyFunctionExecution: ontology-function-execution
+  DirectRowFilterRequest: data-policy
+  DirectColumnMaskRequest: data-policy
+
+  DataPolicyRequest: data-policy
+  DataPolicy: data-policy
+  DataPolicyPage: data-policy
+  MarkingCategoryRequest: marking-category
+  MarkingCategory: marking-category
+  MarkingCategoryPage: marking-category
+  MarkingRequest: marking
+  Marking: marking
+  MarkingMemberRequest: marking-member
+  MarkingRemoveRequest: resource-marking-removal
+  ResourceMarking: resource-marking
+  ResourceMarkingPage: resource-marking
+  MarkingApplied: resource-marking
+  MarkingOk: marking
+  CheckpointRuleRequest: checkpoint-rule
+  CheckpointRule: checkpoint-rule
+  CheckpointRulePage: checkpoint-rule
+  CheckpointRequirement: checkpoint-justification
+  CheckpointTargetRequest: checkpoint-justification
+  JustificationRequest: checkpoint-justification
+  Justification: checkpoint-justification
+  JustificationPage: checkpoint-justification
+  CheckpointOk: checkpoint-rule
+  DataClassificationConfigRequest: data-classification
+  DataClassificationConfig: data-classification
+  DataClassificationCatalog: data-classification
+  DataClassificationCatalogPage: data-classification
+  DataClassificationBatchRequest: data-classification
+  DataClassificationResultRow: data-classification
+  DataClassificationResultPage: data-classification
+  DataClassificationDetection: data-classification-detection
+  DataClassificationClassDetail: data-classification
+  DataClassificationReviewRequest: data-classification-detection
+  DataClassificationAutoTaggingRequest: data-classification-auto-tagging
+  DataClassificationAutoTagging: data-classification-auto-tagging
+  DataClassificationScanRequest: data-classification-scan
+  DataClassificationScan: data-classification-scan
+  DataClassificationScanPage: data-classification-scan
+  DataClassifierRequest: data-classifier
+  DataClassifier: data-classifier
+  DataClassifierPage: data-classifier
+  DataClassifierPreview: data-classifier
+  GovernedTagRequest: governed-tag
+  GovernedTag: governed-tag
+  GovernedTagPage: governed-tag
+  DirectRowFilter: data-policy
+  DirectColumnMask: data-policy
+  PolicySqlPreview: data-policy
+  TaggedAsset: governed-tag
+  GovernedTagDetail: governed-tag
+  FunctionRequest: catalog-function
+  Function: catalog-function
+  FunctionPage: catalog-function
+  TagAutomationRequest: tag-automation
+  TagAutomation: tag-automation
+  TagAutomationPage: tag-automation
+  TagAutomationRun: tag-automation-run
+  TagAutomationDescribeRequest: tag-automation
+  TagAutomationDraft: tag-automation
+  GroupNesting: group-nesting
+  GroupNestingPage: group-nesting
+  SqlCommandRequest: catalog-function
+  SqlCommandResult: catalog-function
+  TagAutomationDryRun: tag-automation
+  DataClassificationSettings: data-classification-settings
+  DataClassificationSettingsRequest: data-classification-settings
+  RichTextStyle: discover-domain
+  RichTextNode: discover-domain
+  RichTextDocument: discover-domain
+  DiscoverPrincipal: discover-domain
+  DiscoverDomainItem: discover-domain
+  DiscoverDomainRequest: discover-domain
+  DiscoverDomainPage: discover-domain
+  DiscoverSection: discover-settings
+  DiscoverSettings: discover-settings
+  DiscoverSettingsRequest: discover-settings
+  DiscoverKnowledgePage: discover-knowledge-page
+  DiscoverKnowledgePageRequest: discover-knowledge-page
+  DiscoverKnowledgePagePage: discover-knowledge-page
+
+  ObjectTags: object-metadata
+  CertificationRequest: object-metadata
+  ObjectCertification: object-metadata
+  ObjectTagsRequest: object-metadata
+  ObjectTagKeys: object-metadata
+  AccessRequestDestination: object-metadata
+  AccessRequestDestinationsRequest: object-metadata
+  AccessRequestDestinations: object-metadata
+  NotificationDestinationCreate: notification-destination
+  NotificationDestinationUpdate: notification-destination
+  NotificationDestination: notification-destination
+  NotificationDestinationPage: notification-destination
+  NotificationDeliveryRequest: notification-delivery
+  NotificationDelivery: notification-delivery
+  NotificationAttempt: notification-attempt
+  AccessTokenScope: api-credential
+  AccessTokenAutoscope: api-credential
+  AccessTokenCreate: api-credential
+  AccessTokenMetadata: api-credential
+  AccessTokenCreated: api-credential
+  AccessTokenPage: api-credential
+  ServicePrincipalCreate: identity
+  ServicePrincipal: identity
+  ServicePrincipalPage: identity
+  Volume: volume
+  VolumeRequest: volume
+  VolumeUpdateRequest: volume
+  VolumePage: volume
+  VolumeEntry: volume
+  VolumeEntryPage: volume
+  DirectoryRequest: volume
+  UploadRequest: volume
+  UploadPart: volume
+  UploadCompleteRequest: volume
+  VolumeUpload: volume
+  PermissionPrincipal: identity
+  PermissionGrant: permission
+  ItemPermissions: permission
+  PermissionsRequest: permission
+  PrincipalPage: identity
+  JobTask: scheduled-job
+  JobSchedule: scheduled-job
+  JobTrigger: scheduled-job
+  JobGitSource: scheduled-job
+  JobCreateRequest: scheduled-job
+  Job: scheduled-job
+  JobCommand: scheduled-job
+  JobRunStartRequest: scheduled-job-run
+  JobRunRepairRequest: scheduled-job-repair
+  JobPage: scheduled-job
+  JobRunTask: scheduled-job-run
+  JobRun: scheduled-job-run
+  JobRunPage: scheduled-job-run
+  QueryHistoryItem: query-history
+  QueryHistoryPage: query-history
+  QueryProfileOperator: query-profile
+  QueryProfile: query-profile
+  AlertCondition: automation
+  AlertSchedule: automation
+  AlertRequest: automation
+  AlertPreviewRequest: automation
+  AlertCommand: automation
+  Alert: automation
+  AlertPage: automation
+  AlertNotification: automation
+  AlertUpdate: automation
+  AlertConditionTest: automation
+  AlertConditionResult: automation
+  AlertHistory: sql-alert-history
+  AlertHistoryPage: sql-alert-history
+  AlertVersion: sql-alert-version
+  AlertVersionPage: sql-alert-version
+  AutomationValueSource: automation
+  AutomationSchedule: automation
+  AutomationFilter: automation
+  AutomationCondition: automation
+  AutomationEffect: automation
+  ObjectAutomationRequest: automation
+  AutomationCommand: automation
+  ObjectAutomation: automation
+  ObjectAutomationPage: automation
+  OntologySuggestion: ontology-suggestion
+  OntologySuggestionRequest: ontology-suggestion
+  OntologyBranch: ontology-branch
+  OntologyBranchPage: ontology-branch
+  OntologyBranchRequest: ontology-branch
+  OntologyBranchSettingsRequest: ontology-branch
+  OntologyBranchDraft: ontology-branch-change
+  OntologyBranchChange: ontology-branch-change
+  OntologyBranchResource: ontology-branch-change
+  OntologyBranchDiff: ontology-branch
+  OntologyBranchRebaseRequest: ontology-branch
+  OntologyBranchProposalRequest: ontology-branch
+  OntologyBranchReviewRequest: ontology-branch
+  OntologyBranchCommentRequest: ontology-branch-activity
+  OntologyBranchActivity: ontology-branch-activity
+  OntologyBranchActivityPage: ontology-branch-activity
+  OntologyBranchMergeReceipt: ontology-branch
+  OntologyBranchPreviewRequest: ontology-branch
+  OntologyBranchPreview: ontology-branch
+  ApprovalInboxItem: approval-inbox
+  ApprovalInboxPage: approval-inbox
+  AutomationEffectResult: automation-run
+  AutomationRun: automation-run
+  AutomationRunPage: automation-run
+  DashboardWidget: application
+  DashboardCrossFilter: application
+  DashboardFilter: application
+  DashboardCanvasPage: application
+  DashboardDraftRequest: application
+  DashboardRenameRequest: application
+  DashboardVersion: application
+  DashboardScheduleRequest: application
+  DashboardScheduleCommand: application
+  DashboardSchedule: application
+  DashboardSchedulePage: application
+  DashboardPage: application
+  DashboardListItem: application
+  DashboardWidgetPage: application
+  AppWidget: application
+  AnalysisObjectsQuery: application
+  AnalysisAggregateQuery: application
+  AnalysisGraphQuery: application
+  AnalysisPathQuery: application
+  AnalysisGeoQuery: application
+  AnalysisCard: application
+  WorkshopVariable: application
+  WorkshopSection: application
+  WorkshopPage: application
+  WorkshopWidget: application
+  WorkshopProposalRequest: application
+  WorkshopFunctionRunRequest: application
+  WorkshopWidgetPage: application
+  AppDraftRequest: application
+  ApplicationVersion: application
+  ApplicationPage: application
+  AppWidgetReadRequest: application
+  AppWidgetRunRequest: application
+  AppWidgetRun: application
+  AppWidgetPage: application
+  WorkspaceUser: identity
+  WorkspaceUserChange: identity
+  WorkspaceUserPage: identity
+  WorkspaceGroup: workspace-group
+  WorkspaceGroupCreate: workspace-group
+  WorkspaceGroupPage: workspace-group
+  WorkspaceGroupDetail: workspace-group
+  WorkspaceInvitation: workspace-invitation
+  WorkspaceInvitationCreate: workspace-invitation
+  WorkspaceInvitationSummary: workspace-invitation
+  WorkspaceInvitationPage: workspace-invitation
+  WorkspaceSupportAccess: workspace-support-access
+  WorkspaceSupportAccessEnable: workspace-support-access
+  WorkspaceSupportAccessGrant: workspace-support-access
+  Session: identity
+  SessionWorkspace: identity
+  Principal: identity
+  PolicyCheck: permission
+  PolicyDecision: permission
+  ResourceRef: workspace-asset
+  WorkspaceAsset: workspace-asset
+  AssetTagsRequest: workspace-asset
+  AssetTags: workspace-asset
+  WorkspaceEntry: workspace-asset
+  WorkspaceTree: workspace-asset
+  FolderPage: workspace-asset
+  TrashItem: workspace-asset
+  TrashPage: workspace-asset
+  SharedWithMeItem: workspace-asset
+  SharedWithMePage: workspace-asset
+  FolderRequest: workspace-asset
+  WorkspaceChangeRequest: workspace-asset
+  AssetRequest: workspace-asset
+  InputContract: workspace-asset
+  LogicalColumn: workspace-asset
+  OntologyElementType: ontology-object
+  OntologyColumn: ontology-object
+  ValueTypeConstraint: ontology-object
+  ValueType: ontology-property-definition
+  ValueTypeRequest: ontology-property-definition
+  ValueTypePage: ontology-property-definition
+  SharedProperty: ontology-property-definition
+  SharedPropertyRequest: ontology-property-definition
+  SharedPropertyPage: ontology-property-definition
+  LogicalSchema: workspace-asset
+  TypedValue: workspace-asset
+  ParameterValues: workspace-asset
+  PageInfo: workspace-asset
+  Problem: workspace-asset
+  SecretRef: workspace-asset
+  Retention: workspace-asset
+  Budget: workspace-asset
+  Correlation: workspace-asset
+  Version: version
+  VersionRequest: version
+  IdempotencyReceipt: idempotency
+  Schedule: schedule
+  ExecutionRequest: execution
+  ExecutionSpec: execution
+  Run: execution
+  RunPage: execution
+  WorkflowRun: execution
+  RunListingItem: execution
+  RunListingPage: execution
+  Attempt: execution
+  Lease: execution
+  CommitReceipt: execution
+  CancelRequest: execution
+  EngineAdapter: execution-engine
+  ComputePool: compute
+  ComputeConnection: compute
+  AiSearchEndpoint: ai-search-endpoint
+  AiSearchEndpointPage: ai-search-endpoint
+  AiSearchEndpointCreateRequest: ai-search-endpoint
+  AiSearchEndpointUpdateRequest: ai-search-endpoint
+  AiSearchEndpointQueryRequest: ai-search-endpoint
+  ComputePoolCreateRequest: compute
+  ComputePoolUpdateRequest: compute
+  ComputePoolOwnerRequest: compute
+  ComputeSize: compute
+  ComputeSizePage: compute
+  ComputePoolPage: compute
+  EngineRegistration: execution-engine
+  EnginePage: execution-engine
+  SearchPage: search
+  FavoritesRecents: favorites-recents
+  WorkspaceFile: workspace-file
+  WorkspaceFileVersionSummary: workspace-file
+  WorkspaceFileVersionPage: workspace-file
+  WorkspaceFileVersion: workspace-file
+  WorkspaceImportRequest: workspace-asset
+  WorkspaceImportResponse: workspace-asset
+  AssetCloneRequest: workspace-asset
+  FileCreateRequest: workspace-file
+  FileSaveRequest: workspace-file
+  FeedbackRequest: feedback
+  Feedback: feedback
+  FeedbackPage: feedback
+  IdeaRequest: idea
+  IdeaUpdate: idea
+  IdeaVoteCommand: idea-vote
+  Idea: idea
+  IdeaPage: idea
+  ActivityRequest: favorites-recents
+  ActivityItem: favorites-recents
+  ActivityPage: favorites-recents
+  Preferences: preferences
+  ShortcutPreferences: preferences
+  PreferencesRequest: preferences
+  NotificationPreferences: preferences
+  QueryLimits: workspace-settings
+  CreationPermissions: workspace-settings
+  WorkspaceSettings: workspace-settings
+  WorkspaceSettingsRequest: workspace-settings
+  WorkspaceLabel: workspace-settings
+  WorkspaceDashboardTheme: workspace-settings
+  WorkspaceDefaults: workspace-settings
+  WorkspacePurgeRequest: workspace-settings
+  WorkspacePurgeResult: workspace-settings
+  PlatformConfigField: platform-setting
+  PlatformConfigPage: platform-setting
+  PlatformConfigSetRequest: platform-setting
+  PlatformConfigRevokeRequest: platform-setting
+  PlatformConfigRollbackRequest: platform-setting
+  PlatformConfigHistoryItem: platform-setting-history
+  PlatformConfigHistory: platform-setting-history
+  LocalDocument: local-document
+  AuditEvent: audit
+  ArtifactManifest: artifact
+  DomainEvent: event
+  DeletionRequest: deletion
+  DeletionCommand: deletion
+  PromotionPlan: promotion
+  DatasetVersion: dataset
+  DatasetHistoryItem: dataset
+  DatasetHistoryPage: dataset
+  DatasetInsightQuery: dataset
+  DatasetInsightUser: dataset
+  DatasetInsightCount: dataset
+  DatasetInsightDay: dataset
+  DatasetInsights: dataset
+  SnapshotRef: dataset
+  SnapshotCommit: dataset
+  IcebergBinding: physical-catalog
+  DatabaseConnectionRequest: database-connection
+  DatabaseConnectionPasswordRequest: database-connection
+  DatabaseConnectionUpdateRequest: database-connection
+  DatabaseConnection: database-connection
+  DatabaseConnectionPage: database-connection
+  DatabaseDriver: database-connection
+  DatabaseDriverPage: database-connection
+  DatabaseScheduleRequest: database-schedule
+  DatabaseSchedule: database-schedule
+  DatabaseSchedulePage: database-schedule
+  DatabaseTestRequest: database-connection
+  DatabaseSourceTable: database-connection
+  DatabaseSchemaPage: database-connection
+  ForeignCatalogRequest: foreign-catalog
+  ForeignCatalog: foreign-catalog
+  ForeignCatalogPage: foreign-catalog
+  ForeignTable: foreign-table
+  ForeignTablePage: foreign-table
+  PartnerConnectPartner: partner-connection
+  PartnerConnectCatalog: partner-connection
+  PartnerConnectionRequest: partner-connection
+  PartnerConnectionEndpoint: partner-connection
+  PartnerConnection: partner-connection
+  PartnerConnectionCreated: partner-connection
+  PartnerConnectionPage: partner-connection
+  DatabaseTablePage: database-connection
+  DatabaseIngestionRequest: database-ingestion
+  DatabaseOperation: database-ingestion
+  ODataConnectionRequest: odata-connection
+  CustomConnectorParameter: custom-connector
+  CustomConnectorSpec: custom-connector
+  CustomConnectorLibraryRequest: custom-connector
+  CustomConnectorLibrary: custom-connector
+  CustomConnectorRequest: custom-connector
+  CustomConnector: custom-connector
+  CustomConnectorPage: custom-connector
+  ManagedConnectorField: custom-connector
+  ManagedConnectorAuth: custom-connector
+  ManagedConnectorEgress: custom-connector
+  ManagedConnectorHeader: custom-connector
+  ManagedConnectorPagination: custom-connector
+  ManagedConnectorColumn: custom-connector
+  ManagedConnectorObject: custom-connector
+  ManagedConnectorSpec: custom-connector
+  ManagedConnectorEntry: custom-connector
+  ManagedConnectorRegistry: custom-connector
+  ManagedConnectorOAuth: custom-connector
+  ManagedOAuthAppRequest: managed-oauth-connection
+  ManagedOAuthStatus: managed-oauth-connection
+  ManagedOAuthStart: managed-oauth-connection
+  ManagedOAuthResult: managed-oauth-connection
+  SystemTableColumn: model-invocation
+  SystemTable: model-invocation
+  SystemTableList: model-invocation
+  AiGatewayUsageRow: model-invocation
+  AiGatewayUsagePage: model-invocation
+  AiUsageConnectionRequest: ai-usage-connection
+  AiUsageConnection: ai-usage-connection
+  AiUsageConnectionPage: ai-usage-connection
+  AiUsageConnectionTest: ai-usage-connection
+  CustomConnectionRequest: custom-connection
+  CustomConnection: custom-connection
+  CustomConnectionPage: custom-connection
+  CustomSourceRequest: custom-ingestion
+  CustomSourceDescription: custom-ingestion
+  CustomIngestionRequest: custom-ingestion
+  CustomOperation: custom-ingestion
+  ZerobusInsert: zerobus-batch
+  ZerobusAccepted: zerobus-batch
+  CustomScheduleRequest: custom-schedule
+  CustomSchedule: custom-schedule
+  CustomSchedulePage: custom-schedule
+  ODataConnectionPasswordRequest: odata-connection
+  ODataConnection: odata-connection
+  ODataConnectionPage: odata-connection
+  ODataScheduleRequest: odata-schedule
+  ODataSchedule: odata-schedule
+  ODataSchedulePage: odata-schedule
+  ODataTestRequest: odata-connection
+  ODataSourceTable: odata-connection
+  ODataSchemaPage: odata-connection
+  ODataTablePage: odata-connection
+  ODataIngestionRequest: odata-ingestion
+  ODataOperation: odata-ingestion
+  StorageCredentialRequest: storage-credential
+  StorageCredential: storage-credential
+  StorageCredentialPage: storage-credential
+  ExternalLocationRequest: external-location
+  ExternalLocation: external-location
+  ExternalLocationPage: external-location
+  CatalogSecretRequest: catalog-secret
+  CatalogSecret: catalog-secret
+  CatalogSecretPage: catalog-secret
+  SkillRequest: skill
+  SkillFilesRequest: skill
+  SkillCommentRequest: skill
+  SkillFileInfo: skill
+  Skill: skill
+  SkillPage: skill
+  SkillFileContent: skill-file
+  SecretScopeName: secret-scope
+  SecretScope: secret-scope
+  SecretScopePage: secret-scope
+  SecretScopeCreateRequest: secret-scope
+  SecretScopeKey: secret-scope-key
+  SecretScopeKeyPage: secret-scope-key
+  SecretScopeKeyRequest: secret-scope-key
+  SecretScopeKeyResult: secret-scope-key
+  CleanRoomContext: clean-room-directory
+  CleanRoomInvitableWorkspace: clean-room-directory
+  CleanRoomColumn: clean-room-asset
+  CleanRoomCollaborator: clean-room-collaborator
+  CleanRoomAssetSource: clean-room-asset-source
+  CleanRoomAsset: clean-room-asset
+  CleanRoomAssetPage: clean-room-asset
+  CleanRoom: clean-room
+  CleanRoomPage: clean-room
+  CleanRoomInviteRequest: clean-room-collaborator
+  CleanRoomCreateRequest: clean-room
+  CleanRoomUpdateRequest: clean-room
+  CleanRoomOwnerRequest: clean-room
+  CleanRoomAssetRequest: clean-room-asset
+  CleanRoomEvent: clean-room-event
+  CleanRoomEventPage: clean-room-event
+  CleanRoomApproval: clean-room-notebook
+  CleanRoomNotebook: clean-room-notebook
+  CleanRoomNotebookSummary: clean-room-notebook
+  CleanRoomNotebookPage: clean-room-notebook
+  CleanRoomNotebookCreateRequest: clean-room-notebook
+  CleanRoomNotebookVersion: clean-room-notebook-version
+  CleanRoomNotebookVersionPage: clean-room-notebook-version
+  CleanRoomNotebookVersionRequest: clean-room-notebook-version
+  CleanRoomNotebookReview: clean-room-notebook-review
+  CleanRoomNotebookReviewPage: clean-room-notebook-review
+  CleanRoomReviewRequest: clean-room-notebook-review
+  CleanRoomAutoApproval: clean-room-auto-approval
+  CleanRoomAutoApprovalPage: clean-room-auto-approval
+  CleanRoomAutoApprovalRequest: clean-room-auto-approval
+  CleanRoomRun: clean-room-run
+  CleanRoomRunPage: clean-room-run
+  CleanRoomRunResult: clean-room-run
+  CleanRoomRunRequest: clean-room-run
+  CleanRoomRunAsset: clean-room-run-asset
+  CleanRoomRunOutput: clean-room-run-output
+  CleanRoomRunOutputPage: clean-room-run-output
+  CleanRoomRunOutputRows: clean-room-run-output
+  GitCredentialRequest: git-credential
+  GitCredentialUpdateRequest: git-credential
+  GitCredential: git-credential
+  GitCredentialPage: git-credential
+  GitFolderRequest: git-folder
+  GitCommitInfo: git-folder
+  GitChange: git-folder
+  GitConflict: git-folder
+  GitFolder: git-folder
+  GitFolderPage: git-folder
+  GitBranchPage: git-folder
+  GitPullRequest: git-folder
+  GitCheckoutRequest: git-folder
+  GitBranchCreateRequest: git-folder
+  GitCommitRequest: git-folder
+  GitResetRequest: git-folder
+  GitOperationResult: git-folder
+  BundleCreateRequest: bundle-deployment
+  BundleTemplateOptions: bundle-deployment
+  BundleCreated: bundle-deployment
+  BundleDestroyRequest: bundle-deployment
+  BundleResourceRequest: bundle-deployment
+  BundleResourceAdded: bundle-deployment
+  BundleJobLink: bundle-deployment
+  BundleJobYaml: bundle-deployment
+  BundleDeployRequest: bundle-deployment
+  BundleResource: bundle-deployment
+  BundleDeployment: bundle-deployment
+  Metastore: metastore
+  MetastoreUpdateRequest: metastore
+  ExternalMetadataRequest: external-metadata
+  ExternalMetadata: external-metadata
+  ExternalMetadataPage: external-metadata
+  ExternalLineageRequest: external-lineage
+  ExternalLineage: external-lineage
+  ExternalLineagePage: external-lineage
+  ExternalVolumeOperationRequest: external-volume-operation
+  ExternalVolumeOperation: external-volume-operation
+  ObjectStorageConnectionRequest: object-storage-connection
+  ObjectStorageConnection: object-storage-connection
+  ObjectStorageConnectionPage: object-storage-connection
+  ObjectStorageTestRequest: object-storage-connection
+  ObjectStorageListRequest: object-storage-operation
+  ObjectStorageFetchRequest: object-storage-operation
+  ObjectStorageEntry: object-storage-operation
+  ObjectStorageListing: object-storage-operation
+  ObjectStorageFetched: object-storage-operation
+  ObjectStorageOperation: object-storage-operation
+  ObjectStorageIngestRequest: object-storage-ingestion
+  ObjectStorageIngestFile: object-storage-ingestion
+  ObjectStorageIngestion: object-storage-ingestion
+  ObjectStorageScheduleRequest: object-storage-schedule
+  ObjectStorageSchedule: object-storage-schedule
+  ObjectStorageSchedulePage: object-storage-schedule
+  ConnectorSpec: connector
+  ConnectorLifecycleCommand: connector
+  ConnectorStartRequest: connector
+  ConnectorRequest: connector
+  ConnectorPage: connector
+  TableDestination: connector
+  Catalog: catalog
+  CatalogRequest: catalog
+  NamespaceMetadataRequest: catalog
+  CatalogPage: catalog
+  CatalogWorkspaceBinding: catalog-workspace-binding
+  CatalogWorkspacesRequest: catalog-workspace-binding
+  CatalogWorkspaces: catalog-workspace-binding
+  CatalogSchema: catalog-schema
+  CatalogSchemaRequest: catalog-schema
+  CatalogSchemaPage: catalog-schema
+  TableSummary: table
+  TablePage: table
+  DroppedTable: dropped-table
+  DroppedTablePage: dropped-table
+  TableDetail: table
+  TableMetadataRequest: table
+  TableColumnMetadata: table-column-metadata
+  TableColumnMetadataRequest: table-column-metadata
+  FileConnectorParams: connector
+  FileColumnRule: connector
+  ResultPage: result
+  Lineage: lineage
+  LineageItem: lineage
+  LineagePage: lineage
+  LineageGraph: lineage
+  LineageGraphNode: lineage
+  LineageGraphEdge: lineage
+  Discovery: discovery
+  Lakebase: lakebase
+  LakebaseProjectCreateRequest: lakebase
+  LakebaseRole: lakebase
+  LakebaseProject: lakebase
+  LakebaseHost: lakebase
+  LakebaseProjectPage: lakebase
+  LakebaseCredentialRequest: lakebase
+  LakebaseCredential: lakebase
+  LakebaseStatementRequest: lakebase
+  LakebaseStatementResult: lakebase
+  LakebaseRowWriteRequest: lakebase
+  LakebaseDataApiRows: lakebase
+  LakebaseRowWriteResult: lakebase
+  LakebaseColumnMetadata: lakebase
+  LakebaseTableMetadata: lakebase
+  LakebaseTablePage: lakebase
+  LakebaseMetrics: lakebase
+  LakebaseConnectionActivityHistory: lakebase-activity-sample
+  LakebaseBranchCreateRequest: lakebase-branch
+  LakebaseBranch: lakebase-branch
+  LakebaseBranchPage: lakebase-branch
+  SyncedTableSource: lakebase-synced-table
+  SyncedTableCreateRequest: lakebase-synced-table
+  SyncedTable: lakebase-synced-table
+  SyncedTablePage: lakebase-synced-table
+  LakebaseCdfFeedCreateRequest: lakebase-cdf-feed
+  LakebaseCdfFeed: lakebase-cdf-feed
+  LakebaseCdfFeedPage: lakebase-cdf-feed
+  LakebaseCdfTable: lakebase-cdf-table
+  LakebaseCdfTablePage: lakebase-cdf-table
+  LakebaseRestoreWindow: lakebase-branch
+  HostedAppTemplate: hosted-app
+  HostedAppHost: hosted-app
+  HostedAppSourceFile: hosted-app
+  HostedAppUserAuthorization: hosted-app
+  HostedAppUserAuthorizationRequest: hosted-app
+  HostedAppUserConsentRequest: hosted-app
+  HostedAppGitOrigin: hosted-app
+  HostedAppEnvEntry: hosted-app
+  HostedApp: hosted-app
+  HostedAppPage: hosted-app
+  HostedAppResource: hosted-app-resource
+  HostedAppResourcePage: hosted-app-resource
+  HostedAppResourcesRequest: hosted-app-resource
+  HostedAppCreateRequest: hosted-app
+  HostedAppDeploymentRequest: hosted-app
+  HostedAppTicket: hosted-app
+  HostedAppDeployment: hosted-app-deployment
+  HostedAppDeploymentPage: hosted-app-deployment
+  HostedAppLogLine: hosted-app-log
+  HostedAppLogPage: hosted-app-log
+  ImportPlan: import
+  ImportRun: import
+  ImportPlanRequest: import
+  ImportRequest: import
+  IngestionReceipt: import
+  IngestionPage: import
+  DriftDecisionRequest: import
+  IngestionUploadRequest: ingestion-upload
+  IngestionUpload: ingestion-upload
+  MigrationProject: migration-project
+  IndexDefinition: index
+  RowFilter: row-filter
+  DeclarativeSource: pipeline
+  DeclarativePipelineRequest: pipeline
+  DeclarativePipeline: pipeline
+  DeclarativeUpdateRequest: pipeline
+  DeclarativeUpdateNode: pipeline
+  DeclarativeUpdate: pipeline
+  DeclarativeEvent: pipeline
+  DeclarativeGraph: pipeline
+  DeclarativeCommand: pipeline
+  DeclarativePipelinePage: pipeline
+  DeclarativeUpdatePage: pipeline
+  DeclarativeEventPage: pipeline
+  PipelineVersion: pipeline
+  PipelineStep: pipeline
+  PipelineInputBinding: pipeline
+  PipelineMaterialization: pipeline
+  PipelineQualityRule: pipeline
+  PipelinePage: pipeline
+  PipelineRunPage: pipeline-execution
+  PipelineDraftRequest: pipeline
+  PipelineStartRequest: pipeline-execution
+  PipelineAdvanceRequest: pipeline-execution
+  PipelineExecution: pipeline-execution
+  SavedQuery: sql-query
+  QuerySnippetRequest: query-snippet
+  QuerySnippet: query-snippet
+  QuerySnippetPage: query-snippet
+  SavedQueryPage: sql-query
+  SavedQueryListItem: sql-query
+  QueryRequest: sql-query
+  SavedQueryRequest: sql-query
+  QueryParameterLabels: sql-query
+  QueryVisualization: sql-query
+  SqlContext: sql-query
+  Notebook: notebook
+  NotebookCell: notebook
+  NotebookCreateRequest: notebook
+  NotebookSaveRequest: notebook
+  NotebookDocument: notebook
+  NotebookReadResponse: notebook
+  NotebookVersionPage: notebook
+  CommentAnchor: comment-thread
+  Comment: comment
+  CommentThread: comment-thread
+  CommentCounts: comment-thread
+  CommentThreadPage: comment-thread
+  CommentThreadRequest: comment-thread
+  FileCommentThreadRequest: comment-thread
+  CommentRequest: comment
+  PresenceEntry: resource-presence
+  PresenceCursor: resource-presence
+  PresenceRequest: resource-presence
+  PresenceList: resource-presence
+  QueryVersionPage: sql-query
+  NotebookExecuteRequest: notebook
+  NotebookAutologRecord: notebook
+  NotebookAdvanceRequest: notebook
+  NotebookCellExecution: notebook
+  NotebookExecution: notebook
+  NotebookOutput: notebook
+  NotebookOutputPage: notebook
+  PlotlyFigure: notebook
+  FileExecuteRequest: file-execution
+  FileExecutionOutput: file-execution
+  FileExecution: file-execution
+  ObjectRef: ontology-object
+  ObjectTypeGroup: ontology-type-group
+  ObjectTypeGroupRequest: ontology-type-group
+  ObjectTypeGroupList: ontology-type-group
+  OntologyHealthIssue: ontology-type-version
+  OntologyHealthReport: ontology-type-version
+  OntologyCleanupCandidate: ontology-type-version
+  OntologyCleanupList: ontology-type-version
+  ObjectTypeVersion: ontology-object
+  ObjectRecord: ontology-object
+  Relation: ontology-object
+  ObjectAggregateResult: ontology-object
+  ObjectGraphResult: ontology-object
+  ObjectPathResult: ontology-object
+  ObjectGeoResult: ontology-object
+  ObjectGraphRequest: ontology-object
+  ObjectGeoRequest: ontology-object
+  ObjectGraphResponse: ontology-object
+  ObjectGeoResponse: ontology-object
+  AnalysisDraftRequest: application
+  ObjectQuery: ontology-object
+  ObjectPage: ontology-object
+  GraphQuery: ontology-object
+  GraphPage: ontology-object
+  GeoQuery: ontology-object
+  ObjectTypeSummary: ontology-object
+  ObjectTypeList: ontology-object
+  ObjectTypeVersionList: ontology-object
+  ObjectTypeDetail: ontology-object
+  ObjectList: ontology-object
+  ObjectRelationList: ontology-object
+  ActionLifecycleCommand: action
+  ActionDefinition: action
+  ActionDefinitionPage: action
+  ActionDefinitionRequest: action
+  ProposalLifecycleCommand: action-proposal
+  ActionProposal: action-proposal
+  ActionProposalPage: action-proposal
+  ObjectTypeRequest: ontology-object
+  ObjectWritebackRequest: ontology-writeback
+  ObjectWritebackStatus: ontology-writeback
+  ObjectInterface: ontology-interface
+  InterfaceLifecycleCommand: ontology-interface
+  ObjectInterfaceRequest: ontology-interface
+  ObjectInterfacePage: ontology-interface
+  InterfaceQueryRequest: ontology-interface
+  InterfaceObjectPage: ontology-interface
+  InterfaceActionProposalRequest: action-proposal
+  ActionProposalRequest: action-proposal
+  Approval: approval
+  ApprovalPage: approval
+  ApprovalRequest: approval
+  ActionInvocation: action-invocation
+  ActionExecution: action-invocation
+  ActionExecutionPage: action-invocation
+  ActionProcess: action-invocation
+  ActionInvocationRequest: action-invocation
+  ActionReceipt: action-invocation
+  Writeback: writeback
+  Automation: automation
+  Application: application
+  GraphView: graph-view
+  QueryResultCache: query-result-cache
+  SemanticMetric: semantic-metric
+  MetricViewDefinition: semantic-metric
+  MetricViewParameter: semantic-metric
+  MetricViewPartition: semantic-metric
+  MetricViewWindow: semantic-metric
+  MetricViewRequest: semantic-metric
+  MetricViewPreviewRequest: semantic-metric
+  MetricView: semantic-metric
+  MetricViewPage: semantic-metric
+  OAuthClient: oauth-client
+  ApiCredential: api-credential
+  Webhook: webhook
+  WebhookDelivery: webhook
+  ReplayRequest: webhook
+  Provider: provider
+  ProviderRequest: provider
+  ProviderTestRequest: provider
+  ProviderTestResult: provider
+  Model: model-catalog
+  ModelRequest: model-catalog
+  RoutingPolicy: model-routing
+  RoutingPolicyRequest: model-routing
+  RoutingDecision: model-routing
+  RoutingTrace: model-routing
+  RoutingRequest: model-routing
+  Conversation: conversation
+  Agent: agent
+  TessAgentSpec: agent
+  TessAgentVersion: agent
+  TessConversationRequest: conversation
+  TessDocumentRequest: knowledge-chunk
+  TessDocument: knowledge-chunk
+  TessStep: agent-invocation
+  TessInvocation: agent-invocation
+  TessInvocationReceipt: agent-invocation
+  TessInvocationEvent: agent-invocation-event
+  TessInvocationStreamFrame: agent-invocation-event
+  TessInvocationStreamDelta: agent-invocation
+  TessInvocationSteps: agent-invocation
+  TessInvocationCancelRequest: agent-invocation
+  TessInvocationFinishNowRequest: agent-invocation
+  TessSqlGenerateRequest: tess-assistant-response
+  TessNotebookGenerateRequest: tess-assistant-response
+  TessSqlExplainRequest: tess-assistant-response
+  TessSqlFixRequest: tess-assistant-response
+  TessCatalogDescribeRequest: tess-assistant-response
+  TessCatalogAskRequest: tess-assistant-response
+  TessDashboardWidgetRequest: tess-assistant-response
+  TessAutomationDescribeRequest: tess-assistant-response
+  TessAssistantResponse: tess-assistant-response
+  TessAssistantResponsePage: tess-assistant-response
+  TessAssistantAccepted: tess-assistant-response
+  AgentRequest: agent
+  TessAgentDefinition: tess-agent
+  TessAgent: tess-agent
+  TessAgentPage: tess-agent
+  TessAgentConversationRequest: tess-agent-conversation
+  TessAgentMessageRequest: tess-agent-conversation
+  TessAgentFeedbackRequest: tess-agent-conversation
+  TessAgentHealthMetrics: tess-agent-conversation
+  TessAgentHealthDay: tess-agent-conversation
+  TessAgentHealthQuestion: tess-agent-conversation
+  TessAgentHealthBadRating: tess-agent-conversation
+  TessAgentHealth: tess-agent-conversation
+  TessAgentHealthStep: tess-agent-conversation
+  TessAgentHealthDetail: tess-agent-conversation
+  TessAgentBenchmarkCase: agent-benchmark
+  TessAgentBenchmarkResult: agent-benchmark
+  TessAgentBenchmarks: agent-benchmark
+  TessAgentBenchmarkRequest: agent-benchmark
+  TessAgentBenchmarkEvaluation: agent-benchmark-run
+  TessAgentBenchmarkRunRequest: agent-benchmark-run
+  TessAgentMessage: tess-agent-conversation
+  TessAgentMessageEvent: tess-agent-conversation
+  TessAgentMessageStatus: tess-agent-conversation
+  TessAgentResult: tess-agent-conversation
+  TessAgentConversation: tess-agent-conversation
+  TessAgentConversationPage: tess-agent-conversation
+  TessAgentConversationSummary: tess-agent-conversation
+  TessAgentConversationSummaryPage: tess-agent-conversation
+  TessMessageStep: conversation
+  TessStepTable: conversation
+  TessDefaultAgent: conversation
+  HostedDataPolicy: hosted-data-policy
+  VectorProbe: vector-probe
+  ConversationMessage: conversation-message
+  TessAgentConversationForgetReceipt: tess-agent-conversation
+  ConversationContextSummary: conversation-context-summary
+  ConversationMessagePage: conversation
+  HostedDataPolicyBlock: hosted-data-policy
+  HostedDataPolicyRequest: hosted-data-policy
+  TessCapabilityEntry: tess-capability-activation
+  TessCapabilityActivation: tess-capability-activation
+  TessCapabilityActivationRequest: tess-capability-activation
+  TessCapabilityProposal: tess-capability-proposal
+  TessConnectorService: tess-work-connection
+  TessConnectorList: tess-work-connection
+  TessConnectorStart: tess-work-connection-flow
+  TessConnection: tess-work-connection-event
+  TessConnectorSetting: tess-work-connector-setting
+  TessConnectorSettingList: tess-work-connector-setting
+  TessConnectorAppRequest: tess-work-connector-setting
+  TessConnectorEnabledRequest: tess-work-connector-setting
+  TessMcpServer: tess-mcp-server
+  TessMcpServerDetail: tess-mcp-server
+  TessMcpServerList: tess-mcp-server
+  ServiceItem: tess-mcp-server
+  ServicePage: tess-mcp-server
+  TessMcpServerRequest: tess-mcp-server
+  TessMcpCredentialRequest: tess-mcp-server
+  TessMcpTool: tess-mcp-tool
+  TessMcpToolReviewRequest: tess-mcp-tool
+  TessMcpToolEnabledRequest: tess-mcp-tool
+  TessMcpConnection: tess-mcp-connection
+  TessMcpCall: tess-mcp-call
+  TessMcpCallList: tess-mcp-call
+  TessMcpCallDecisionRequest: tess-mcp-call
+  TessMcpReconcileRequest: tess-mcp-call
+  TessMcpServerStateRequest: tess-mcp-server
+  ConversationSummary: conversation
+  ConversationSummaryPage: conversation
+  ConversationPatch: conversation
+  ConversationForkRequest: conversation
+  MessageFeedbackRequest: conversation
+  ConversationCancelRequest: conversation
+  ConversationStepRequest: conversation
+  ConversationCancelReceipt: conversation
+  ConversationForgetReceipt: conversation
+  ToolDefinition: tool
+  ToolInvocation: tool
+  ModelInvocation: model-invocation
+  PlaygroundParameters: model-invocation
+  PlaygroundRequest: model-invocation
+  PlaygroundReply: model-invocation
+  PlaygroundModel: model-catalog
+  PlaygroundModels: model-catalog
+  DocumentAgentSource: document-agent
+  DocumentAgentSourceRequest: document-agent
+  DocumentAgentSourceSelection: document-agent
+  DocumentAgentSpec: document-agent-version
+  DocumentAgentRequest: document-agent
+  DocumentAgentCommand: document-agent
+  DocumentAgent: document-agent
+  DocumentAgentPage: document-agent
+  DocumentAgentVersion: document-agent-version
+  DocumentAgentVersionPage: document-agent-version
+  DocumentAgentInput: document-agent-version
+  DocumentAgentReceipt: document-agent-version
+  DocumentAgentReply: document-agent-version
+  DocumentAgentTrace: document-agent-trace
+  DocumentAgentTracePage: document-agent-trace
+  DocumentAgentTraceStorage: document-agent-trace
+  FeatureSource: feature-definition
+  FeatureSourceRequest: feature-definition
+  FeatureConfig: feature-definition
+  FeatureRequest: feature-definition
+  FeatureCommand: feature-definition
+  FeatureDefinition: feature-definition
+  FeaturePage: feature-definition
+  ForecastRequest: forecast-run
+  ForecastResult: forecast-run
+  ForecastRun: forecast-run
+  ForecastList: forecast-run
+  TrackingExperiment: ml-experiment
+  TrackingExperimentPage: ml-experiment
+  TrackingExperimentRequest: ml-experiment
+  TrackingExperimentCommand: ml-experiment
+  TrackingRun: tracking-run
+  TrackingRunPage: tracking-run
+  TrackingRunRequest: tracking-run
+  TrackingBatch: tracking-run
+  TrackingRunCommand: tracking-run
+  TrackingRunDetail: tracking-run
+  TrackingMetric: tracking-metric
+  TrackingMetricPage: tracking-metric
+  TrackingArtifactRequest: tracking-artifact
+  TrackingModelRequest: tracking-artifact
+  TrackingArtifact: tracking-artifact
+  TrackingArtifactDetail: tracking-artifact
+  TrackingRegisterRequest: tracking-model-link
+  TrackingModelLink: tracking-model-link
+  TrackingExperimentModels: tracking-model-link
+  RegisteredModel: registered-model
+  RegisteredModelPage: registered-model
+  RegisteredModelRequest: registered-model
+  RegisteredModelCommand: registered-model
+  RegisteredModelDetail: registered-model
+  RegisteredModelVersionSummary: registered-model-version
+  RegisteredModelVersionPage: registered-model-version
+  RegisteredModelVersion: registered-model-version
+  RegisteredModelVersionRequest: registered-model-version
+  RegisteredModelEvent: registered-model-event
+  RegisteredModelEventPage: registered-model-event
+  RegisteredModelTrace: registered-model-trace
+  RegisteredModelTracePage: registered-model-trace
+  GatewayRegistry: model-catalog
+  GatewayModelRequest: model-catalog
+  GatewayModelCreated: model-catalog
+  GatewayModelDetail: model-catalog
+  GatewayUsage: model-invocation
+  GatewayActivityPoint: model-invocation
+  GatewayCaller: model-invocation
+  GatewayActivity: model-invocation
+  GatewayInvocationSummary: model-invocation
+  GatewayInvocationPage: model-invocation
+  CodingAgentModel: model-catalog
+  CodingAgent: model-catalog
+  CodingAgents: model-catalog
+  Source: model-invocation
+  Evaluation: evaluation
+  EvaluationRequest: evaluation
+  KnowledgeChunk: knowledge-chunk
+  Memory: memory
+  MemoryRequest: memory
+  MemoryRecallRequest: memory
+  MemoryPage: memory
+  MemoryHistory: memory
+  MemoryDecisionRequest: memory
+  MemoryForgetReceipt: memory
+  ImprovementProposal: improvement
+  MlExperiment: ml-experiment
+  ModelEndpoint: model-endpoint
+  ModelPredictionRequest: model-endpoint
+  ModelPredictionResult: model-endpoint
+  PortableModelArtifact: registered-model-version
+  Installation: distribution
+  SignedRelease: release
+  UpgradePlan: upgrade
+  Backup: backup
+  RestorePlan: backup
+  Metering: metering
+  UsageDay: metering
+  UsageReport: metering
+  UsageBudgetThreshold: budget
+  UsageBudgetRequest: budget
+  UsageBudgetSpendDay: budget
+  UsageBudget: budget
+  UsageBudgetPage: budget
+  InstallationUpdate: installation-update
+  InstallationUpdateRequest: installation-update
+  InstallationUpdateTicket: installation-update
+  InstallationUpdateClaimRequest: installation-update
+  InstallationUpdateClaim: installation-update
+  AccountSummary: installation-admin
+  OpenSharingShareRequest: open-sharing-share
+  OpenSharingShare: open-sharing-share
+  OpenSharingSharePage: open-sharing-share
+  OpenSharingRecipientRequest: open-sharing-recipient
+  OpenSharingRecipient: open-sharing-recipient
+  OpenSharingRecipientPage: open-sharing-recipient
+  OpenSharingAssetRequest: open-sharing-asset
+  OpenSharingDeliveryAsset: open-sharing-asset
+  OpenSharingDeliveryRequest: open-sharing-assignment
+  OpenSharingDelivery: open-sharing-assignment
+  OpenSharingTarget: open-sharing-recipient
+  OpenSharingContext: open-sharing-recipient
+  OpenSharingReceivedAsset: open-sharing-asset
+  OpenSharingReceived: open-sharing-share
+  OpenSharingReceivedPage: open-sharing-share
+  OpenSharingProtocolShare: open-sharing-share
+  OpenSharingProtocolShareResponse: open-sharing-share
+  OpenSharingProtocolSharePage: open-sharing-share
+  OpenSharingProtocolSchema: open-sharing-asset
+  OpenSharingProtocolSchemaPage: open-sharing-asset
+  OpenSharingProtocolTable: open-sharing-asset
+  OpenSharingProtocolTablePage: open-sharing-asset
+  OpenSharingProtocolQuery: open-sharing-asset
+  OpenSharingActivation: open-sharing-activation
+  OpenSharingNotebookAddRequest: open-sharing-notebook
+  OpenSharingNotebookMember: open-sharing-notebook
+  OpenSharingNotebookPage: open-sharing-notebook
+  OpenSharingNotebookAddResponse: open-sharing-notebook
+  OpenSharingNotebookChangeResponse: open-sharing-notebook
+  OpenSharingNotebookPreview: open-sharing-notebook-snapshot
+  OpenSharingVolumeAddRequest: open-sharing-volume
+  OpenSharingVolumeMember: open-sharing-volume
+  OpenSharingVolumePage: open-sharing-volume
+  OpenSharingVolumeAddResponse: open-sharing-volume
+  OpenSharingVolumeReceived: open-sharing-volume
+  OpenSharingVolumeReceivedPage: open-sharing-volume
+  OpenSharingProtocolVolume: open-sharing-volume
+  OpenSharingProtocolVolumePage: open-sharing-volume
+  OpenSharingProtocolVolumeEntryPage: open-sharing-volume
+  OpenSharingProtocolFile: open-sharing-volume
+  OpenSharingModelAddRequest: open-sharing-model
+  OpenSharingModelVersionMember: open-sharing-model
+  OpenSharingModelMember: open-sharing-model
+  OpenSharingModelPage: open-sharing-model
+  OpenSharingModelAddResponse: open-sharing-model
+  OpenSharingModelReceived: open-sharing-model
+  OpenSharingModelReceivedPage: open-sharing-model
+  OpenSharingProtocolModel: open-sharing-model
+  OpenSharingProtocolModelPage: open-sharing-model
+  OpenSharingNotebookCloneRequest: open-sharing-notebook-snapshot
+  OpenSharingNotebookReceived: open-sharing-notebook
+  OpenSharingNotebookReceivedPage: open-sharing-notebook
+  OpenSharingProtocolNotebook: open-sharing-notebook
+  OpenSharingProtocolNotebookPage: open-sharing-notebook
+  OpenSharingOpenRecipientRequest: open-sharing-recipient
+  OpenSharingOidcRecipientRequest: open-sharing-oidc-policy
+  OpenSharingOidcPolicyRequest: open-sharing-oidc-policy
+  OpenSharingOidcPolicy: open-sharing-oidc-policy
+  OpenSharingProviderProfile: open-sharing-provider
+  OpenSharingProviderImportRequest: open-sharing-provider
+  OpenSharingProviderProfileRequest: open-sharing-provider
+  OpenSharingProvider: open-sharing-provider
+  OpenSharingProviderPage: open-sharing-provider
+  OpenSharingProviderShare: open-sharing-provider
+  OpenSharingProviderSharePage: open-sharing-provider
+  OpenSharingProviderSchema: open-sharing-provider
+  OpenSharingProviderSchemaPage: open-sharing-provider
+  OpenSharingProviderTable: open-sharing-provider
+  OpenSharingProviderTablePage: open-sharing-provider
+  OpenSharingCatalogRequest: open-sharing-catalog
+  OpenSharingCatalog: open-sharing-catalog
+  OpenSharingCatalogPage: open-sharing-catalog
+  OpenSharingTable: open-sharing-table
+  OpenSharingTablePage: open-sharing-table
+  OpenSharingTableRows: open-sharing-table
+  OpenSharingRecipientRotateRequest: open-sharing-activation
+  MarketplaceSource: marketplace-listing
+  MarketplaceListingRequest: marketplace-listing
+  MarketplaceListing: marketplace-listing
+  MarketplaceListingPage: marketplace-listing
+  MarketplaceProviderRequest: marketplace-provider
+  SqlMigrationProjectRequest: migration-project
+  SqlMigrationProject: migration-project
+  SqlMigrationProjectPage: migration-project
+  SqlMigrationProjectDetail: migration-project
+  SqlMigrationSource: migration-source
+  SqlMigrationUpload: migration-source
+  SqlMigrationAnalyze: migration-analysis
+  SqlMigrationAnalysis: migration-analysis
+  SqlMigrationReport: migration-analysis
+  MarketplaceProvider: marketplace-provider
+  MarketplaceProviderPage: marketplace-provider
+  MarketplaceAccessRequest: marketplace-access
+  MarketplaceAccess: marketplace-access
+  MarketplaceAccessPage: marketplace-access
+  MarketplaceGrant: marketplace-grant
+  AccountRoleDefinition: installation-admin
+  AccountRoleAssignment: installation-admin
+  AccountRoleList: installation-admin
+  AccountFeature: account-feature
+  AccountFeatures: account-feature
+  AccountFeatureRequest: account-feature
+  AccountFeatureChange: account-feature-history
+  AccountFeatureHistory: account-feature-history
+  AccountWorkspace: workspace-registry
+  AccountWorkspaceList: workspace-registry
+  AccountWorkspaceRequest: workspace-registry
+  AccountWorkspaceAdmin: workspace-registry
+  QualityRecipient: quality-schema-monitor
+  QualitySchemaMonitorRequest: quality-schema-monitor
+  QualitySchemaMonitor: quality-schema-monitor
+  QualitySchemaSummary: quality-schema-monitor
+  QualitySchemaSummaryPage: quality-schema-monitor
+  QualityBatchRequest: quality-schema-monitor
+  QualityBatchResult: quality-schema-monitor
+  QualityTableHealth: quality-table-scan
+  QualityHealthRequest: quality-table-scan
+  QualityHealthResponse: quality-table-scan
+  QualityOverview: quality-table-scan
+  QualityCatalogHealth: quality-table-scan
+  QualityTableDetail: quality-table-scan
+  JobOutputTable: quality-table-scan
+  JobOutputTables: quality-table-scan
+  QualityIncident: quality-incident
+  QualityIncidentPage: quality-incident
+  QualityProfileMonitorRequest: quality-profile-monitor
+  QualityProfileMonitor: quality-profile-monitor
+  QualityProfileMetric: quality-profile-monitor
+  QualityProfileMetrics: quality-profile-monitor
+  QualityProfileRefresh: quality-profile-refresh
+  QualityProfileRefreshPage: quality-profile-refresh
+
+unifications:
+  - id: U01
+    concepts:
+      - dataset
+    rule: One logical catalog. Ingestion, SQL and ontology use DatasetVersion and SnapshotRef from the Data group.
+  - id: U02
+    concepts:
+      - application
+      - dashboard
+    rule: One App with a dashboard, operational or analysis kind. Dashboard aliases App without additional storage.
+  - id: U03
+    concepts:
+      - pipeline
+      - schedule
+      - execution
+      - query-history
+    rule: Pipeline defines the steps. Foundation schedules and records each run. SQL history aliases the run.
+  - id: U04
+    concepts:
+      - automation
+    rule: Alerts and Automate use Automation. An alert is a kind and does not need a separate registry.
+  - id: U05
+    concepts:
+      - conversation
+      - agent
+      - tool
+      - model-catalog
+      - provider
+      - evaluation
+    rule: Tess, Playground, Agents and AIP Logic share conversations, agents, tools, models, providers and evaluations.
+  - id: U06
+    concepts:
+      - lineage
+    rule: Lineage derives from snapshots and run receipts. Catalog, Lineage and Workflow Lineage are access-controlled views.
+  - id: U07
+    concepts:
+      - identity
+      - permission
+    rule: All routes use the Foundation Principal and PolicyDecision. Deny access by default.
+  - id: U08
+    concepts:
+      - search
+      - favorites-recents
+    rule: Search and activity cover authorized resources. Indexes remain derived data.
+  - id: U09
+    concepts:
+      - discovery
+    rule: Discover and Marketplace use the internal and marketplace filters on Discovery.
+  - id: U10
+    concepts:
+      - version
+    rule: Draft, published and branch use Version. Published versions are immutable and alias changes are audited.
+  - id: U11
+    concepts:
+      - lakebase
+    rule: Datacube Database has a single canonical registry. Legacy stores remain until migration.
+
+# DAT-44 Additive: Tess contracts, no new owner.

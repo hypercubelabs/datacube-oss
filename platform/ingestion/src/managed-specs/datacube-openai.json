@@ -1,0 +1,175 @@
+{
+  "specVersion": 1,
+  "id": "databricks-openai",
+  "version": "1.0.0",
+  "connector": "managed:databricks-openai",
+  "title": "OpenAI",
+  "vendor": "OpenAI",
+  "group": "databricks",
+  "mode": "usage",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "bearer",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Admin API key",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "api.openai.com"
+    ]
+  },
+  "outputDomains": [
+    "usage",
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "usage_completions",
+      "path": "/v1/organization/usage/completions",
+      "method": "GET",
+      "pagination": {
+        "kind": "next_token",
+        "param": "page",
+        "limitParam": "limit",
+        "nextPath": "next_page",
+        "pageSize": 31
+      },
+      "cursorField": "start_time",
+      "ingestionType": "append",
+      "primaryKeys": [],
+      "itemsPath": "data",
+      "cursorParam": "start_time",
+      "cursorStart": "1735689600",
+      "query": [
+        {
+          "name": "bucket_width",
+          "value": "1d"
+        }
+      ],
+      "columns": [
+        {
+          "name": "start_time",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "end_time",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "results",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "costs",
+      "path": "/v1/organization/costs",
+      "method": "GET",
+      "pagination": {
+        "kind": "next_token",
+        "param": "page",
+        "limitParam": "limit",
+        "nextPath": "next_page",
+        "pageSize": 31
+      },
+      "cursorField": "start_time",
+      "ingestionType": "append",
+      "primaryKeys": [],
+      "itemsPath": "data",
+      "cursorParam": "start_time",
+      "cursorStart": "1735689600",
+      "query": [
+        {
+          "name": "bucket_width",
+          "value": "1d"
+        }
+      ],
+      "columns": [
+        {
+          "name": "start_time",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "end_time",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "results",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "models",
+      "path": "/v1/models",
+      "method": "GET",
+      "pagination": {
+        "kind": "none",
+        "param": null,
+        "limitParam": null,
+        "nextPath": null,
+        "pageSize": null
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "data",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "created",
+          "type": "timestamp",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "owned_by",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "daily"
+  ],
+  "docs": "https://platform.openai.com/docs/api-reference/usage",
+  "baseUrl": "https://api.openai.com",
+  "headers": []
+}

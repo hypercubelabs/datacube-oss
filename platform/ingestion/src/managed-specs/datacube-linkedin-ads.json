@@ -1,0 +1,133 @@
+{
+  "specVersion": 1,
+  "id": "databricks-linkedin-ads",
+  "version": "1.0.0",
+  "connector": "managed:databricks-linkedin-ads",
+  "title": "LinkedIn Ads",
+  "vendor": "LinkedIn",
+  "group": "databricks",
+  "mode": "ingestion",
+  "runtime": "oauth-rest",
+  "preset": null,
+  "auth": {
+    "kind": "oauth_u2m",
+    "fields": [
+      {
+        "name": "token",
+        "label": "Access token (granted by the OAuth consent)",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": null,
+    "apiKeyName": null,
+    "apiKeyPrefix": null,
+    "tokenPath": null,
+    "oauth": {
+      "authorizeUrl": "https://www.linkedin.com/oauth/v2/authorization",
+      "tokenUrl": "https://www.linkedin.com/oauth/v2/accessToken",
+      "revokeUrl": null,
+      "scopes": [
+        "r_ads",
+        "r_ads_reporting"
+      ],
+      "scopeSeparator": "space",
+      "authorizeParams": [],
+      "tokenBody": "form",
+      "revoke": "none"
+    }
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "www.linkedin.com",
+      "api.linkedin.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "ad_accounts",
+      "path": "/rest/adAccounts",
+      "method": "GET",
+      "pagination": {
+        "kind": "cursor",
+        "param": "pageToken",
+        "limitParam": "pageSize",
+        "nextPath": "metadata.nextPageToken",
+        "pageSize": 100
+      },
+      "cursorField": null,
+      "ingestionType": "snapshot",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "elements",
+      "cursorParam": null,
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "q",
+          "value": "search"
+        }
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "reference",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://learn.microsoft.com/linkedin/marketing/",
+  "baseUrl": "https://api.linkedin.com",
+  "headers": [
+    {
+      "name": "LinkedIn-Version",
+      "value": "202511"
+    },
+    {
+      "name": "X-Restli-Protocol-Version",
+      "value": "2.0.0"
+    }
+  ]
+}

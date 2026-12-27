@@ -1,0 +1,265 @@
+{
+  "specVersion": 1,
+  "id": "community-shopify",
+  "version": "1.0.0",
+  "connector": "managed:community-shopify",
+  "title": "Shopify",
+  "vendor": "Shopify",
+  "group": "community",
+  "mode": "ingestion",
+  "runtime": "rest",
+  "preset": null,
+  "auth": {
+    "kind": "api_key",
+    "fields": [
+      {
+        "name": "base_url",
+        "label": "Store URL (https://<store>.myshopify.com)",
+        "secret": false,
+        "required": true,
+        "pattern": null
+      },
+      {
+        "name": "api_key",
+        "label": "Admin API access token",
+        "secret": true,
+        "required": true,
+        "pattern": null
+      }
+    ],
+    "apiKeyIn": "header",
+    "apiKeyName": "X-Shopify-Access-Token",
+    "apiKeyPrefix": null,
+    "tokenPath": null
+  },
+  "egress": {
+    "kind": "domains",
+    "domains": [
+      "*.myshopify.com"
+    ]
+  },
+  "outputDomains": [
+    "tabular"
+  ],
+  "objects": [
+    {
+      "name": "orders",
+      "path": "/admin/api/2026-01/orders.json",
+      "method": "GET",
+      "pagination": {
+        "kind": "link",
+        "param": null,
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 250
+      },
+      "cursorField": "updated_at",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "orders",
+      "cursorParam": "updated_at_min",
+      "cursorStart": null,
+      "query": [
+        {
+          "name": "status",
+          "value": "any"
+        }
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "financial_status",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "fulfillment_status",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "total_price",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "path": "/admin/api/2026-01/products.json",
+      "method": "GET",
+      "pagination": {
+        "kind": "link",
+        "param": null,
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 250
+      },
+      "cursorField": "updated_at",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "products",
+      "cursorParam": "updated_at_min",
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "vendor",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "product_type",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "customers",
+      "path": "/admin/api/2026-01/customers.json",
+      "method": "GET",
+      "pagination": {
+        "kind": "link",
+        "param": null,
+        "limitParam": "limit",
+        "nextPath": null,
+        "pageSize": 250
+      },
+      "cursorField": "updated_at",
+      "ingestionType": "append",
+      "primaryKeys": [
+        "id"
+      ],
+      "itemsPath": "customers",
+      "cursorParam": "updated_at_min",
+      "cursorStart": null,
+      "query": [],
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "path": null
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "first_name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "last_name",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "path": null
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    "hourly",
+    "daily"
+  ],
+  "docs": "https://shopify.dev/docs/api/admin-rest",
+  "baseUrl": null,
+  "headers": []
+}
