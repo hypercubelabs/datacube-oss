@@ -210,6 +210,24 @@ class Escritor(unittest.TestCase):
         with self.assertRaises(dcparquet.ParquetError):
             dcparquet.build([{"name": "d", "type": "decimal", "nullable": False, "precision": 10, "scale": 2}], [(decimal.Decimal("NaN"),)])
 
+    def test_decimal_precision_boundaries(self):
+        columns = [{"name": "amount", "type": "decimal", "nullable": False, "precision": 5, "scale": 2}]
+        rows = [(decimal.Decimal(value),) for value in ("999.99", "-999.99", "0", "1.2300")]
+        self.assertEqual(read_parquet(dcparquet.build(columns, rows))[1], rows)
+        for value in ("1000.00", "-1000.00"):
+            with self.subTest(value=value), self.assertRaises(dcparquet.ParquetError):
+                dcparquet.build(columns, [(decimal.Decimal(value),)])
+
+    def test_decimal_encoding_is_independent_of_caller_context(self):
+        columns = [{"name": "amount", "type": "decimal", "nullable": False, "precision": 5, "scale": 2}]
+        rows = [(decimal.Decimal("123.45"),)]
+        with decimal.localcontext() as context:
+            context.prec = 3
+            data = dcparquet.build(columns, rows)
+            with self.assertRaises(dcparquet.ParquetError):
+                dcparquet.build(columns, [(decimal.Decimal("123.451"),)])
+        self.assertEqual(read_parquet(data)[1], rows)
+
     def test_colunas_fora_da_certificacao_sao_recusadas(self):
         invalidas = [
             {"name": "g", "type": "geometry", "nullable": False, "crs": "EPSG:4326"},

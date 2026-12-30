@@ -319,6 +319,15 @@ class Arquivos(unittest.TestCase):
         self.assertEqual((code, sem_erro(out)), (worker.EXIT_USER, b""))
         self.assertNotIn("segredo-no-valor", err)
 
+    def test_decimal_precision_overflow_fails_without_emitting_parquet(self):
+        source = ("import decimal\ndef main(p, s):\n"
+                  "    write_parquet('a', [{'name': 'amount', 'type': 'decimal', 'nullable': False, "
+                  "'precision': 5, 'scale': 2}], [(decimal.Decimal('1000.00'),)])\n"
+                  "    return 1\n")
+        code, out, _ = self.run_job(source)
+        self.assertEqual(code, worker.EXIT_USER)
+        self.assertEqual(sem_erro(out), b"")
+
     def test_arquivos_alem_do_orcamento_de_bytes_sao_saida_grande_demais(self):
         source = "def main(p, s):\n    write_parquet('a', [{'name': 'x', 'type': 'string', 'nullable': False}], [(''.join(chr(33 + i * i % 89) + str(i) for i in range(2000)),)])\n    return 1\n"
         code, out, _ = self.run_job(source, outputBytes=2048)

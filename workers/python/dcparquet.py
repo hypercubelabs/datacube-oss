@@ -223,10 +223,16 @@ def _encode(column, physical, scale, values):
         elif kind == "decimal":
             if not isinstance(value, decimal.Decimal) or not value.is_finite():
                 raise ParquetError("decimal esperado na coluna %s" % name)
-            scaled = value.scaleb(scale)
-            if scaled != scaled.to_integral_value():
+            # Quantize with the declared precision, not the caller's decimal context.
+            # A valid INT64 alone is not sufficient for a Parquet DECIMAL column.
+            context = decimal.Context(prec=column["precision"], traps=[decimal.InvalidOperation])
+            try:
+                fixed = value.quantize(decimal.Decimal((0, (1,), -scale)), context=context)
+            except decimal.InvalidOperation:
+                raise ParquetError("decimal exceeds declared precision in column %s" % name) from None
+            if fixed != value:
                 raise ParquetError("decimal com mais casas que a escala na coluna %s" % name)
-            out += _int64(int(scaled), name)
+            out += _int64(int(fixed.scaleb(scale, context=context)), name)
         else:
             raise ParquetError("tipo não certificado: %s" % kind)
     return bytes(out)
